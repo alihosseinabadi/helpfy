@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f1f1f4" />
+  <title>Educational — Helpfy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="educational">
+
+  <div class="splash" id="splash">
+    <div class="halo"></div>
+    <div class="splash-inner">
+      <p class="splash-kicker">EDUCATIONAL</p>
+      <h1 class="splash-word splash-word-wide" aria-label="Educational">
+        <span class="l">E</span><span class="l">d</span><span class="l">u</span><span class="l">c</span><span class="l">a</span><span class="l">t</span><span class="l">i</span><span class="l">o</span><span class="l">n</span><span class="l">a</span><span class="l">l</span>
+      </h1>
+      <p class="splash-sub" data-i18n="splashSub">Courses, beautifully simple.</p>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <button class="back-btn" id="back-btn" aria-label="Back" title="Back">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <span class="wordmark" data-i18n="wordmark">Educational</span>
+      </div>
+      <div class="top-actions">
+        <button class="theme-btn" id="theme-btn" aria-label="Switch to dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.4 13.3A8.6 8.6 0 1 1 10.7 3.6a6.8 6.8 0 0 0 9.7 9.7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="lang" role="tablist" aria-label="Language">
+          <button class="lang-btn active" data-lang="en" role="tab" aria-selected="true">EN</button>
+          <button class="lang-btn" data-lang="ru" role="tab" aria-selected="false">RU</button>
+          <button class="lang-btn" data-lang="fa" role="tab" aria-selected="false">FA</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="plat-wrap">
+      <section class="plat-hero plat-education">
+        <p class="plat-kicker" data-i18n="eyebrow">Courses · Russia</p>
+        <h1 class="plat-title" data-i18n="title">Language, dentistry & AI-in-Med</h1>
+        <p class="plat-sub" data-i18n="sub">Russian and English from A1 to C1, dentistry theory and AI in medicine.</p>
+      </section>
+
+      <div class="plat-grid">
+        <div class="plat-feat">
+          <span class="plat-fico" style="background:linear-gradient(135deg,#d16f08,#ffb94d)">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 4.5S15 7.2 15 10.5a3 3 0 1 1-6 0C9 9.4 12 4.5 12 4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 15v3m-3 2h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <div class="plat-ft"><b></b><span></span></div>
+        </div>
+        <div class="plat-feat">
+          <span class="plat-fico" style="background:linear-gradient(135deg,#12a886,#4ec8a8)">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M18 15.5l1.5 1.5-3.5 3.5H13l-.5-3 4-4.5m1.5 3.5-4 4M4 16l7-7 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="plat-ft"><b></b><span></span></div>
+        </div>
+        <div class="plat-feat">
+          <span class="plat-fico" style="background:linear-gradient(135deg,#1428a0,#8f7bff)">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Zm7 11 .8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="plat-ft"><b></b><span></span></div>
+        </div>
+      </div>
+
+      <div class="plat-note">
+        <span class="pulse">●</span>
+        <span data-i18n="soon">Full platform experience is launching soon.</span>
+      </div>
+    </main>
+
+    <footer data-i18n="footer">Educational · part of Helpfy</footer>
+  </div>
+
+  <script src="platform.js"></script>
+</body>
+</html>

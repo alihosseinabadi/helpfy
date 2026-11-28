@@ -1,0 +1,147 @@
+/* ==========================================================================
+   HELPFY MOTION SYSTEM — premium mobile product motion
+   Personality: Premium (calm, decisive) · signature ease-out, 0% overshoot.
+   Only live blocks ship here: micro-interactions, home entrance, safety.
+   Principles: transform not layout · 80% still, 20% alive · reduced-motion safe.
+   Timing: 120-180ms micro · 280-420ms card · 450-600ms entrances.
+   ========================================================================== */
+
+:root {
+  /* Signature easing (80% of motion): expressive ease-out, no overshoot */
+  --easing-fast: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --easing-gentle: cubic-bezier(0.3, 0.7, 0.4, 1);
+
+  --dur-micro: 0.15s;
+  --dur-card: 0.32s;
+  --dur-major: 0.6s;
+  --dur-hero: 0.6s;
+}
+
+/* ---------- UNIVERSAL MICRO-INTERACTIONS ---------- */
+
+button, a, .tab, .ask-chip, .fchip, .seg-btn, .qchip, .tile,
+.answer-option, .quick-chip, .range-btn, .yes-no .answer-option,
+.sign-out-btn, .account-nav-btn, .category-cta, .view-program-btn,
+.activity-summary, .summary-chip { will-change: transform; }
+
+/* Button press - subtle, never deep (120-180ms per timing table) */
+button:active, a:active, .tab:active, .ask-chip:active,
+.fchip:active, .seg-btn:active, .qchip:active, .tile:active,
+.answer-option:active, .quick-chip:active, .range-btn:active,
+.yes-no .answer-option:active, .sign-out-btn:active,
+.account-nav-btn:active, .category-cta:active, .view-program-btn:active,
+.activity-summary:active, .summary-chip:active {
+  transform: scale(0.97);
+  transition: transform var(--dur-micro) var(--easing-fast);
+}
+
+/* Selection state - subtle border/background shift */
+.ask-chip, .fchip, .seg-btn, .qchip, .answer-option,
+.quick-chip, .range-btn {
+  transition: transform var(--dur-micro) var(--easing-fast),
+    background var(--dur-micro) var(--easing-fast),
+    border-color var(--dur-micro) var(--easing-fast),
+    box-shadow var(--dur-micro) var(--easing-fast),
+    color var(--dur-micro) var(--easing-fast);
+}
+
+/* ---------- ENTRANCE SEQUENCE (home screen, one orchestrated moment) ---------- */
+
+.enter-seq > * {
+  opacity: 0;
+  transform: translateY(24px) scale(0.94);
+  filter: blur(4px);
+}
+.enter-seq.arranged > *:nth-child(1) {
+  animation: arrange-in var(--dur-hero) var(--easing-standard) both;
+}
+.enter-seq.arranged > *:nth-child(2) {
+  animation: arrange-in var(--dur-hero) var(--easing-standard) 0.08s both;
+}
+.enter-seq.arranged > *:nth-child(3) {
+  animation: arrange-in var(--dur-hero) var(--easing-standard) 0.16s both;
+}
+.enter-seq.arranged > *:nth-child(4) {
+  animation: arrange-in var(--dur-hero) var(--easing-standard) 0.24s both;
+}
+.enter-seq.arranged > *:nth-child(n+5) {
+  animation: arrange-in var(--dur-hero) var(--easing-standard) 0.32s both;
+}
+@keyframes arrange-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.94); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+/* ---------- CARD MORPH: the tapped card itself expands toward its destination ---------- */
+
+.morphing {
+  z-index: 3;
+  animation: morph-lift var(--dur-card) var(--easing-standard) forwards;
+}
+@keyframes morph-lift {
+  to { transform: scale(1.05); filter: brightness(1.05); }
+}
+
+/* Home quick cards: tapped card rises while siblings recede (JS adds .hm-fade / .hm-leave) */
+.hm-cards.hm-fade .hm-card:not(.hm-leave) {
+  opacity: 0;
+  transform: scale(0.95) translateY(8px);
+  transition: opacity .3s var(--easing-standard), transform .3s var(--easing-standard);
+}
+.hm-card.hm-leave {
+  z-index: 2;
+  transform: scale(1.055);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
+  transition: transform .19s var(--easing-standard), box-shadow .19s var(--easing-standard);
+}
+
+/* ---------- COMPLETION STATE MORPH: incomplete -> complete is a visual event ---------- */
+
+.vdoc span { position: relative; }
+.vdoc span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 52%;
+  height: 2px;
+  width: 0;
+  opacity: 0;
+  background: currentColor;
+  transition: width var(--dur-card) var(--easing-standard), opacity var(--dur-card) var(--easing-standard);
+}
+.vdoc.done span::after { width: 100%; opacity: 0.45; }
+.vdoc.settle { animation: settle-pop 0.36s var(--easing-standard); }
+.vdoc.settle input[type="checkbox"] { animation: settle-check 0.36s var(--easing-standard); }
+.vdoc.settle span::after { animation: settle-strike 0.34s var(--easing-standard); }
+@keyframes settle-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+@keyframes settle-check {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+@keyframes settle-strike {
+  from { width: 0; opacity: 0; }
+  to { width: 100%; opacity: 0.45; }
+}
+
+/* Submitted timelines settle into place (visa + education share .vtl-mini) */
+.vtl-mini { animation: settle-in 0.45s var(--easing-standard) both; }
+@keyframes settle-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- REDUCED MOTION ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.04s !important;
+  }
+}

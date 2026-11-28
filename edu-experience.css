@@ -1,0 +1,142 @@
+/* ==========================================================================
+   HELPFY EDUCATION — EXPERIENCE LAYER
+   --------------------------------------------------------------------------
+   Motion identity: "Premium" base (calm, decisive, 0% overshoot) with
+   "Playful" accents reserved for reward moments (correct answer, mastery,
+   milestone). Three layers only: view entrance (primary), interaction
+   feedback (secondary), current-position halo (ambient).
+   Signature easing cubic-bezier(.22,1,.36,1) · durations 160/340/500ms.
+   80% still, 20% alive. Reduced-motion safe (also honoured by motion.css).
+   ========================================================================== */
+
+:root {
+  --edu-ease: cubic-bezier(.22, 1, .36, 1);
+  --edu-ease-snap: cubic-bezier(.4, 0, .2, 1);
+  --edu-spring: cubic-bezier(.34, 1.38, .5, 1);
+  --edu-dur-tap: .16s;
+  --edu-dur-card: .34s;
+  --edu-dur-view: .5s;
+}
+
+/* ---------- 1 · FOCUS (keyboard a11y) ---------- */
+#edu-detail button:focus-visible,
+#edu-detail .eopt:focus-visible,
+#edu-detail .elnode:focus-visible,
+#edu-detail a:focus-visible,
+#e-list .ecard:focus-visible,
+#e-tracks .trk-card:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ed-primary) 55%, transparent);
+  outline-offset: 2px;
+}
+
+/* ---------- 2 · VIEW ENTRANCE (one orchestrated moment per screen) ---------- */
+@keyframes edu-rise { from { opacity: 0; transform: translateY(20px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes edu-rise-sm { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes edu-fade { from { opacity: 0; } to { opacity: 1; } }
+
+#edu-detail.edu-enter .epath-head,
+#edu-detail.edu-enter .ecert { animation: edu-rise var(--edu-dur-view) var(--edu-ease) both; }
+#edu-detail.edu-enter .lsn-kicker { animation: edu-rise-sm .4s var(--edu-ease) both; }
+#edu-detail.edu-enter .lsn-title { animation: edu-rise-sm .44s var(--edu-ease) .04s both; }
+#edu-detail.edu-enter .lsn-body { animation: edu-fade .5s var(--edu-ease) .08s both; }
+#edu-detail.edu-enter .mstate { animation: edu-rise-sm .4s var(--edu-ease) .12s both; }
+
+/* roadmap nodes + cheat-sheet cards cascade */
+#edu-detail.edu-enter .elnode,
+#edu-detail.edu-enter .sum-card { animation: edu-rise-sm var(--edu-dur-card) var(--edu-ease) both; }
+#edu-detail.edu-enter .elnode:nth-child(1), #edu-detail.edu-enter .sum-card:nth-child(1) { animation-delay: .05s; }
+#edu-detail.edu-enter .elnode:nth-child(2), #edu-detail.edu-enter .sum-card:nth-child(2) { animation-delay: .09s; }
+#edu-detail.edu-enter .elnode:nth-child(3), #edu-detail.edu-enter .sum-card:nth-child(3) { animation-delay: .13s; }
+#edu-detail.edu-enter .elnode:nth-child(4) { animation-delay: .17s; }
+#edu-detail.edu-enter .elnode:nth-child(5) { animation-delay: .21s; }
+#edu-detail.edu-enter .elnode:nth-child(6) { animation-delay: .25s; }
+#edu-detail.edu-enter .elnode:nth-child(n+7) { animation-delay: .29s; }
+
+/* education list: course cards + track cards enter gently on (re)render */
+.ecard { animation: edu-fade .3s var(--edu-ease) both; }
+.ecard:nth-child(2) { animation-delay: .03s; }
+.ecard:nth-child(3) { animation-delay: .06s; }
+.ecard:nth-child(4) { animation-delay: .09s; }
+.ecard:nth-child(n+5) { animation-delay: .12s; }
+.trk-card { animation: edu-rise-sm var(--edu-dur-card) var(--edu-ease) both; }
+.trk-card:nth-child(2) { animation-delay: .06s; }
+.trk-card:nth-child(3) { animation-delay: .12s; }
+.trk-card:nth-child(n+4) { animation-delay: .18s; }
+
+/* ---------- 3 · INTERACTION FEEDBACK (answers, nodes, tracks) ---------- */
+@keyframes edu-pop { 0% { transform: scale(1); } 45% { transform: scale(1.11); } 100% { transform: scale(1); } }
+@keyframes edu-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.055); } }
+@keyframes edu-halo {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ed-primary) 34%, transparent); }
+  70% { box-shadow: 0 0 0 12px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.eopt.ok { animation: edu-pop .36s var(--edu-spring); }
+.elnode.done .elnode-ck { animation: edu-pop .4s var(--edu-spring); }
+.trk-card { transition: transform var(--edu-dur-tap) var(--edu-ease-snap), border-color .2s var(--edu-ease), box-shadow .2s var(--edu-ease), background .2s var(--edu-ease); }
+.trk-card:active { transform: scale(.975); }
+.trk-card.on { transform: translateY(-1px); }
+
+/* ---------- 4 · AMBIENT (single "you are here" halo on the current node) ---------- */
+.elnode.current::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: edu-halo 2.8s var(--edu-ease) infinite;
+}
+.elnode.current .elnode-ck.num { animation: edu-breathe 3.4s var(--edu-ease) infinite; }
+
+/* ---------- 5 · PROGRESS ---------- */
+.eprog > i { transition: width .7s var(--edu-ease); }
+
+/* ---------- 6 · SURFACE REFINEMENTS ---------- */
+/* course-path hero: soft light sweep over the inline gradient */
+.epath-head::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(130% 90% at 100% -10%, rgba(255, 255, 255, .30), transparent 55%);
+}
+.epath-head > * { position: relative; z-index: 1; }
+
+/* reading paper: comfortable measure, no orphan gaps */
+.lsn-body { line-height: 1.7; }
+.lsn-body > :first-child { margin-top: 0; }
+.lsn-body > :last-child { margin-bottom: 0; }
+
+/* cheat-sheet card: accent spine + hero code line */
+.sum-card { position: relative; overflow: hidden; padding-inline-start: 16px; }
+.sum-card::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  background: var(--ed-primary);
+  opacity: .6;
+}
+.sum-card code { font-size: 1.04rem; letter-spacing: -.01em; }
+
+/* mastery badge: colour as state, not decoration */
+.mstate--mastered { color: var(--green); border-color: color-mix(in srgb, var(--green) 48%, var(--soft-line)); opacity: 1; }
+.mstate--demonstrated { color: var(--ed-primary); border-color: color-mix(in srgb, var(--ed-primary) 42%, var(--soft-line)); opacity: 1; }
+.mstate--practice, .mstate--revision { color: var(--muted-graphite); }
+
+/* ---------- 7 · REDUCED MOTION (explicit; motion.css also clamps) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .elnode.current::after,
+  .elnode.current .elnode-ck.num,
+  .eopt.ok,
+  .elnode.done .elnode-ck,
+  .ecard,
+  .trk-card { animation: none !important; }
+  #edu-detail.edu-enter .epath-head,
+  #edu-detail.edu-enter .lsn-body,
+  #edu-detail.edu-enter .lsn-title,
+  #edu-detail.edu-enter .elnode,
+  #edu-detail.edu-enter .sum-card { animation: none !important; }
+}

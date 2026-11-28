@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f1f1f4" />
+  <title>Hamkhoonefy — Helpfy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="hamkhoonefy">
+
+  <div class="splash" id="splash">
+    <div class="halo"></div>
+    <div class="splash-inner">
+      <p class="splash-kicker">HAMKHOONEFY</p>
+      <h1 class="splash-word splash-word-wide" aria-label="Hamkhoonefy">
+        <span class="l">H</span><span class="l">a</span><span class="l">m</span><span class="l">k</span><span class="l">h</span><span class="l">o</span><span class="l">o</span><span class="l">n</span><span class="l">e</span><span class="l">f</span><span class="l">y</span>
+      </h1>
+      <p class="splash-sub" data-i18n="splashSub">Roommates & flats, beautifully simple.</p>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <button class="back-btn" id="back-btn" aria-label="Back" title="Back">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <span class="wordmark" data-i18n="wordmark">Hamkhoonefy</span>
+      </div>
+      <div class="top-actions">
+        <button class="theme-btn" id="theme-btn" aria-label="Switch to dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.4 13.3A8.6 8.6 0 1 1 10.7 3.6a6.8 6.8 0 0 0 9.7 9.7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="lang" role="tablist" aria-label="Language">
+          <button class="lang-btn active" data-lang="en" role="tab" aria-selected="true">EN</button>
+          <button class="lang-btn" data-lang="ru" role="tab" aria-selected="false">RU</button>
+          <button class="lang-btn" data-lang="fa" role="tab" aria-selected="false">FA</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="plat-wrap">
+      <section class="plat-hero plat-housing">
+        <p class="plat-kicker" data-i18n="eyebrow">Housing · Moscow</p>
+        <h1 class="plat-title" data-i18n="title">Roommates & verified flats</h1>
+        <p class="plat-sub" data-i18n="sub">Filter by budget, metro line and move-in date. AI matches you to your place.</p>
+      </section>
+
+      <div class="plat-grid">
+        <div class="plat-feat">
+          <span class="plat-fico" style="background:linear-gradient(135deg,#c04a7d,#e8759d)">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M21 10.5 12 3 3 10.5M5 9.5V21h14V9.5M9.5 21v-6h5v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="plat-ft"><b></b><span></span></div>
+        </div>
+        <div class="plat-feat">
+          <span class="plat-fico" style="background:linear-gradient(135deg,#1428a0,#5f8ef7)">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 21v-7m0 0V5m0 9h6V5m-2 16V8m8 13V11m0-6 3 3m-3-3-3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <div class="plat-ft"><b></b><span></span></div>
+        </div>
+        <div class="plat-feat">
+          <span class="plat-fico" style="background:linear-gradient(135deg,#6f5af0,#a891ff)">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="plat-ft"><b></b><span></span></div>
+        </div>
+      </div>
+
+      <div class="plat-note">
+        <span class="pulse">●</span>
+        <span data-i18n="soon">Full platform experience is launching soon.</span>
+      </div>
+    </main>
+
+    <footer data-i18n="footer">Hamkhoonefy · part of Helpfy</footer>
+  </div>
+
+  <script src="platform.js"></script>
+</body>
+</html>

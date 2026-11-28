@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Helpfy Promo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1600px;
+      height: 1000px;
+      background: linear-gradient(135deg, #f4f6fc 0%, #e8ecf8 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      position: relative;
+      color: #0d0d0f;
+    }
+
+    /* Background decorative glows (Zenflow SaaS style) */
+    .glow-1 {
+      position: absolute;
+      top: -150px;
+      right: -100px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(143, 123, 255, 0.22) 0%, rgba(20, 40, 160, 0.05) 60%, transparent 80%);
+      border-radius: 50%;
+      z-index: 1;
+    }
+    .glow-2 {
+      position: absolute;
+      bottom: -200px;
+      left: -100px;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(20, 40, 160, 0.12) 0%, rgba(143, 123, 255, 0.08) 60%, transparent 80%);
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    /* Container layout */
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 80px 100px;
+    }
+
+    /* Left column: Branding & Tagline */
+    .left-col {
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(20, 40, 160, 0.08);
+      color: #1428a0;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      padding: 8px 16px;
+      border-radius: 30px;
+      width: fit-content;
+      text-transform: uppercase;
+    }
+
+    .badge-pill span {
+      width: 8px;
+      height: 8px;
+      background: #8f7bff;
+      border-radius: 50%;
+    }
+
+    h1.wordmark {
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #1428a0;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    p.tagline {
+      font-size: 32px;
+      font-weight: 700;
+      color: #0d0d0f;
+      line-height: 1.35;
+      letter-spacing: -0.5px;
+    }
+
+    p.subtext {
+      font-size: 18px;
+      color: #555869;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    .features-list {
+      display: flex;
+      gap: 24px;
+      margin-top: 12px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #1428a0;
+    }
+
+    .feature-item svg {
+      width: 18px;
+      height: 18px;
+      fill: #8f7bff;
+    }
+
+    /* Right column: Phone mockup with live currency exchange */
+    .right-col {
+      position: relative;
+      width: 440px;
+      height: 820px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 380px;
+      height: 780px;
+      background: #0d0d0f;
+      border-radius: 50px;
+      padding: 14px;
+      box-shadow: 0 30px 80px rgba(20, 40, 160, 0.28), 0 10px 30px rgba(0,0,0,0.15);
+      border: 4px solid #2a2e3d;
+      z-index: 5;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: #f8f9fd;
+      border-radius: 38px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Phone status bar */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0d0d0f;
+    }
+
+    /* App Header inside phone */
+    .app-header {
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .app-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1428a0;
+      letter-spacing: -0.3px;
+    }
+    .app-badge {
+      font-size: 11px;
+      font-weight: 700;
+      background: #8f7bff;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+
+    /* App content: Currency Exchange */
+    .app-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .exchange-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(20, 40, 160, 0.08);
+      border: 1px solid rgba(143, 123, 255, 0.15);
+    }
+
+    .ec-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .ec-currency {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ec-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #1428a0;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .ec-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0d0d0f;
+    }
+
+    .ec-sub {
+      font-size: 12px;
+      color: #717688;
+    }
+
+    .ec-rate {
+      font-size: 16px;
+      font-weight: 800;
+      color: #1428a0;
+      text-align: right;
+    }
+
+    .ec-input-box {
+      background: #f4f6fc;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #555869;
+    }
+
+    .ec-input-box span.val {
+      color: #0d0d0f;
+      font-weight: 800;
+    }
+
+    .btn-action {
+      background: #1428a0;
+      color: #fff;
+      width: 100%;
+      padding: 14px;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(20, 40, 160, 0.25);
+      margin-top: auto;
+      margin-bottom: 10px;
+    }
+
+    /* Floating currency tiles around the phone */
+    .float-tile {
+      position: absolute;
+      background: #ffffff;
+      padding: 14px 20px;
+      border-radius: 18px;
+      box-shadow: 0 16px 36px rgba(20, 40, 160, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 10;
+      border: 1px solid rgba(143, 123, 255, 0.2);
+    }
+
+    .ft-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(143, 123, 255, 0.15);
+      color: #1428a0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .ft-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ft-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0d0d0f;
+    }
+
+    .ft-val {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1428a0;
+    }
+
+    .tile-usd { top: 90px; left: -90px; }
+    .tile-eur { top: 270px; right: -100px; }
+    .tile-rub { bottom: 180px; left: -100px; }
+    .tile-usdt { bottom: 60px; right: -80px; }
+
+  </style>
+</head>
+<body>
+
+  <div class="glow-1"></div>
+  <div class="glow-2"></div>
+
+  <div class="container">
+    <div class="left-col">
+      <div class="badge-pill">
+        <span></span> Telegram Mini App
+      </div>
+      <h1 class="wordmark">Helpfy</h1>
+      <p class="tagline">Every service you need. One home.</p>
+      <p class="subtext">The ultimate fintech ecosystem for instant currency exchange, visa services, escrow, and housing — seamlessly inside Telegram.</p>
+      
+      <div class="features-list">
+        <div class="feature-item">
+          <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+          Live Rates
+        </div>
+        <div class="feature-item">
+          <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+          Instant Payouts
+        </div>
+        <div class="feature-item">
+          <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+          Zero Friction
+        </div>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <!-- Floating Tiles -->
+      <div class="float-tile tile-usd">
+        <div class="ft-icon" style="background: rgba(20,40,160,0.1); color: #1428a0;">$</div>
+        <div class="ft-info">
+          <span class="ft-title">USD / Toman</span>
+          <span class="ft-val">62,450 IRR</span>
+        </div>
+      </div>
+
+      <div class="float-tile tile-eur">
+        <div class="ft-icon" style="background: rgba(143,123,255,0.2); color: #8f7bff;">€</div>
+        <div class="ft-info">
+          <span class="ft-title">EUR / Toman</span>
+          <span class="ft-val">67,800 IRR</span>
+        </div>
+      </div>
+
+      <div class="float-tile tile-rub">
+        <div class="ft-icon" style="background: rgba(20,40,160,0.1); color: #1428a0;">₽</div>
+        <div class="ft-info">
+          <span class="ft-title">RUB / Toman</span>
+          <span class="ft-val">712 IRR</span>
+        </div>
+      </div>
+
+      <div class="float-tile tile-usdt">
+        <div class="ft-icon" style="background: rgba(34,197,94,0.15); color: #16a34a;">₮</div>
+        <div class="ft-info">
+          <span class="ft-title">USDT / Toman</span>
+          <span class="ft-val">62,600 IRR</span>
+        </div>
+      </div>
+
+      <!-- Phone Mockup -->
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="status-bar">
+            <span>9:41</span>
+            <span>5G 🔋</span>
+          </div>
+          <div class="app-header">
+            <span class="app-title">Exchangefy</span>
+            <span class="app-badge">Live</span>
+          </div>
+
+          <div class="app-body">
+            <!-- Exchange Card 1: USD -->
+            <div class="exchange-card">
+              <div class="ec-top">
+                <div class="ec-currency">
+                  <div class="ec-icon">$</div>
+                  <div>
+                    <div class="ec-name">USD Dollar</div>
+                    <div class="ec-sub">United States</div>
+                  </div>
+                </div>
+                <div class="ec-rate">62,450 Toman</div>
+              </div>
+              <div class="ec-input-box">
+                <span>You send</span>
+                <span class="val">1,000 USD</span>
+              </div>
+            </div>
+
+            <!-- Exchange Card 2: RUB -->
+            <div class="exchange-card" style="border-color: rgba(20,40,160,0.3);">
+              <div class="ec-top">
+                <div class="ec-currency">
+                  <div class="ec-icon" style="background: #8f7bff;">₽</div>
+                  <div>
+                    <div class="ec-name">Russian Ruble</div>
+                    <div class="ec-sub">Russia</div>
+                  </div>
+                </div>
+                <div class="ec-rate">712 Toman</div>
+              </div>
+              <div class="ec-input-box">
+                <span>You send</span>
+                <span class="val">50,000 RUB</span>
+              </div>
+            </div>
+
+            <!-- Exchange Card 3: USDT -->
+            <div class="exchange-card">
+              <div class="ec-top">
+                <div class="ec-currency">
+                  <div class="ec-icon" style="background: #16a34a;">₮</div>
+                  <div>
+                    <div class="ec-name">Tether USDT</div>
+                    <div class="ec-sub">Crypto / TRC20</div>
+                  </div>
+                </div>
+                <div class="ec-rate">62,600 Toman</div>
+              </div>
+            </div>
+
+            <div class="btn-action">Exchange Now</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

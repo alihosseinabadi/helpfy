@@ -1,0 +1,14 @@
+# private keys — copy config.example.js to config.local.js
+config.local.js
+.env
+.env.*
+
+# tooling
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# scratch
+*.tmp
+*.bak

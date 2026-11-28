@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f1f1f4" />
+  <title>Visafy — Helpfy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="visafy">
+
+  <div class="splash" id="splash">
+    <div class="halo"></div>
+    <div class="splash-inner">
+      <p class="splash-kicker">VISAFY</p>
+      <h1 class="splash-word splash-word-wide" aria-label="Visafy">
+        <span class="l">V</span><span class="l">i</span><span class="l">s</span><span class="l">a</span><span class="l">f</span><span class="l">y</span>
+      </h1>
+      <p class="splash-sub" data-i18n="splashSub">Visas, beautifully simple.</p>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <button class="back-btn" id="back-btn" aria-label="Back" title="Back">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <span class="wordmark" data-i18n="wordmark">Visafy</span>
+      </div>
+      <div class="top-actions">
+        <button class="theme-btn" id="theme-btn" aria-label="Switch to dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.4 13.3A8.6 8.6 0 1 1 10.7 3.6a6.8 6.8 0 0 0 9.7 9.7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="lang" role="tablist" aria-label="Language">
+          <button class="lang-btn active" data-lang="en" role="tab" aria-selected="true">EN</button>
+          <button class="lang-btn" data-lang="ru" role="tab" aria-selected="false">RU</button>
+          <button class="lang-btn" data-lang="fa" role="tab" aria-selected="false">FA</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="plat-wrap">
+      <section class="plat-hero plat-visa">
+        <p class="plat-kicker" data-i18n="eyebrow">Visas · Russia</p>
+        <h1 class="plat-title" data-i18n="title">Student, tour & work visas</h1>
+        <p class="plat-sub" data-i18n="sub">Invitations, checklists and timelines — managed end-to-end for Russia.</p>
+      </section>
+
+      <div class="plat-grid">
+        <div class="plat-feat">
+          <span class="plat-fico" style="background:linear-gradient(135deg,#6f5af0,#a891ff)">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 11h16l-2-6H6l-3 6Zm0 0v7h2m0 0h14m0 0v-4M6 11v3m12-3v3m-8-6V5c0-1.1.9-2 2-2s2 .9 2 2v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="plat-ft"><b></b><span></span></div>
+        </div>
+        <div class="plat-feat">
+          <span class="plat-fico" style="background:linear-gradient(135deg,#1428a0,#5f8ef7)">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7 3h3M7 3v18h10V3h-3m-1 10h-1m0 7V11m1 0h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <div class="plat-ft"><b></b><span></span></div>
+        </div>
+        <div class="plat-feat">
+          <span class="plat-fico" style="background:linear-gradient(135deg,#1fb35c,#5fd490)">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <div class="plat-ft"><b></b><span></span></div>
+        </div>
+      </div>
+
+      <div class="plat-note">
+        <span class="pulse">●</span>
+        <span data-i18n="soon">Full platform experience is launching soon.</span>
+      </div>
+    </main>
+
+    <footer data-i18n="footer">Visafy · part of Helpfy</footer>
+  </div>
+
+  <script src="platform.js"></script>
+</body>
+</html>

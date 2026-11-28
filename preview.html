@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helpfy — iPad Preview</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      font-family: -apple-system, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(1200px 760px at 78% -10%, rgba(205, 221, 255, 0.55), transparent 60%),
+        radial-gradient(1000px 760px at 8% 110%, rgba(255, 217, 226, 0.45), transparent 60%),
+        #ececf0;
+      overflow: hidden;
+      padding: 30px 16px;
+    }
+
+    .stage { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+
+    /* ===== iPad (silver) ===== */
+    .ipad {
+      position: relative;
+      width: 560px;
+      height: 806px;
+      border-radius: 46px;
+      padding: 15px;
+      background: linear-gradient(160deg, #f2f2f5, #c9c9d2 55%, #a3a3ad);
+      box-shadow:
+        inset 0 0 2px rgba(255, 255, 255, 0.9),
+        inset 0 1px 2px rgba(255, 255, 255, 0.7),
+        0 55px 100px rgba(70, 70, 90, 0.30),
+        0 14px 34px rgba(70, 70, 90, 0.18);
+    }
+
+    /* side buttons */
+    .btn {
+      position: absolute;
+      left: -2.5px;
+      width: 3.5px;
+      border-radius: 3px 0 0 3px;
+      background: linear-gradient(90deg, #d4d4dc, #9a9aa4);
+      box-shadow: 0 1px 1px rgba(255,255,255,0.7);
+    }
+    .btn.vol-u { top: 300px; height: 52px; }
+    .btn.vol-d { top: 360px; height: 52px; }
+    .ipad .power {
+      position: absolute;
+      right: -2.5px;
+      top: 330px;
+      width: 3.5px;
+      height: 92px;
+      border-radius: 0 3px 3px 0;
+      background: linear-gradient(270deg, #d4d4dc, #9a9aa4);
+      box-shadow: 0 1px 1px rgba(255,255,255,0.7);
+    }
+
+    /* front camera dot in bezel */
+    .camera {
+      position: absolute;
+      top: 6.5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #7f8ea6, #1e2433 70%);
+      box-shadow: 0 0 2px rgba(255,255,255,0.6);
+      z-index: 5;
+    }
+
+    .screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #f1f1f4;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #f1f1f4;
+    }
+
+    /* soft shadow under tablet */
+    .ipad::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -52px;
+      transform: translateX(-50%);
+      width: 78%;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(70, 70, 90, 0.32), transparent 70%);
+      filter: blur(12px);
+      z-index: -1;
+    }
+
+    .caption {
+      text-align: center;
+      color: rgba(45, 45, 52, 0.5);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .caption b { color: rgba(45, 45, 52, 0.85); font-weight: 600; display: block; font-size: 0.8rem; margin-bottom: 4px; letter-spacing: 0.1em; }
+
+    /* gentle float */
+    .ipad { animation: bob 8s ease-in-out infinite; }
+    @keyframes bob {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      50%      { transform: rotate(0.25deg) translateY(-9px); }
+    }
+
+    @media (max-width: 640px) {
+      .ipad { transform: scale(0.62); }
+      .ipad { animation: none; margin-bottom: -120px; }
+      body { overflow: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="ipad">
+      <span class="btn vol-u"></span>
+      <span class="btn vol-d"></span>
+      <span class="power"></span>
+      <span class="camera"></span>
+      <div class="screen">
+        <iframe src="index.html" title="Helpfy mini app"></iframe>
+      </div>
+    </div>
+    <div class="caption">
+      <b>Helpfy Mini App</b>
+      iPad Pro 11″ · portrait · live preview
+    </div>
+  </div>
+</body>
+</html>

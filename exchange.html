@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f1f1f4" />
+  <title>Exchangefy — Helpfy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="aurora" aria-hidden="true">
+    <span class="a1"></span><span class="a2"></span><span class="a3"></span>
+  </div>
+
+  <div class="splash" id="splash">
+    <div class="halo"></div>
+    <div class="splash-inner">
+      <p class="splash-kicker">EXCHANGEFY</p>
+      <h1 class="splash-word splash-word-wide" aria-label="Exchangefy">
+        <span class="l">E</span><span class="l">x</span><span class="l">c</span><span class="l">h</span><span class="l">a</span><span class="l">n</span><span class="l">g</span><span class="l">e</span><span class="l">f</span><span class="l">y</span>
+      </h1>
+      <p class="splash-sub" data-i18n="splashSub">Exchange, beautifully simple.</p>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <button class="back-btn" id="back-btn" aria-label="Back" title="Back">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <span class="wordmark">Exchangefy</span>
+      </div>
+      <div class="top-actions">
+        <button class="theme-btn" id="theme-btn" aria-label="Switch to dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.4 13.3A8.6 8.6 0 1 1 10.7 3.6a6.8 6.8 0 0 0 9.7 9.7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="lang" role="tablist" aria-label="Language">
+        <button class="lang-btn" data-lang="en" role="tab">EN</button>
+        <button class="lang-btn" data-lang="ru" role="tab">RU</button>
+        <button class="lang-btn" data-lang="fa" role="tab">FA</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-intro">
+      <p class="eyebrow" data-i18n="eyebrow">Live Rates</p>
+      <h2 id="headline" data-i18n="headline">Exchange to Toman</h2>
+      <p class="updated">
+        <span id="live-dot" class="live-dot"></span>
+        <span id="updated" data-i18n="updated">Rates update live</span>
+      </p>
+    </section>
+
+    <section class="rate-strip">
+      <span class="strip-title" data-i18n="stripTitle">1 unit → Toman</span>
+      <div class="rate-strip-grid">
+        <div class="rchip">
+          <span class="rc-code rc-rub">RUB</span>
+          <span class="rc-val" id="chip-rub">—</span>
+        </div>
+        <div class="rchip">
+          <span class="rc-code rc-usd">USD</span>
+          <span class="rc-val" id="chip-usd">—</span>
+        </div>
+        <div class="rchip">
+          <span class="rc-code rc-usdt">USDT</span>
+          <span class="rc-val" id="chip-usdt">—</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="grid">
+
+      <article class="card accent-blue ex-wide" data-pair="rub">
+        <div class="ex-top">
+          <div class="cur">
+            <span class="cur-dot dot-rub">Р</span>
+            <div class="cur-meta">
+              <span class="cur-code">RUB · ₽</span>
+              <span class="cur-name" data-i18n="rubTitle">Ruble → Toman</span>
+            </div>
+          </div>
+          <span class="cur-rate"><span id="rub-rate" class="rate-num">—</span></span>
+        </div>
+        <div class="ex-io">
+          <div class="io">
+            <span class="io-code">RUB</span>
+            <input id="rub-in" class="amt b-in" type="number" inputmode="decimal" placeholder="0" value="100" />
+          </div>
+          <div class="arrow">→</div>
+          <div class="io out">
+            <span class="io-code">IRR</span>
+            <input id="rub-out" class="amt b-out" type="number" placeholder="0" readonly />
+            <button class="copy-btn" data-copy="rub" aria-label="Copy result" title="Copy">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v1.5" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card accent-green ex-wide" data-pair="usd">
+        <div class="ex-top">
+          <div class="cur">
+            <span class="cur-dot dot-usd">$</span>
+            <div class="cur-meta">
+              <span class="cur-code">USD · $</span>
+              <span class="cur-name" data-i18n="usdTitle">Dollar → Toman</span>
+            </div>
+          </div>
+          <span class="cur-rate"><span id="usd-rate" class="rate-num">—</span></span>
+        </div>
+        <div class="ex-io">
+          <div class="io">
+            <span class="io-code">USD</span>
+            <input id="usd-in" class="amt b-in" type="number" inputmode="decimal" placeholder="0" value="1" />
+          </div>
+          <div class="arrow">→</div>
+          <div class="io out">
+            <span class="io-code">IRR</span>
+            <input id="usd-out" class="amt b-out" type="number" placeholder="0" readonly />
+            <button class="copy-btn" data-copy="usd" aria-label="Copy result" title="Copy">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v1.5" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card accent-teal ex-wide" data-pair="usdt">
+        <div class="ex-top">
+          <div class="cur">
+            <span class="cur-dot dot-usdt">₮</span>
+            <div class="cur-meta">
+              <span class="cur-code">USDT · ₮</span>
+              <span class="cur-name" data-i18n="usdtTitle">Tether → Toman</span>
+            </div>
+          </div>
+          <span class="cur-rate"><span id="usdt-rate" class="rate-num">—</span></span>
+        </div>
+        <div class="ex-io">
+          <div class="io">
+            <span class="io-code">USDT</span>
+            <input id="usdt-in" class="amt b-in" type="number" inputmode="decimal" placeholder="0" value="1" />
+          </div>
+          <div class="arrow">→</div>
+          <div class="io out">
+            <span class="io-code">IRR</span>
+            <input id="usdt-out" class="amt b-out" type="number" placeholder="0" readonly />
+            <button class="copy-btn" data-copy="usdt" aria-label="Copy result" title="Copy">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v1.5" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card accent-blue ex-wide note-card">
+        <p data-i18n="note">Toman = 10 IRR · live reference rates · market rates on request</p>
+      </article>
+    </main>
+
+    <footer>
+      <span data-i18n="footer">Exchangefy · part of Helpfy</span>
+    </footer>
+  </div>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="exchange.js"></script>
+</body>
+</html>
