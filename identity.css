@@ -6518,3 +6518,35 @@ html[data-theme="dark"] #screen-exchange .exr-sym--rub {
   color: var(--ink) !important;
 }
 
+
+/* --- 40g. last amber + green spots inside the exchange flow --- */
+#services .svc-card.svc-ex .svc-cta { color: rgba(255, 255, 255, .74) !important; }
+#services .svc-card.svc-ex .svc-kicker { color: rgba(255, 255, 255, .64) !important; }
+
+#screen-exchange .exr-notif-tag {
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface)) !important;
+  color: var(--ink) !important;
+  border-color: color-mix(in srgb, var(--ink) 14%, transparent) !important;
+}
+#screen-exchange .exr-notify-ic,
+html[data-theme="dark"] #screen-exchange .exr-notify-ic,
+#screen-exchange .exr-w-ava,
+html[data-theme="dark"] #screen-exchange .exr-w-ava {
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface)) !important;
+  color: var(--ink) !important;
+}
+#screen-exchange .exr-tier--club .exr-tier-ic,
+html[data-theme="dark"] #screen-exchange .exr-tier--club .exr-tier-ic {
+  color: inherit !important;
+}
+#screen-exchange .exr-tx-ic.is-buy,
+html[data-theme="dark"] #screen-exchange .exr-tx-ic.is-buy {
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface)) !important;
+  color: var(--ink) !important;
+}
+#screen-exchange .exr-tick b.is-up,
+#screen-exchange .exr-wfig--net b,
+#screen-exchange .exr-wrow--net b,
+#screen-exchange .exr-tx-amt.is-in { color: var(--ink) !important; }
+#screen-exchange .exr-go.is-done { background: var(--ink) !important; color: var(--surface) !important; }
+

@@ -3255,7 +3255,7 @@ function assistMascot(cls) {
   const nm = (typeof hmUserName === "function" ? hmUserName() : "") || "salam";
   const hasShape = p.shape !== undefined && p.shape !== null && p.shape !== "";
   return stickerAvatar(nm, cls || "stk-float", {
-    tone: p.tone || "sage",
+    tone: p.tone || "graphite",
     shape: hasShape ? Number(p.shape) : 0
   });
 }
@@ -3307,7 +3307,7 @@ function stkOpts(p) {
   const prof = p || {};
   const hasShape = prof.shape !== undefined && prof.shape !== null && prof.shape !== "" && !isNaN(Number(prof.shape));
   return {
-    tone: prof.tone || "sage",
+    tone: prof.tone || "graphite",
     shape: hasShape ? Number(prof.shape) : stkSeed(prof.name || "salam") % STK_SHAPES.length
   };
 }
@@ -3676,7 +3676,7 @@ document.getElementById("h-sheet-body")?.addEventListener("click", (e) => {
 let hxSheetType = null;
 let hxSheetReturn = null;
 let hxMeSel = [];
-let hxMeTone = "sage";
+let hxMeTone = "graphite";
 let hxMeShape = null;
 
 function hxSheetOpt(label, active, attrs, count) {
@@ -3756,7 +3756,7 @@ function hxSheetBody(type) {
     const p = hxProfile();
     const prof = (typeof profGet === "function" ? profGet() : {}) || {};
     const nm = p.name || prof.name || "";
-    const tone = hxMeTone || "sage";
+    const tone = hxMeTone || "graphite";
     const shape = hxMeShape == null ? stkOpts({ name: nm }).shape : hxMeShape;
     return `<div class="hx-me-head">
         <span class="hx-me-big" id="hx-me-big">${stickerAvatar(nm || "salam", "stk-float", { tone, shape })}</span>
@@ -3820,7 +3820,7 @@ function hxOpenSheet(type) {
   hxSheetReturn = document.activeElement;
   const hxp = hxProfile();
   hxMeSel = hState.life.slice();
-  hxMeTone = hxp.tone || "sage";
+  hxMeTone = hxp.tone || "graphite";
   hxMeShape = (hxp.shape === undefined || hxp.shape === null || hxp.shape === "" || isNaN(Number(hxp.shape)))
     ? null : Number(hxp.shape);
   if (wrap._t) { clearTimeout(wrap._t); wrap._t = null; }
@@ -4247,7 +4247,7 @@ function openMyProfile(notice) {
     name: cur.name || "", age: cur.age || "", gender: cur.gender || "any",
     contact: cur.contact || "", budget: cur.budget || 0,
     life: [...(cur.life || [])], photo: cur.photo || "",
-    tone: curHx.tone || cur.tone || "sage", shape: curShape
+    tone: curHx.tone || cur.tone || "graphite", shape: curShape
   };
   const d = profDraft;
   const avHtml = () => d.photo

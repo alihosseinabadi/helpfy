@@ -9724,8 +9724,40 @@ html[data-theme="dark"] #screen-exchange .exr-sym--rub {
 }
 
 
+/* --- 40g. last amber + green spots inside the exchange flow --- */
+#services .svc-card.svc-ex .svc-cta { color: rgba(255, 255, 255, .74) !important; }
+#services .svc-card.svc-ex .svc-kicker { color: rgba(255, 255, 255, .64) !important; }
+
+#screen-exchange .exr-notif-tag {
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface)) !important;
+  color: var(--ink) !important;
+  border-color: color-mix(in srgb, var(--ink) 14%, transparent) !important;
+}
+#screen-exchange .exr-notify-ic,
+html[data-theme="dark"] #screen-exchange .exr-notify-ic,
+#screen-exchange .exr-w-ava,
+html[data-theme="dark"] #screen-exchange .exr-w-ava {
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface)) !important;
+  color: var(--ink) !important;
+}
+#screen-exchange .exr-tier--club .exr-tier-ic,
+html[data-theme="dark"] #screen-exchange .exr-tier--club .exr-tier-ic {
+  color: inherit !important;
+}
+#screen-exchange .exr-tx-ic.is-buy,
+html[data-theme="dark"] #screen-exchange .exr-tx-ic.is-buy {
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface)) !important;
+  color: var(--ink) !important;
+}
+#screen-exchange .exr-tick b.is-up,
+#screen-exchange .exr-wfig--net b,
+#screen-exchange .exr-wrow--net b,
+#screen-exchange .exr-tx-amt.is-in { color: var(--ink) !important; }
+#screen-exchange .exr-go.is-done { background: var(--ink) !important; color: var(--surface) !important; }
+
+
 </style>
-<meta name="helpfy-build" content="2026-11-28T11:54:49.721Z" />
+<meta name="helpfy-build" content="2026-11-28T11:59:41.312Z" />
 </head>
 <body>
 
@@ -14802,7 +14834,7 @@ function assistMascot(cls) {
   const nm = (typeof hmUserName === "function" ? hmUserName() : "") || "salam";
   const hasShape = p.shape !== undefined && p.shape !== null && p.shape !== "";
   return stickerAvatar(nm, cls || "stk-float", {
-    tone: p.tone || "sage",
+    tone: p.tone || "graphite",
     shape: hasShape ? Number(p.shape) : 0
   });
 }
@@ -14854,7 +14886,7 @@ function stkOpts(p) {
   const prof = p || {};
   const hasShape = prof.shape !== undefined && prof.shape !== null && prof.shape !== "" && !isNaN(Number(prof.shape));
   return {
-    tone: prof.tone || "sage",
+    tone: prof.tone || "graphite",
     shape: hasShape ? Number(prof.shape) : stkSeed(prof.name || "salam") % STK_SHAPES.length
   };
 }
@@ -15223,7 +15255,7 @@ document.getElementById("h-sheet-body")?.addEventListener("click", (e) => {
 let hxSheetType = null;
 let hxSheetReturn = null;
 let hxMeSel = [];
-let hxMeTone = "sage";
+let hxMeTone = "graphite";
 let hxMeShape = null;
 
 function hxSheetOpt(label, active, attrs, count) {
@@ -15303,7 +15335,7 @@ function hxSheetBody(type) {
     const p = hxProfile();
     const prof = (typeof profGet === "function" ? profGet() : {}) || {};
     const nm = p.name || prof.name || "";
-    const tone = hxMeTone || "sage";
+    const tone = hxMeTone || "graphite";
     const shape = hxMeShape == null ? stkOpts({ name: nm }).shape : hxMeShape;
     return `<div class="hx-me-head">
         <span class="hx-me-big" id="hx-me-big">${stickerAvatar(nm || "salam", "stk-float", { tone, shape })}</span>
@@ -15367,7 +15399,7 @@ function hxOpenSheet(type) {
   hxSheetReturn = document.activeElement;
   const hxp = hxProfile();
   hxMeSel = hState.life.slice();
-  hxMeTone = hxp.tone || "sage";
+  hxMeTone = hxp.tone || "graphite";
   hxMeShape = (hxp.shape === undefined || hxp.shape === null || hxp.shape === "" || isNaN(Number(hxp.shape)))
     ? null : Number(hxp.shape);
   if (wrap._t) { clearTimeout(wrap._t); wrap._t = null; }
@@ -15794,7 +15826,7 @@ function openMyProfile(notice) {
     name: cur.name || "", age: cur.age || "", gender: cur.gender || "any",
     contact: cur.contact || "", budget: cur.budget || 0,
     life: [...(cur.life || [])], photo: cur.photo || "",
-    tone: curHx.tone || cur.tone || "sage", shape: curShape
+    tone: curHx.tone || cur.tone || "graphite", shape: curShape
   };
   const d = profDraft;
   const avHtml = () => d.photo
