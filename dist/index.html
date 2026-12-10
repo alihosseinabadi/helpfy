@@ -9757,7 +9757,1266 @@ html[data-theme="dark"] #screen-exchange .exr-tx-ic.is-buy {
 
 
 </style>
-<meta name="helpfy-build" content="2026-11-28T11:59:41.312Z" />
+  <style data-src="home-v3.css">
+/* ==========================================================================
+   HELPFY — HOME V3  ·  "Studio"
+   --------------------------------------------------------------------------
+   An additive visual layer for the Home screen only. It loads after
+   identity.css and re-dresses the existing markup; no element, id or JS hook
+   is renamed, so every control keeps working exactly as before.
+
+   Ideas: one warm ground, white "paper" cards with hairline borders and a
+   soft top light, a single bronze accent used only where it earns attention,
+   an editorial headline, and a bento of service tiles with real numbers.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1 · TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  --v3-bg: #EDE8DF;
+  --v3-bg-2: #E4DED2;
+  --v3-card: #FCFAF6;
+  --v3-card-2: #F4F0E7;
+  --v3-ink: #191713;
+  --v3-ink-2: #55504A;
+  --v3-muted: #7A736A;
+  --v3-hair: rgba(25, 23, 19, .09);
+  --v3-hair-2: rgba(25, 23, 19, .16);
+  --v3-bronze: #A9762F;
+  --v3-bronze-soft: rgba(169, 118, 47, .12);
+  --v3-dark: #14130F;
+  --v3-on-dark: #F7F3EA;
+  --v3-shadow:
+    0 1px 2px rgba(64, 46, 20, .05),
+    0 26px 48px -34px rgba(64, 46, 20, .55);
+  --v3-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+html[data-theme="dark"] {
+  --v3-bg: #0F0E0C;
+  --v3-bg-2: #131210;
+  --v3-card: #1B1916;
+  --v3-card-2: #242019;
+  --v3-ink: #F3EFE7;
+  --v3-ink-2: #C9C2B6;
+  --v3-muted: #9B9488;
+  --v3-hair: rgba(243, 239, 231, .10);
+  --v3-hair-2: rgba(243, 239, 231, .18);
+  --v3-bronze: #C69455;
+  --v3-bronze-soft: rgba(198, 148, 85, .14);
+  --v3-dark: #080706;
+  --v3-on-dark: #F7F3EA;
+  --v3-shadow:
+    0 1px 2px rgba(0, 0, 0, .5),
+    0 28px 52px -34px rgba(0, 0, 0, .95);
+}
+
+/* --------------------------------------------------------------------------
+   2 · GROUND
+   -------------------------------------------------------------------------- */
+html { background-color: var(--v3-bg-2) !important; }
+body {
+  background:
+    radial-gradient(920px 460px at 50% -180px, rgba(255, 255, 255, .55), transparent 62%),
+    linear-gradient(180deg, var(--v3-bg) 0%, var(--v3-bg-2) 100%) !important;
+  background-attachment: fixed !important;
+  /* solid fallback so overscroll / tall pages never flash white */
+  background-color: var(--v3-bg-2) !important;
+}
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(760px 400px at 50% -160px, rgba(169, 118, 47, .10), transparent 62%),
+    linear-gradient(180deg, var(--v3-bg) 0%, var(--v3-bg-2) 100%) !important;
+  background-color: var(--v3-bg-2) !important;
+}
+
+.app { padding-top: 2px; }
+
+/* --------------------------------------------------------------------------
+   3 · TOP BAR  —  wordmark · language · theme · sign in
+   -------------------------------------------------------------------------- */
+.topbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: calc(10px + env(safe-area-inset-top)) 0 8px !important;
+  margin: 0 !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 60 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* full-bleed backdrop, because .app has side padding */
+.topbar::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 -16px -14px !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background: linear-gradient(180deg, var(--v3-bg) 0%, var(--v3-bg) 78%, rgba(237, 232, 223, 0) 100%) !important;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+html[data-theme="dark"] .topbar::before {
+  background: linear-gradient(180deg, var(--v3-bg) 0%, var(--v3-bg) 78%, rgba(15, 14, 12, 0) 100%) !important;
+}
+/* legacy paints a 92% veil on the sticky bar; the gradient above does that job,
+   so drop the veil to avoid a grey cast over the sand ground */
+.topbar.scrolled {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.topbar.scrolled::before { opacity: 1; }
+.topbar::after {
+  content: "" !important;
+  position: absolute;
+  inset: auto -16px 4px;
+  height: 1px;
+  background: var(--v3-hair);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.topbar.scrolled::after { opacity: 1; }
+
+.topbar .brand {
+  position: static !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex: 0 0 auto !important;
+}
+/* the wordmark's dot is the only mark: bronze, ringed, aligned with the cap */
+.topbar .brand .wordmark::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  margin-inline-end: 9px !important;
+  margin-block-end: 0 !important;
+  vertical-align: 2px !important;
+  background: var(--v3-bronze) !important;
+  box-shadow: 0 0 0 3px var(--v3-bronze-soft) !important;
+}
+.topbar .wordmark {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  letter-spacing: -.045em !important;
+  color: var(--v3-ink) !important;
+  line-height: 1 !important;
+  text-transform: none !important;
+}
+html[data-theme="dark"] .topbar .wordmark { color: var(--v3-ink) !important; }
+
+.top-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-inline-start: auto !important;
+}
+
+/* language + theme: quiet circular chips */
+.lang-wrap { position: relative; }
+.lang-btn,
+.theme-btn {
+  height: 34px !important;
+  min-height: 0 !important;
+  width: 34px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: var(--v3-card) !important;
+  border: 1px solid var(--v3-hair) !important;
+  color: var(--v3-ink) !important;
+  box-shadow: 0 1px 2px rgba(64, 46, 20, .05) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform .18s var(--v3-ease), background .2s ease;
+}
+.lang-btn { width: auto !important; padding: 0 11px 0 12px !important; gap: 4px !important; border-radius: 999px !important; }
+.lang-btn .lang-code { font-size: 11px !important; font-weight: 750 !important; letter-spacing: .02em !important; }
+.lang-btn .caret { width: 11px !important; height: 11px !important; opacity: .55; }
+.theme-btn svg { width: 15px !important; height: 15px !important; }
+.lang-btn:active,
+.theme-btn:active { transform: scale(.94); }
+
+.signin-pill,
+.topbar .signin-pill {
+  height: 34px !important;
+  min-height: 0 !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  background: var(--v3-ink) !important;
+  border: 1px solid var(--v3-ink) !important;
+  color: var(--v3-bg) !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.01em !important;
+  box-shadow: 0 8px 18px -12px rgba(25, 23, 19, .9) !important;
+  transition: transform .18s var(--v3-ease);
+}
+html[data-theme="dark"] .signin-pill,
+html[data-theme="dark"] .topbar .signin-pill {
+  background: var(--v3-ink) !important;
+  border-color: var(--v3-ink) !important;
+  color: #14130F !important;
+}
+.signin-pill:active,
+.topbar .signin-pill:active { transform: scale(.96); }
+.signin-pill[hidden] { display: none !important; }
+
+.avatar {
+  width: 34px !important;
+  height: 34px !important;
+  min-height: 0 !important;
+  border-radius: 50% !important;
+  background: var(--v3-ink) !important;
+  color: var(--v3-bg) !important;
+  box-shadow: 0 0 0 2px var(--v3-card), 0 0 0 3px var(--v3-hair) !important;
+}
+
+/* language menu, matched to the new chrome */
+.lang-menu {
+  border-radius: 16px !important;
+  border: 1px solid var(--v3-hair) !important;
+  background: var(--v3-card) !important;
+  box-shadow: 0 24px 44px -28px rgba(25, 23, 19, .55) !important;
+  padding: 6px !important;
+}
+.lang-opt { border-radius: 11px !important; font-size: 12.5px !important; }
+.lang-opt.active { background: var(--v3-card-2) !important; }
+
+/* --------------------------------------------------------------------------
+   4 · HELLO ROW
+   -------------------------------------------------------------------------- */
+#screen-home .hm-hello {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 10px 2px 14px !important;
+}
+#screen-home .hm-hello-av {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  /* no disc of our own: the graphite sticker is the avatar */
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow:
+    0 0 0 2px var(--v3-card),
+    0 0 0 3.5px var(--v3-bronze),
+    0 10px 22px -12px rgba(25, 23, 19, .75) !important;
+  overflow: visible !important;
+}
+/* legacy sized the sticker at 56px, which got cropped by the ring */
+#screen-home .hm-hello-av .stk { --stk: 44px !important; }
+#screen-home .hm-hello-av .stk > svg { display: block; }
+#screen-home .hm-hello-tx {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1px !important;
+  min-width: 0 !important;
+}
+#screen-home .hm-hello-tx b {
+  font-size: 15.5px !important;
+  font-weight: 750 !important;
+  letter-spacing: -.025em !important;
+  color: var(--v3-ink) !important;
+  line-height: 1.15 !important;
+}
+#screen-home .hm-hello-tx span {
+  font-size: 12px !important;
+  font-weight: 450 !important;
+  letter-spacing: -.005em !important;
+  color: var(--v3-muted) !important;
+  line-height: 1.3 !important;
+}
+#screen-home .hm-hello-go {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  margin-inline-start: auto !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--v3-hair) !important;
+  background: transparent !important;
+  color: var(--v3-muted) !important;
+  display: grid !important;
+  place-items: center !important;
+  transition: background .2s ease, transform .18s var(--v3-ease);
+}
+#screen-home .hm-hello-go svg { width: 13px !important; height: 13px !important; }
+#screen-home .hm-hello-go:active { transform: scale(.92); background: var(--v3-card) !important; }
+html[dir="rtl"] #screen-home .hm-hello-go svg { transform: scaleX(-1); }
+
+/* --------------------------------------------------------------------------
+   5 · HERO
+   -------------------------------------------------------------------------- */
+#screen-home .hero {
+  position: relative !important;
+  overflow: hidden !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 20px 20px 0 !important;
+  border-radius: 30px !important;
+  border: 1px solid var(--v3-hair) !important;
+  background:
+    radial-gradient(120% 86% at 104% -12%, rgba(169, 118, 47, .13), transparent 58%),
+    linear-gradient(180deg, #FFFDFA 0%, var(--v3-card) 46%, #F7F2E9 100%) !important;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    var(--v3-shadow) !important;
+  color: var(--v3-ink) !important;
+  isolation: isolate;
+}
+html[data-theme="dark"] #screen-home .hero {
+  background:
+    radial-gradient(120% 86% at 104% -12%, rgba(198, 148, 85, .16), transparent 58%),
+    linear-gradient(180deg, #23201B 0%, #1B1916 52%, #171512 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .06),
+    var(--v3-shadow) !important;
+}
+/* a slow, barely-there aura so the card feels alive */
+#screen-home .hero::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -40% -20% auto auto !important;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(169, 118, 47, .16), transparent 62%);
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+#screen-home .hero::after { content: none !important; display: none !important; }
+
+#screen-home .hero-scene {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+
+#screen-home .hero-badge {
+  order: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  margin: 0 0 14px !important;
+  padding: 5px 10px 5px 8px !important;
+  border: 1px solid var(--v3-hair) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .62) !important;
+  color: var(--v3-ink-2) !important;
+  font-size: 9.5px !important;
+  font-weight: 650 !important;
+  letter-spacing: .09em !important;
+  text-transform: uppercase !important;
+  line-height: 1 !important;
+}
+html[data-theme="dark"] #screen-home .hero-badge {
+  background: rgba(255, 255, 255, .05) !important;
+  color: var(--v3-ink-2) !important;
+}
+.badge-dot {
+  width: 5px !important;
+  height: 5px !important;
+  border-radius: 50% !important;
+  background: var(--v3-bronze) !important;
+  box-shadow: 0 0 0 3px var(--v3-bronze-soft) !important;
+}
+
+#screen-home .hero h1 {
+  order: 2 !important;
+  margin: 0 !important;
+  max-width: 13ch !important;
+  font-family: var(--f-disp, "Inter", sans-serif) !important;
+  font-size: clamp(30px, 8.9vw, 37px) !important;
+  font-weight: 800 !important;
+  line-height: .99 !important;
+  letter-spacing: -.05em !important;
+  color: var(--v3-ink) !important;
+  text-shadow: none !important;
+  text-wrap: balance !important;
+}
+html[dir="rtl"] #screen-home .hero h1 {
+  font-family: var(--f-fa, "Vazirmatn", "Inter", system-ui, sans-serif) !important;
+  letter-spacing: 0 !important;
+  line-height: 1.22 !important;
+  max-width: 16ch !important;
+}
+
+#screen-home .hero-sub {
+  order: 3 !important;
+  margin: 11px 0 0 !important;
+  max-width: 31ch !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+  letter-spacing: -.005em !important;
+  color: var(--v3-muted) !important;
+  text-shadow: none !important;
+}
+
+#screen-home .hero-cta {
+  order: 4 !important;
+  width: 100% !important;
+  margin: 18px 0 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  justify-content: flex-start !important;
+}
+#screen-home .hero-cta .btn,
+#screen-home .hero-cta .btn-dark {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  min-height: 46px !important;
+  padding: 0 16px !important;
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  background: var(--v3-ink) !important;
+  color: var(--v3-bg) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.01em !important;
+  box-shadow: 0 10px 22px -14px rgba(25, 23, 19, .85) !important;
+  transition: transform .18s var(--v3-ease);
+}
+#screen-home .hero-cta .btn::after {
+  content: "\2192" !important;
+  margin-inline-start: 4px !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  color: var(--v3-bronze) !important;
+  transition: transform .28s var(--v3-ease) !important;
+}
+html[dir="rtl"] #screen-home .hero-cta .btn::after {
+  content: "\2190" !important;
+}
+#screen-home .hero-cta .btn-outline {
+  flex: 0 0 auto !important;
+  background: transparent !important;
+  border: 1px solid var(--v3-hair-2) !important;
+  color: var(--v3-ink) !important;
+  box-shadow: none !important;
+}
+/* the Support pill already carries an icon: no arrow, in either direction.
+   (The RTL arrow rule is more specific, so it has to be named explicitly.) */
+#screen-home .hero-cta .btn-outline::after,
+html[dir="rtl"] #screen-home .hero-cta .btn-outline::after { content: none !important; display: none !important; }
+#screen-home .hero-cta .btn:active,
+#screen-home .hero-cta .btn-outline:active { transform: scale(.97); }
+#screen-home .hero-cta .btn .btn-ico,
+#screen-home .hero-cta .btn-outline .btn-ico { width: 15px !important; height: 15px !important; opacity: .9; }
+
+/* the three quiet facts, as one line of small caps */
+#hero-stats {
+  order: 5 !important;
+  display: flex !important;
+  grid-template-columns: none !important;
+  align-items: stretch !important;
+  /* the hero scene is a flex column with align-items:flex-start, which would
+     shrink-wrap this strip and cut its hairline short — stretch it instead */
+  align-self: stretch !important;
+  width: auto !important;
+  margin: 16px -20px 0 !important;
+  padding: 14px 20px 16px !important;
+  border-top: 1px solid var(--v3-hair) !important;
+  background: none !important;
+  gap: 0 !important;
+}
+html[data-theme="dark"] #hero-stats { background: none !important; }
+#screen-home .hero-stat {
+  flex: 1 1 0 !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: baseline !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 0 4px !important;
+  min-width: 0 !important;
+  font-size: 9px !important;
+  font-weight: 650 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  line-height: 1.2 !important;
+  color: var(--v3-muted) !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+#screen-home .hero-stat + .hero-stat { border-inline-start: 1px solid var(--v3-hair) !important; }
+#screen-home .hero-stat b {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: -.02em !important;
+  text-transform: none !important;
+  color: var(--v3-ink) !important;
+}
+html[lang="ru"] #screen-home .hero-stat { font-size: 7.5px !important; letter-spacing: .02em !important; }
+html[lang="fa"] #screen-home .hero-stat { font-size: 8px !important; letter-spacing: 0 !important; }
+#screen-home .hero-stat .hs-live {
+  width: 5px !important;
+  height: 5px !important;
+  border-radius: 50% !important;
+  background: var(--v3-bronze) !important;
+  box-shadow: 0 0 0 2.5px var(--v3-bronze-soft) !important;
+  flex: none;
+  align-self: center;
+  margin: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   6 · ASK PANEL
+   -------------------------------------------------------------------------- */
+#screen-home .assist {
+  position: relative !important;
+  margin: 12px 0 0 !important;
+  padding: 17px 16px 16px !important;
+  border-radius: 26px !important;
+  border: 1px solid var(--v3-hair) !important;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(169, 118, 47, .07), transparent 55%),
+    var(--v3-card) !important;
+  box-shadow: inset 0 1px 0 #fff, var(--v3-shadow) !important;
+  overflow: visible !important;
+}
+html[data-theme="dark"] #screen-home .assist {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), var(--v3-shadow) !important;
+}
+#screen-home .assist-head {
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+}
+#screen-home .assist-ico {
+  position: relative !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  border-radius: 13px !important;
+  background: linear-gradient(158deg, #2A241B 0%, #100E0B 100%) !important;
+  color: #E8C89B !important;
+  display: grid !important;
+  place-items: center !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    0 10px 20px -12px rgba(25, 23, 19, .8) !important;
+}
+#screen-home .assist-ico svg { width: 17px !important; height: 17px !important; }
+html[data-theme="dark"] #screen-home .assist-ico {
+  background: linear-gradient(158deg, #F7F2E8 0%, #E6DCCB 100%) !important;
+  color: #1B1916 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .7),
+    0 10px 22px -12px rgba(0, 0, 0, .9) !important;
+}
+html[data-theme="dark"] #screen-home .assist-ico svg { color: #1B1916 !important; }
+/* the little "online" pip is bronze, not a stray green */
+#screen-home .assist-ico::before {
+  content: "" !important;
+  position: absolute !important;
+  inset-block-end: -2px !important;
+  inset-inline-end: -2px !important;
+  width: 11px !important;
+  height: 11px !important;
+  border-radius: 50% !important;
+  background: var(--v3-bronze) !important;
+  border: 2.5px solid var(--v3-card) !important;
+  box-shadow: 0 0 0 3px var(--v3-bronze-soft) !important;
+  z-index: 2 !important;
+}
+#screen-home .assist-meta { min-width: 0 !important; }
+#screen-home .assist-meta h2 {
+  margin: 0 !important;
+  font-family: var(--f-disp, "Inter", sans-serif) !important;
+  font-size: 16px !important;
+  font-weight: 750 !important;
+  letter-spacing: -.03em !important;
+  line-height: 1.15 !important;
+  color: var(--v3-ink) !important;
+  text-shadow: none !important;
+}
+#screen-home .assist-meta p {
+  margin: 2px 0 0 !important;
+  font-size: 11.5px !important;
+  line-height: 1.35 !important;
+  color: var(--v3-muted) !important;
+}
+
+#screen-home .askbox {
+  margin: 13px 0 0 !important;
+  height: 52px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 0 6px 0 13px !important;
+  border-radius: 16px !important;
+  border: 1px solid transparent !important;
+  background: var(--v3-card-2) !important;
+  box-shadow: inset 0 1px 2px rgba(64, 46, 20, .06) !important;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+#screen-home .askbox:focus-within {
+  background: var(--v3-card) !important;
+  border-color: rgba(169, 118, 47, .55) !important;
+  box-shadow: 0 0 0 4px var(--v3-bronze-soft) !important;
+}
+#screen-home .ask-lens { width: 16px !important; height: 16px !important; color: var(--v3-muted) !important; flex: none; }
+#screen-home .ask-input {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  border: 0 !important;
+  background: transparent !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--v3-ink) !important;
+  padding: 0 !important;
+  outline: none !important;
+}
+#screen-home .ask-input::placeholder { color: var(--v3-muted) !important; font-weight: 450 !important; }
+#screen-home .ask-btn {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  border-radius: 12px !important;
+  border: 0 !important;
+  background: var(--v3-ink) !important;
+  color: var(--v3-bg) !important;
+  display: grid !important;
+  place-items: center !important;
+  box-shadow: 0 8px 18px -12px rgba(25, 23, 19, .9) !important;
+  transition: transform .18s var(--v3-ease), background .2s ease;
+}
+#screen-home .ask-btn svg { width: 17px !important; height: 17px !important; }
+#screen-home .ask-btn:active { transform: scale(.93); }
+
+#screen-home .ask-chips {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 7px !important;
+  margin: 11px 0 0 !important;
+}
+#screen-home .ask-chip {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  min-height: 40px !important;
+  padding: 9px 12px !important;
+  border-radius: 13px !important;
+  border: 1px solid var(--v3-hair) !important;
+  background: transparent !important;
+  color: var(--v3-ink-2) !important;
+  font-size: 11.5px !important;
+  font-weight: 550 !important;
+  line-height: 1.28 !important;
+  text-align: start !important;
+  transition: background .18s ease, border-color .18s ease, transform .18s var(--v3-ease);
+}
+#screen-home .ask-chip::before { content: none !important; display: none !important; }
+#screen-home .ask-chip:active { transform: scale(.98); background: var(--v3-card-2) !important; }
+@media (hover: hover) and (pointer: fine) {
+  #screen-home .ask-chip:hover { background: var(--v3-card-2) !important; border-color: var(--v3-hair-2) !important; }
+}
+
+/* the answer is a flex row (sticker + bubble): style the bubble, not the row */
+#screen-home .answer {
+  margin-top: 14px !important;
+  gap: 10px !important;
+  border: 0 !important;
+  background: none !important;
+  border-radius: 0 !important;
+  color: var(--v3-ink) !important;
+}
+#screen-home .ans-av { width: 38px !important; height: 38px !important; }
+#screen-home .ans-av .stk { --stk: 38px !important; }
+#screen-home .ans-body {
+  border-radius: 18px !important;
+  border-start-start-radius: 6px !important;
+  border: 1px solid var(--v3-hair) !important;
+  background: var(--v3-card) !important;
+  box-shadow: inset 0 1px 0 #fff, var(--v3-shadow) !important;
+  padding: 14px 15px 15px !important;
+  color: var(--v3-ink) !important;
+}
+html[data-theme="dark"] #screen-home .ans-body {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), var(--v3-shadow) !important;
+}
+#screen-home .ans-title {
+  font-size: 14.5px !important;
+  font-weight: 750 !important;
+  letter-spacing: -.02em !important;
+  color: var(--v3-ink) !important;
+}
+#screen-home .ans-pill { background: var(--v3-bronze) !important; }
+#screen-home .ans-a { font-size: 12.5px !important; line-height: 1.6 !important; color: var(--v3-ink-2) !important; }
+#screen-home .fact { font-size: 11.5px !important; color: var(--v3-muted) !important; }
+#screen-home .fact span { background: var(--v3-bronze) !important; }
+#screen-home .ans-go {
+  min-height: 40px !important;
+  padding: 0 16px !important;
+  border-radius: 999px !important;
+  background: var(--v3-ink) !important;
+  color: var(--v3-bg) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+}
+#screen-home .ans-follow {
+  border-radius: 999px !important;
+  border-color: var(--v3-hair-2) !important;
+  color: var(--v3-ink) !important;
+  font-size: 11px !important;
+}
+#screen-home .ans-suggest,
+#screen-home .norm-line { color: var(--v3-muted) !important; }
+
+/* --------------------------------------------------------------------------
+   7 · SERVICES  —  bento
+   -------------------------------------------------------------------------- */
+#screen-home #services,
+#screen-home .sec {
+  margin: 26px 0 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#screen-home .sec-head {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  margin: 0 2px 12px !important;
+  text-align: start !important;
+}
+#screen-home .sec-head .sec-kicker {
+  order: 0 !important;
+  margin: 0 !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: .18em !important;
+  text-transform: uppercase !important;
+  color: var(--v3-bronze) !important;
+}
+#screen-home .sec-head h2 {
+  order: 1 !important;
+  margin: 3px 0 0 !important;
+  font-family: var(--f-disp, "Inter", sans-serif) !important;
+  font-size: 23px !important;
+  font-weight: 800 !important;
+  letter-spacing: -.04em !important;
+  line-height: 1 !important;
+  color: var(--v3-ink) !important;
+}
+html[dir="rtl"] #screen-home .sec-head h2 {
+  font-family: var(--f-fa, "Vazirmatn", "Inter", system-ui, sans-serif) !important;
+  letter-spacing: 0 !important;
+}
+
+#services .svc-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 9px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#svc-dots { display: none !important; }
+
+#services .svc-card,
+#services .svc-card.svc-ex,
+#services .svc-card.svc-home,
+#services .svc-card.svc-visa,
+#services .svc-card.svc-edu {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  min-height: 0 !important;
+  width: auto !important;
+  padding: 15px 14px 14px !important;
+  border-radius: 22px !important;
+  border: 1px solid var(--v3-hair) !important;
+  background: var(--v3-card) !important;
+  box-shadow: inset 0 1px 0 #fff, var(--v3-shadow) !important;
+  overflow: hidden !important;
+  text-align: start !important;
+  color: var(--v3-ink) !important;
+  isolation: isolate !important;
+  transition: transform .28s var(--v3-ease), box-shadow .28s ease !important;
+}
+html[data-theme="dark"] #services .svc-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), var(--v3-shadow) !important;
+}
+#services .svc-card::before,
+#services .svc-card::after { content: none !important; display: none !important; }
+#services .svc-card:active { transform: scale(.985) !important; }
+
+/* the exchange tile is the one black surface: the "hero" of the bento */
+#services .svc-card.svc-ex {
+  grid-column: 1 / -1 !important;
+  min-height: 176px !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgba(169, 118, 47, .30), transparent 58%),
+    linear-gradient(165deg, #1C1A16 0%, #121110 58%, #0D0C0B 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .10),
+    0 26px 46px -30px rgba(20, 18, 14, .95) !important;
+  color: var(--v3-on-dark) !important;
+}
+#services .svc-card.svc-edu { grid-column: 1 / -1 !important; }
+html[data-theme="dark"] #services .svc-card.svc-ex {
+  border-color: rgba(255, 255, 255, .16) !important;
+}
+#services .svc-visual {
+  position: absolute !important;
+  top: 14px !important;
+  inset-inline-end: 14px !important;
+  height: auto !important;
+  padding: 0 !important;
+  display: block !important;
+  background: none !important;
+  z-index: 2 !important;
+}
+#services .svc-visual::before,
+#services .svc-visual::after { content: none !important; display: none !important; }
+#services .svc-visual svg {
+  width: 17px !important;
+  height: 17px !important;
+  padding: 8px !important;
+  box-sizing: content-box !important;
+  border-radius: 11px !important;
+  background: var(--v3-card-2) !important;
+  color: var(--v3-ink) !important;
+  border: 1px solid var(--v3-hair) !important;
+  box-shadow: none !important;
+  transition: transform .35s var(--v3-ease) !important;
+}
+#services .svc-card.svc-ex .svc-visual svg {
+  background: linear-gradient(150deg, #F0D3A9 0%, #C08A3E 55%, #8F5F22 100%) !important;
+  color: #221A0F !important;
+  border-color: rgba(255, 255, 255, .22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  #services .svc-card:hover .svc-visual svg { transform: translateY(-2px) rotate(-3deg) !important; }
+}
+
+#services .svc-body {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 100% !important;
+}
+#services .svc-kicker {
+  position: static !important;
+  inset: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  max-width: calc(100% - 46px) !important;
+  font-size: 8.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  color: var(--v3-bronze) !important;
+  opacity: 1 !important;
+  order: 0 !important;
+}
+#services .svc-card.svc-ex .svc-kicker { color: rgba(232, 200, 155, .85) !important; }
+#services .svc-kicker::before { content: none !important; display: none !important; }
+
+#services .svc-title {
+  order: 1 !important;
+  margin: 7px 0 0 !important;
+  max-width: calc(100% - 46px) !important;
+  font-family: var(--f-disp, "Inter", sans-serif) !important;
+  font-size: 16.5px !important;
+  font-weight: 750 !important;
+  letter-spacing: -.03em !important;
+  line-height: 1.1 !important;
+  color: var(--v3-ink) !important;
+  text-shadow: none !important;
+}
+#services .svc-card.svc-ex .svc-title {
+  font-size: 20px !important;
+  color: var(--v3-on-dark) !important;
+}
+html[dir="rtl"] #services .svc-title { font-family: var(--f-fa, "Vazirmatn", "Inter", system-ui, sans-serif) !important; letter-spacing: 0 !important; }
+
+#services .svc-sub {
+  order: 2 !important;
+  margin: 4px 0 0 !important;
+  max-width: 26ch !important;
+  font-size: 11px !important;
+  font-weight: 450 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0 !important;
+  color: var(--v3-muted) !important;
+  text-shadow: none !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+#services .svc-card.svc-ex .svc-sub {
+  max-width: 30ch !important;
+  color: rgba(247, 243, 234, .62) !important;
+  -webkit-line-clamp: 1 !important;
+}
+
+/* numbers */
+#services .svc-live {
+  order: 3 !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  gap: 14px !important;
+  margin: auto 0 0 !important;
+  padding: 12px 0 0 !important;
+  background: none !important;
+  border: 0 !important;
+  color: inherit !important;
+  min-height: 0 !important;
+}
+#services .svc-live:empty { display: none !important; }
+#services .svc-live .sv {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1px !important;
+  min-width: 0 !important;
+}
+#services .svc-live .sv + .sv {
+  padding-inline-start: 13px;
+  border-inline-start: 1px solid var(--v3-hair);
+}
+#services .svc-live b {
+  font-family: var(--f-disp, "Inter", sans-serif) !important;
+  font-size: 19px !important;
+  font-weight: 800 !important;
+  letter-spacing: -.045em !important;
+  line-height: 1 !important;
+  color: var(--v3-ink) !important;
+  font-variant-numeric: tabular-nums;
+}
+#services .svc-live i {
+  font-style: normal !important;
+  font-size: 8.5px !important;
+  font-weight: 650 !important;
+  letter-spacing: .11em !important;
+  text-transform: uppercase !important;
+  line-height: 1.2 !important;
+  color: var(--v3-muted) !important;
+}
+/* the exchange tile prints its rate as one big figure */
+#services .svc-card.svc-ex .svc-live {
+  align-items: baseline !important;
+  gap: 5px !important;
+  padding-top: 10px !important;
+}
+#services .svc-card.svc-ex .svc-live b {
+  font-size: 30px !important;
+  color: var(--v3-on-dark) !important;
+}
+#services .svc-card.svc-ex .svc-live i {
+  font-size: 9px !important;
+  color: rgba(247, 243, 234, .55) !important;
+}
+
+html body #screen-home #services .svc-card .svc-cta {
+  position: static !important;
+  inset: auto !important;
+  order: 4 !important;
+  display: inline-flex !important;
+  align-self: flex-start !important;
+  align-items: center !important;
+  gap: 5px !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 10px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: .02em !important;
+  white-space: nowrap !important;
+  color: var(--v3-ink) !important;
+  text-decoration: none !important;
+}
+/* the dark tile keeps one hairline between the rate and the action */
+html body #screen-home #services .svc-card.svc-ex .svc-cta {
+  width: 100% !important;
+  padding-top: 11px !important;
+  border-top: 1px solid rgba(255, 255, 255, .10) !important;
+  color: rgba(247, 243, 234, .88) !important;
+}
+html body #screen-home #services .svc-card.svc-ex .svc-cta::after { color: #E8C89B !important; }
+#services .svc-cta::before { content: none !important; display: none !important; }
+html body #screen-home #services .svc-card .svc-cta::after {
+  content: "\2192" !important;
+  display: inline-block !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  color: var(--v3-bronze) !important;
+  transition: transform .28s var(--v3-ease);
+}
+html[dir="rtl"] #services .svc-cta::after { content: "\2190" !important; }
+#services .svc-card.svc-ex .svc-cta { color: rgba(247, 243, 234, .82) !important; }
+#services .svc-card.svc-ex .svc-cta::after { color: #E8C89B !important; }
+@media (hover: hover) and (pointer: fine) {
+  #services .svc-card:hover .svc-cta::after { transform: translateX(3px); }
+  html[dir="rtl"] #services .svc-card:hover .svc-cta::after { transform: translateX(-3px); }
+}
+
+/* the education tile keeps the same vertical rhythm as the others */
+#services .svc-card.svc-edu { grid-column: 1 / -1 !important; min-height: 0 !important; }
+#services .svc-card.svc-edu .svc-sub { -webkit-line-clamp: 1 !important; }
+#services .svc-card.svc-edu .svc-cta { margin-top: 9px !important; }
+
+/* --------------------------------------------------------------------------
+   8 · FOOTER + TAB BAR
+   -------------------------------------------------------------------------- */
+footer {
+  padding: 26px 0 6px !important;
+  font-size: 9px !important;
+  font-weight: 650 !important;
+  letter-spacing: .18em !important;
+  text-transform: uppercase !important;
+  color: var(--v3-muted) !important;
+}
+
+.tabbar {
+  width: min(430px, calc(100vw - 28px)) !important;
+  height: 64px !important;
+  padding: 6px !important;
+  gap: 3px !important;
+  border-radius: 22px !important;
+  border: 1px solid var(--v3-hair) !important;
+  background: color-mix(in srgb, var(--v3-card) 86%, transparent) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .6),
+    0 18px 38px -22px rgba(25, 23, 19, .55) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.6) !important;
+  backdrop-filter: blur(22px) saturate(1.6) !important;
+}
+html[data-theme="dark"] .tabbar {
+  background: color-mix(in srgb, #171512 84%, transparent) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .06),
+    0 18px 38px -20px rgba(0, 0, 0, .95) !important;
+}
+.tabbar .tab {
+  border-radius: 17px !important;
+  padding: 8px 2px 7px !important;
+  gap: 3px !important;
+  font-size: 9.5px !important;
+  font-weight: 650 !important;
+  letter-spacing: .01em !important;
+  color: var(--v3-muted) !important;
+  transition: background .24s ease, color .24s ease, transform .2s var(--v3-ease) !important;
+}
+.tabbar .tab svg { width: 19px !important; height: 19px !important; stroke-width: 1.8 !important; }
+.tabbar .tab.active {
+  background: var(--v3-ink) !important;
+  color: var(--v3-bg) !important;
+  box-shadow: 0 10px 22px -14px rgba(25, 23, 19, .9) !important;
+}
+.tabbar .tab:active { transform: scale(.95) !important; }
+
+/* --------------------------------------------------------------------------
+   9 · MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes v3Rise {
+    from { opacity: 0; transform: translateY(16px); }
+    /* `filter: none` matters: the legacy entrance leaves a blur filter on these
+       children, and `both` fill would otherwise freeze it at the last keyframe. */
+    to   { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes v3Fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes v3Aura {
+    0%   { transform: translate3d(0, 0, 0) scale(1); opacity: .85; }
+    100% { transform: translate3d(-28px, 22px, 0) scale(1.14); opacity: 1; }
+  }
+  #screen-home > * { animation: v3Rise .62s var(--v3-ease) both; }
+  #screen-home > *:nth-child(1) { animation-delay: .02s; }
+  #screen-home > *:nth-child(2) { animation-delay: .07s; }
+  #screen-home > *:nth-child(3) { animation-delay: .13s; }
+  #screen-home > *:nth-child(4) { animation-delay: .19s; }
+  #screen-home .hero::before { animation: v3Aura 14s ease-in-out infinite alternate; }
+  /* the tab bar is centred with translateX(-50%): fade it, never transform it */
+  .tabbar { animation: v3Fade .5s var(--v3-ease) both; animation-delay: .1s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #screen-home .hero::before { animation: none !important; }
+  #screen-home > * { animation: none !important; }
+  .tabbar { animation: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   10 · HOVER + FOCUS
+   The legacy layer still owns several :hover paints (white pills, orange
+   chips), so the interactive states are re-stated here with the v3 palette.
+   -------------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  .topbar .signin-pill:hover,
+  html[data-theme="dark"] .topbar .signin-pill:hover {
+    background: var(--v3-ink) !important;
+    border-color: var(--v3-ink) !important;
+    color: var(--v3-bg) !important;
+    filter: brightness(1.14);
+    transform: translateY(-1px);
+  }
+  html[data-theme="dark"] .topbar .signin-pill:hover { color: #14130F !important; }
+
+  .lang-btn:hover,
+  .theme-btn:hover {
+    background: var(--v3-card-2) !important;
+    border-color: var(--v3-hair-2) !important;
+    color: var(--v3-ink) !important;
+  }
+
+  .tabbar .tab:not(.active):hover {
+    background: color-mix(in srgb, var(--v3-ink) 7%, transparent) !important;
+    color: var(--v3-ink) !important;
+  }
+  .tabbar .tab.active:hover { color: var(--v3-bg) !important; }
+
+  #screen-home .hero-cta .btn-dark:hover {
+    background: var(--v3-ink) !important;
+    color: var(--v3-bg) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 14px 28px -16px rgba(25, 23, 19, .9) !important;
+  }
+  #screen-home .hero-cta .btn-outline:hover {
+    background: var(--v3-card-2) !important;
+    border-color: var(--v3-hair-2) !important;
+    color: var(--v3-ink) !important;
+  }
+  #screen-home .ask-btn:hover {
+    background: var(--v3-ink) !important;
+    color: var(--v3-bg) !important;
+    filter: brightness(1.12);
+  }
+  #screen-home .ask-chip:hover {
+    background: var(--v3-card-2) !important;
+    border-color: var(--v3-hair-2) !important;
+    color: var(--v3-ink) !important;
+  }
+  #screen-home .hm-hello-go:hover {
+    background: var(--v3-card) !important;
+    border-color: var(--v3-hair-2) !important;
+    color: var(--v3-ink) !important;
+  }
+  #screen-home .ans-go:hover { filter: brightness(1.12); }
+  #screen-home .ans-follow:hover { border-color: var(--v3-bronze) !important; color: var(--v3-bronze) !important; }
+
+  /* plain tiles lift; the exchange tile keeps its dark gradient */
+  html body #screen-home #services .svc-card:not(.svc-ex):hover {
+    background: var(--v3-card) !important;
+    border-color: var(--v3-hair-2) !important;
+    transform: translateY(-2px) !important;
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 2px 6px rgba(64, 46, 20, .07),
+      0 34px 56px -34px rgba(64, 46, 20, .6) !important;
+  }
+  html[data-theme="dark"] body #screen-home #services .svc-card:not(.svc-ex):hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .06),
+      0 2px 6px rgba(0, 0, 0, .5),
+      0 34px 56px -34px rgba(0, 0, 0, .95) !important;
+  }
+  html body #screen-home #services .svc-card.svc-ex:hover {
+    transform: translateY(-2px) !important;
+    border-color: rgba(255, 255, 255, .2) !important;
+  }
+}
+
+/* a bronze ring reads on both the paper cards and the ink buttons */
+#screen-home :focus-visible,
+.topbar :focus-visible,
+.tabbar :focus-visible {
+  outline: 2px solid var(--v3-bronze) !important;
+  outline-offset: 3px !important;
+}
+#screen-home .askbox:focus-within { outline: none !important; }
+
+/* --------------------------------------------------------------------------
+   11 · SMALL SCREENS
+   -------------------------------------------------------------------------- */
+@media (max-width: 365px) {
+  #screen-home .hero { padding: 18px 17px 0 !important; border-radius: 26px !important; }
+  #screen-home .hero h1 { font-size: 28px !important; }
+  #hero-stats { margin-inline: -17px !important; padding-inline: 17px !important; }
+  #screen-home .hero-stat { font-size: 8.5px !important; letter-spacing: .07em !important; }
+  #screen-home .hero-cta .btn { padding: 0 13px !important; font-size: 12px !important; }
+  #services .svc-title { font-size: 15.5px !important; }
+  #services .svc-live b { font-size: 17px !important; }
+  #services .svc-card.svc-ex .svc-live b { font-size: 27px !important; }
+  #screen-home .ask-chip { font-size: 11px !important; padding: 8px 10px !important; }
+  .topbar .wordmark { font-size: 18px !important; }
+  .lang-btn, .theme-btn, .avatar { height: 32px !important; width: 32px !important; }
+  .lang-btn { width: auto !important; }
+  .signin-pill { height: 32px !important; padding: 0 12px !important; font-size: 11.5px !important; }
+}
+
+/* --------------------------------------------------------------------------
+   12 · TALLER / WIDER PHONES
+   -------------------------------------------------------------------------- */
+@media (min-width: 420px) {
+  #screen-home .hero { padding: 22px 22px 0 !important; }
+  #screen-home .hero h1 { font-size: 39px !important; }
+  #hero-stats { margin-inline: -22px !important; padding-inline: 22px !important; }
+}
+
+</style>
+<meta name="helpfy-build" content="2026-12-10T12:57:54.268Z" />
 </head>
 <body>
 
