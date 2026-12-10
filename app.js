@@ -2403,7 +2403,7 @@ const GROWTH_T = {
     hxProfileSub: "We use this to rank homes — it stays on your device.",
     hxName: "What should we call you?", hxNamePh: "Your name",
     hxInterests: "What matters in a home?", hxInterestsS: "Pick a few — matches rise to the top.",
-    hxSave: "Save profile", hxSaved: "Saved — your matches are tuned.",
+    hxSave: "Save profile", hxSurprise: "Surprise me", hxSaved: "Saved — your matches are tuned.",
     hxReset: "Clear filters", hxSheetNote: "Results update as you choose.",
     hxBudgetTitle: "Monthly budget", hxAreaTitle: "Area", hxWhenTitle: "Move-in", hxMoreTitle: "More filters",
     hxMetro: "Metro station", hxDate: "Exact date", hxApply: "Show homes",
@@ -2589,7 +2589,7 @@ const GROWTH_T = {
     hxProfileSub: "По нему мы сортируем жильё — данные остаются на устройстве.",
     hxName: "Как вас зовут?", hxNamePh: "Ваше имя",
     hxInterests: "Что важно в доме?", hxInterestsS: "Выберите несколько — лучшее будет выше.",
-    hxSave: "Сохранить профиль", hxSaved: "Сохранено — подбор настроен.",
+    hxSave: "Сохранить профиль", hxSurprise: "Удиви меня", hxSaved: "Сохранено — подбор настроен.",
     hxReset: "Сбросить фильтры", hxSheetNote: "Список обновляется сразу.",
     hxBudgetTitle: "Бюджет в месяц", hxAreaTitle: "Район", hxWhenTitle: "Заезд", hxMoreTitle: "Ещё фильтры",
     hxMetro: "Станция метро", hxDate: "Точная дата", hxApply: "Показать жильё",
@@ -2746,7 +2746,7 @@ const GROWTH_T = {
     hxProfileSub: "با آن خانه‌ها را رتبه می‌دهیم — روی دستگاه خودت می‌ماند.",
     hxName: "چه صدایت کنیم؟", hxNamePh: "نام تو",
     hxInterests: "چه چیزی در خانه مهم است؟", hxInterestsS: "چند مورد را بزن — بهترین‌ها بالا می‌آیند.",
-    hxSave: "ذخیرهٔ پروفایل", hxSaved: "ذخیره شد — تطابق‌ها تنظیم شد.",
+    hxSave: "ذخیرهٔ پروفایل", hxSurprise: "غافلگیرم کن", hxSaved: "ذخیره شد — تطابق‌ها تنظیم شد.",
     hxReset: "پاک کردن فیلترها", hxSheetNote: "فهرست همان لحظه به‌روز می‌شود.",
     hxBudgetTitle: "بودجهٔ ماهانه", hxAreaTitle: "محله", hxWhenTitle: "زمان اسباب‌کشی", hxMoreTitle: "فیلترهای بیشتر",
     hxMetro: "ایستگاه مترو", hxDate: "تاریخ دقیق", hxApply: "نمایش خانه‌ها",
@@ -3760,16 +3760,21 @@ function hxSheetBody(type) {
     const shape = hxMeShape == null ? stkOpts({ name: nm }).shape : hxMeShape;
     return `<div class="hx-me-head">
         <span class="hx-me-big" id="hx-me-big">${stickerAvatar(nm || "salam", "stk-float", { tone, shape })}</span>
-        <div class="hx-me-head-tx"><b>${nm || t.hxProfile || "Your profile"}</b><span>${t.hxFaceSub || ""}</span></div>
+        <div class="hx-me-head-tx"><b>${nm || t.hxProfile || "Your profile"}</b><span>${t.hxFaceSub || ""}</span>
+          <button type="button" class="hx-shuffle" data-hxshuffle aria-label="${t.hxSurprise || "Surprise me"}">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2l1.7 4.6 4.6 1.7-4.6 1.7L12 15.8l-1.7-4.6L5.7 9.5l4.6-1.7L12 3.2Z" fill="currentColor"/><circle cx="18.7" cy="5.3" r="1.15" fill="currentColor" opacity=".55"/></svg>
+            <span>${t.hxSurprise || "Surprise me"}</span>
+          </button>
+        </div>
       </div>
       <label class="hx-field"><span>${t.hxName || "Your name"}</span><input id="hx-name-in" class="hx-in" maxlength="24" autocomplete="off" value="${escHtml(nm)}" placeholder="${t.hxNamePh || ""}"></label>
       <div class="hx-vibe-h hx-vibe-h2"><b>${t.hxColor || "Colour"}</b></div>
       <div class="hx-sw-row" id="hx-me-tones">${STK_TONES.map((tn) =>
-        `<button type="button" class="hx-sw${tn.k === tone ? " on" : ""}" data-hxtone="${tn.k}" style="--sw:${tn.b};--sw-l:${tn.a}" aria-label="${tn.k}"></button>`
+        `<button type="button" class="hx-sw${tn.k === tone ? " on" : ""}" data-hxtone="${tn.k}" style="--sw:${tn.b};--sw-l:${tn.a}" aria-label="${tn.k}" aria-pressed="${tn.k === tone}"></button>`
       ).join("")}</div>
       <div class="hx-vibe-h hx-vibe-h2"><b>${t.hxShape || "Shape"}</b></div>
       <div class="hx-shp-row" id="hx-me-shapes">${STK_SHAPES.map((d, i) =>
-        `<button type="button" class="hx-shp${i === shape ? " on" : ""}" data-hxshape="${i}" style="--sw:${stkTone(tone).b}" aria-label="${i + 1}"><svg viewBox="0 0 120 120" fill="none"><path d="${d}" fill="var(--sw)"/></svg></button>`
+        `<button type="button" class="hx-shp${i === shape ? " on" : ""}" data-hxshape="${i}" style="--sw:${stkTone(tone).b}" aria-label="${t.hxShape || "Shape"} ${i + 1}" aria-pressed="${i === shape}"><svg viewBox="0 0 120 120" fill="none"><path d="${d}" fill="var(--sw)"/></svg></button>`
       ).join("")}</div>
       <div class="hx-vibe-h hx-vibe-h2"><b>${t.hxInterests || ""}</b><span>${t.hxInterestsS || ""}</span></div>
       <div class="hx-opts hx-opts-2" id="hx-me-vibe">${LIFE.map((k) =>
@@ -3793,6 +3798,12 @@ function hxSheetTitleOf(type) {
 function hxPick() {
   const big = document.getElementById("hx-me-big");
   if (!big) return;
+  const wrap = document.getElementById("hx-sheet-wrap");
+  if (wrap) {
+    const tn = stkTone(hxMeTone);
+    wrap.style.setProperty("--me-a", tn.a);
+    wrap.style.setProperty("--me-b", tn.b);
+  }
   const nm = (document.getElementById("hx-name-in")?.value || "").trim();
   big.innerHTML = stickerAvatar(nm || "salam", "stk-float", {
     tone: hxMeTone,
@@ -3802,8 +3813,27 @@ function hxPick() {
   if (nmIn) { stkLookAt(big, nmIn); stkNudge(big); }
   if (hxMeShape == null) {
     const s = stkOpts({ name: nm || "salam" }).shape;
-    document.querySelectorAll("#hx-me-shapes [data-hxshape]").forEach((x) => x.classList.toggle("on", Number(x.dataset.hxshape) === s));
+    document.querySelectorAll("#hx-me-shapes [data-hxshape]").forEach((x) => {
+      const on = Number(x.dataset.hxshape) === s;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", String(on));
+    });
   }
+}
+function hxLand() {
+  const big = document.getElementById("hx-me-big");
+  if (!big) return;
+  big.classList.remove("is-land");
+  void big.offsetWidth;
+  big.classList.add("is-land");
+}
+function hxFlash(el) {
+  if (!el) return;
+  el.classList.remove("is-pick");
+  void el.offsetWidth;
+  el.classList.add("is-pick");
+  clearTimeout(el._pickT);
+  el._pickT = setTimeout(() => el.classList.remove("is-pick"), 520);
 }
 function hxRefreshSheet() {
   if (!hxSheetType) return;
@@ -3824,6 +3854,7 @@ function hxOpenSheet(type) {
   hxMeShape = (hxp.shape === undefined || hxp.shape === null || hxp.shape === "" || isNaN(Number(hxp.shape)))
     ? null : Number(hxp.shape);
   if (wrap._t) { clearTimeout(wrap._t); wrap._t = null; }
+  wrap.dataset.hxsheet = type;
   hxRefreshSheet();
   wrap.hidden = false;
   document.body.classList.add("hx-lock");
@@ -3836,7 +3867,7 @@ function hxCloseSheet() {
   if (!wrap || wrap.hidden) return;
   wrap.classList.remove("on");
   if (wrap._t) clearTimeout(wrap._t);
-  wrap._t = setTimeout(() => { wrap.hidden = true; wrap._t = null; }, 240);
+  wrap._t = setTimeout(() => { wrap.hidden = true; delete wrap.dataset.hxsheet; wrap._t = null; }, 340);
   document.body.classList.remove("hx-lock");
   hxSheetType = null;
   try { hxSheetReturn?.focus({ preventScroll: true }); } catch (_) {}
@@ -3907,24 +3938,62 @@ document.getElementById("hx-sheet-bg")?.addEventListener("click", hxCloseSheet);
 document.getElementById("hx-sheet-x")?.addEventListener("click", hxCloseSheet);
 document.getElementById("hx-sheet-body")?.addEventListener("click", (e) => {
   const t = tNow();
-  const b = e.target.closest("[data-hxb],[data-hxd],[data-hxm],[data-hxmelife],[data-hxtone],[data-hxshape],[data-hxreset],[data-hxmesave]");
+  const b = e.target.closest("[data-hxb],[data-hxd],[data-hxm],[data-hxmelife],[data-hxtone],[data-hxshape],[data-hxshuffle],[data-hxreset],[data-hxmesave]");
   if (!b) return;
   if (b.dataset.hxtone !== undefined) {
     hxMeTone = b.dataset.hxtone;
     const row = document.getElementById("hx-me-tones");
-    if (row) row.querySelectorAll("[data-hxtone]").forEach((x) => x.classList.toggle("on", x.dataset.hxtone === hxMeTone));
+    if (row) row.querySelectorAll("[data-hxtone]").forEach((x) => {
+      const on = x.dataset.hxtone === hxMeTone;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", String(on));
+    });
     const sw = stkTone(hxMeTone).b;
     document.querySelectorAll("#hx-me-shapes [data-hxshape]").forEach((x) => x.style.setProperty("--sw", sw));
     hxPick();
+    hxLand();
+    hxFlash(b);
     tg?.HapticFeedback?.selectionChanged?.();
     return;
   }
   if (b.dataset.hxshape !== undefined) {
     hxMeShape = Number(b.dataset.hxshape);
     const row = document.getElementById("hx-me-shapes");
-    if (row) row.querySelectorAll("[data-hxshape]").forEach((x) => x.classList.toggle("on", Number(x.dataset.hxshape) === hxMeShape));
+    if (row) row.querySelectorAll("[data-hxshape]").forEach((x) => {
+      const on = Number(x.dataset.hxshape) === hxMeShape;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", String(on));
+    });
     hxPick();
+    hxLand();
+    hxFlash(b);
     tg?.HapticFeedback?.selectionChanged?.();
+    return;
+  }
+  if (b.hasAttribute("data-hxshuffle")) {
+    const tones = STK_TONES.map((x) => x.k).filter((k) => k !== hxMeTone);
+    const shapes = STK_SHAPES.map((_, i) => i).filter((i) => i !== hxMeShape);
+    hxMeTone = tones[Math.floor(Math.random() * tones.length)] || "graphite";
+    hxMeShape = shapes[Math.floor(Math.random() * shapes.length)];
+    if (hxMeShape === undefined) hxMeShape = Math.floor(Math.random() * STK_SHAPES.length);
+    const sw = stkTone(hxMeTone).b;
+    document.querySelectorAll("#hx-me-tones [data-hxtone]").forEach((x) => {
+      const on = x.dataset.hxtone === hxMeTone;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", String(on));
+      if (on) hxFlash(x);
+    });
+    document.querySelectorAll("#hx-me-shapes [data-hxshape]").forEach((x) => {
+      const on = Number(x.dataset.hxshape) === hxMeShape;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", String(on));
+      x.style.setProperty("--sw", sw);
+      if (on) hxFlash(x);
+    });
+    hxPick();
+    hxLand();
+    hxFlash(b);
+    tg?.HapticFeedback?.impactOccurred?.("medium");
     return;
   }
   if (b.dataset.hxb !== undefined) {
