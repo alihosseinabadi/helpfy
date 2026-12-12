@@ -1,0 +1,1164 @@
+/* ==========================================================================
+   HELPFY — HOME V4  ·  "Noir / Steel"
+   --------------------------------------------------------------------------
+   Additive layer, loaded after home-v3.css. It re-defines the v3 tokens and
+   re-skins the hero, ask panel, service cards and tab bar. No markup, id or
+   JS hook changes — every control keeps working exactly as before.
+
+   Palette: white, light grey and near-black for the chrome and the type,
+   brushed steel for the hero action and the live details, and a full colour
+   field per service — clay, passport blue, violet and graphite — each with
+   its own texture and silver badge. Every tile has real depth: bevelled
+   edges, a cast shadow and a 3D lift on hover. Dark mode inverts the
+   black/white pills and lets the colour read richer.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1 · TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  --v3-bg: #F5F5F6;
+  --v3-bg-2: #EAEAEC;
+  --v3-card: #FFFFFF;
+  --v3-card-2: #F2F2F4;
+  --v3-ink: #101114;
+  --v3-ink-2: #3C3E44;
+  --v3-muted: #74767C;
+  --v3-hair: rgba(16, 17, 20, .09);
+  --v3-hair-2: rgba(16, 17, 20, .17);
+  --v3-bronze: #6C7480;
+  --v3-bronze-soft: rgba(108, 116, 128, .12);
+  --v3-dark: #0D0E10;
+  --v3-on-dark: #F6F5F1;
+  --v3-shadow:
+    0 1px 2px rgba(16, 17, 20, .05),
+    0 24px 44px -32px rgba(16, 17, 20, .45);
+  --v3-ease: cubic-bezier(.22, 1, .36, 1);
+
+  /* v4 primitives */
+  --v4-steel: #8B939E;
+  --v4-steel-hi: #E9EDF3;
+  --v4-steel-lo: #4B525C;
+  --v4-steel-soft: rgba(139, 147, 158, .15);
+  --v4-chrome: linear-gradient(155deg, #FBFCFE 0%, #DCE2EA 42%, #AAB2BE 74%, #858D99 100%);
+  --v4-chrome-soft: linear-gradient(155deg, #FFFFFF 0%, #EEF1F5 46%, #C9D0DA 100%);
+  --v4-bevel: rgba(255, 255, 255, .95);
+  --v4-pill: #121316;
+  --v4-on-pill: #F6F7F9;
+}
+
+html[data-theme="dark"] {
+  --v3-bg: #0B0C0E;
+  --v3-bg-2: #101114;
+  --v3-card: #17181C;
+  --v3-card-2: #1E2025;
+  --v3-ink: #F2F2F0;
+  --v3-ink-2: #C3C5C9;
+  --v3-muted: #909399;
+  --v3-hair: rgba(242, 242, 240, .09);
+  --v3-hair-2: rgba(242, 242, 240, .17);
+  --v3-bronze: #C2CAD4;
+  --v3-bronze-soft: rgba(194, 202, 212, .15);
+  --v3-dark: #050506;
+  --v3-on-dark: #F2F2F0;
+  --v3-shadow:
+    0 1px 2px rgba(0, 0, 0, .55),
+    0 26px 48px -32px rgba(0, 0, 0, .95);
+
+  --v4-steel: #C4CCD6;
+  --v4-steel-hi: #F3F6FA;
+  --v4-steel-lo: #8F98A4;
+  --v4-steel-soft: rgba(196, 204, 214, .16);
+  --v4-chrome: linear-gradient(155deg, #FFFFFF 0%, #E2E8F0 40%, #A8B1BD 74%, #8B95A2 100%);
+  --v4-chrome-soft: linear-gradient(155deg, #FFFFFF 0%, #EDF1F6 48%, #C2CAD5 100%);
+  --v4-bevel: rgba(255, 255, 255, .09);
+  --v4-pill: #F2F3F5;
+  --v4-on-pill: #111215;
+}
+
+/* display face, scoped to Home: Space Grotesk has no Cyrillic, so RU falls
+   back to Inter per glyph while Latin names and figures stay geometric */
+#screen-home { --f-disp: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+
+/* --------------------------------------------------------------------------
+   2 · GROUND  —  paper grey + dot matrix + a faint steel bloom
+   -------------------------------------------------------------------------- */
+html { background-color: var(--v3-bg-2) !important; }
+body {
+  background-color: var(--v3-bg-2) !important;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(16, 17, 20, .05) 1px, transparent 1.7px),
+    radial-gradient(900px 540px at 88% -160px, rgba(150, 164, 182, .17), transparent 62%),
+    radial-gradient(720px 460px at -8% 10%, rgba(16, 17, 20, .045), transparent 58%),
+    linear-gradient(180deg, var(--v3-bg) 0%, var(--v3-bg-2) 100%) !important;
+  background-size: 23px 23px, auto, auto, auto !important;
+  background-position: 0 0, 0 0, 0 0, 0 0 !important;
+  background-attachment: fixed !important;
+}
+html[data-theme="dark"] body {
+  background-color: var(--v3-bg-2) !important;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(242, 242, 240, .05) 1px, transparent 1.7px),
+    radial-gradient(900px 540px at 88% -160px, rgba(196, 204, 214, .09), transparent 62%),
+    radial-gradient(720px 460px at -8% 10%, rgba(255, 255, 255, .03), transparent 58%),
+    linear-gradient(180deg, var(--v3-bg) 0%, var(--v3-bg-2) 100%) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3 · TOP BAR
+   -------------------------------------------------------------------------- */
+.topbar::before {
+  background: linear-gradient(180deg, var(--v3-bg) 0%, var(--v3-bg) 78%, rgba(245, 245, 246, 0) 100%) !important;
+}
+html[data-theme="dark"] .topbar::before {
+  background: linear-gradient(180deg, var(--v3-bg) 0%, var(--v3-bg) 78%, rgba(11, 12, 14, 0) 100%) !important;
+}
+
+.topbar .wordmark {
+  font-family: "Space Grotesk", "Inter", sans-serif !important;
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.045em !important;
+}
+.topbar .brand .wordmark::before {
+  background: var(--v4-chrome) !important;
+  box-shadow: 0 0 0 3px var(--v4-steel-soft) !important;
+}
+
+.lang-btn,
+.theme-btn {
+  background: var(--v3-card) !important;
+  border-color: var(--v3-hair) !important;
+  box-shadow:
+    inset 0 1px 0 var(--v4-bevel),
+    0 2px 6px -2px rgba(16, 17, 20, .12) !important;
+}
+.lang-btn:hover,
+.theme-btn:hover {
+  background: var(--v3-card) !important;
+  border-color: var(--v3-hair-2) !important;
+}
+
+.signin-pill,
+.topbar .signin-pill {
+  background: linear-gradient(180deg, #26272C 0%, var(--v4-pill) 55%, #08090A 100%) !important;
+  border-color: rgba(139, 147, 158, .32) !important;
+  color: var(--v4-on-pill) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    0 10px 22px -13px rgba(0, 0, 0, .9) !important;
+}
+html[data-theme="dark"] .signin-pill,
+html[data-theme="dark"] .topbar .signin-pill {
+  background: linear-gradient(180deg, #FCFDFE 0%, var(--v4-pill) 58%, #D6DAE0 100%) !important;
+  border-color: rgba(196, 204, 214, .45) !important;
+  color: var(--v4-on-pill) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .8),
+    0 10px 24px -14px rgba(0, 0, 0, .9) !important;
+}
+
+.lang-menu {
+  background: var(--v3-card) !important;
+  border-color: var(--v3-hair) !important;
+  box-shadow: 0 26px 48px -28px rgba(16, 17, 20, .55) !important;
+}
+.lang-opt.active { background: var(--v4-steel-soft) !important; color: var(--v4-steel-lo) !important; }
+
+.avatar {
+  background: var(--v4-chrome) !important;
+  color: #23282F !important;
+  box-shadow: 0 0 0 2px var(--v3-card), 0 0 0 3px var(--v4-steel-soft) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4 · HELLO ROW
+   -------------------------------------------------------------------------- */
+#screen-home .hm-hello-av {
+  box-shadow:
+    0 0 0 2px var(--v3-bg),
+    0 0 0 3.5px var(--v4-steel),
+    0 12px 24px -12px rgba(16, 17, 20, .55) !important;
+}
+#screen-home .hm-hello-go {
+  border-color: var(--v3-hair) !important;
+  background: color-mix(in srgb, var(--v3-card) 70%, transparent) !important;
+}
+#screen-home .hm-hello-go:hover {
+  border-color: color-mix(in srgb, var(--v4-steel) 45%, var(--v3-hair)) !important;
+  color: var(--v4-steel-lo) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5 · HERO  —  graphite slab, steel light
+   -------------------------------------------------------------------------- */
+#screen-home .hero {
+  border: 1px solid rgba(139, 147, 158, .24) !important;
+  border-radius: 30px !important;
+  background:
+    radial-gradient(118% 92% at 108% -14%, rgba(233, 238, 245, .20), transparent 52%),
+    radial-gradient(86% 90% at -8% 114%, rgba(139, 147, 158, .12), transparent 60%),
+    linear-gradient(160deg, #202126 0%, #131418 48%, #090A0C 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .12),
+    0 30px 60px -36px rgba(0, 0, 0, .85),
+    0 2px 8px -4px rgba(0, 0, 0, .4) !important;
+  color: var(--v3-on-dark) !important;
+}
+html[data-theme="dark"] #screen-home .hero {
+  border-color: rgba(196, 204, 214, .26) !important;
+  background:
+    radial-gradient(118% 92% at 108% -14%, rgba(241, 220, 164, .18), transparent 52%),
+    radial-gradient(86% 90% at -8% 114%, rgba(196, 204, 214, .11), transparent 60%),
+    linear-gradient(160deg, #1C1D22 0%, #111216 50%, #070809 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .09),
+    0 32px 64px -34px rgba(0, 0, 0, .95) !important;
+}
+
+/* soft metallic aurora, still animated by the v3 keyframes */
+#screen-home .hero::before {
+  inset: -34% -26% auto auto !important;
+  width: 340px !important;
+  height: 340px !important;
+  background:
+    radial-gradient(circle at 62% 38%, rgba(233, 238, 245, .24), transparent 55%),
+    radial-gradient(circle at 38% 64%, rgba(176, 180, 190, .16), transparent 62%) !important;
+  filter: blur(8px);
+}
+
+/* fine engineering grid across the top of the slab */
+#screen-home .hero::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(120% 92% at 76% -6%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(120% 92% at 76% -6%, #000 0%, transparent 70%);
+}
+
+#screen-home .hero-badge {
+  border-color: rgba(255, 255, 255, .17) !important;
+  background: rgba(255, 255, 255, .07) !important;
+  color: #DCD8CF !important;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+html[data-theme="dark"] #screen-home .hero-badge {
+  background: rgba(255, 255, 255, .07) !important;
+  color: #DCD8CF !important;
+}
+.badge-dot {
+  background: var(--v4-chrome) !important;
+  box-shadow: 0 0 0 3px var(--v4-steel-soft), 0 0 10px rgba(233, 238, 245, .55) !important;
+}
+
+#screen-home .hero h1 {
+  font-family: var(--f-disp) !important;
+  font-size: clamp(29px, 8.7vw, 38px) !important;
+  font-weight: 700 !important;
+  line-height: .96 !important;
+  letter-spacing: -.045em !important;
+  color: #F8F7F3 !important;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .18) !important;
+}
+html[dir="rtl"] #screen-home .hero h1 {
+  font-family: var(--f-fa, "Vazirmatn", "Inter", system-ui, sans-serif) !important;
+  font-weight: 800 !important;
+  line-height: 1.24 !important;
+}
+
+#screen-home .hero-sub {
+  color: rgba(238, 237, 232, .66) !important;
+  font-weight: 450 !important;
+}
+
+#screen-home .hero-cta .btn,
+#screen-home .hero-cta .btn-dark {
+  background: var(--v4-chrome) !important;
+  border-color: rgba(255, 248, 224, .35) !important;
+  color: #1A1E24 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .6),
+    0 14px 30px -16px rgba(139, 147, 158, .85) !important;
+}
+#screen-home .hero-cta .btn::after {
+  color: #1A1E24 !important;
+}
+#screen-home .hero-cta .btn-outline {
+  background: rgba(255, 255, 255, .07) !important;
+  border-color: rgba(255, 255, 255, .22) !important;
+  color: #F0EEE8 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09) !important;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+#hero-stats {
+  border-top-color: rgba(255, 255, 255, .12) !important;
+}
+#screen-home .hero-stat {
+  color: rgba(232, 231, 226, .54) !important;
+}
+#screen-home .hero-stat + .hero-stat {
+  border-inline-start-color: rgba(255, 255, 255, .12) !important;
+}
+#screen-home .hero-stat b { color: #F8F7F3 !important; }
+#screen-home .hero-stat .hs-live {
+  background: var(--v4-steel-hi) !important;
+  box-shadow: 0 0 0 2.5px var(--v4-steel-soft), 0 0 8px rgba(233, 238, 245, .5) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6 · ASK PANEL
+   -------------------------------------------------------------------------- */
+#screen-home .assist {
+  border-radius: 26px !important;
+  border-color: var(--v3-hair) !important;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(139, 147, 158, .05), transparent 56%),
+    var(--v3-card) !important;
+  box-shadow:
+    inset 0 1px 0 var(--v4-bevel),
+    var(--v3-shadow) !important;
+}
+#screen-home .assist-ico {
+  background:
+    radial-gradient(120% 120% at 30% 18%, #2E3036 0%, transparent 62%),
+    linear-gradient(158deg, #1B1C20 0%, #08090B 100%) !important;
+  color: var(--v4-steel-hi) !important;
+  border: 1px solid rgba(139, 147, 158, .28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .12),
+    0 12px 22px -12px rgba(16, 17, 20, .8) !important;
+}
+html[data-theme="dark"] #screen-home .assist-ico {
+  background: var(--v4-chrome) !important;
+  color: #23282F !important;
+  border-color: rgba(255, 248, 224, .3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .55),
+    0 12px 24px -12px rgba(0, 0, 0, .9) !important;
+}
+html[data-theme="dark"] #screen-home .assist-ico svg { color: #23282F !important; }
+/* the online pip is the steel signal, matching the hero */
+#screen-home .assist-ico::before {
+  background: var(--v4-steel-hi) !important;
+  border-color: var(--v3-card) !important;
+  box-shadow: 0 0 0 3px var(--v4-steel-soft), 0 0 8px rgba(233, 238, 245, .5) !important;
+}
+#screen-home .assist-meta h2 {
+  font-family: var(--f-disp) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.03em !important;
+}
+
+#screen-home .askbox {
+  background: var(--v3-card-2) !important;
+  border-color: var(--v3-hair) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(16, 17, 20, .06),
+    inset 0 0 0 1px rgba(255, 255, 255, .35) !important;
+}
+#screen-home .askbox:focus-within {
+  background: var(--v3-card) !important;
+  border-color: color-mix(in srgb, var(--v4-steel) 55%, transparent) !important;
+  box-shadow:
+    0 0 0 4px var(--v4-steel-soft),
+    inset 0 1px 2px rgba(16, 17, 20, .04) !important;
+}
+#screen-home .ask-btn {
+  background: linear-gradient(180deg, #26272C 0%, var(--v4-pill) 55%, #08090A 100%) !important;
+  color: var(--v4-on-pill) !important;
+  border: 1px solid rgba(139, 147, 158, .3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    0 10px 20px -12px rgba(0, 0, 0, .9) !important;
+}
+html[data-theme="dark"] #screen-home .ask-btn {
+  background: linear-gradient(180deg, #FCFDFE 0%, var(--v4-pill) 58%, #D6DAE0 100%) !important;
+  color: var(--v4-on-pill) !important;
+  border-color: rgba(196, 204, 214, .45);
+}
+
+/* chips carry a tiny steel pip */
+#screen-home .ask-chip {
+  background: color-mix(in srgb, var(--v3-card) 88%, transparent) !important;
+  border-color: var(--v3-hair) !important;
+  color: var(--v3-ink-2) !important;
+  padding-inline-start: 22px !important;
+  --chip: var(--v4-steel);
+  --chip-soft: var(--v4-steel-soft);
+}
+#screen-home .ask-chip::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset-block-start: 16px !important;
+  inset-inline-start: 12px !important;
+  inset-inline-end: auto !important;
+  width: 5px !important;
+  height: 5px !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  background: var(--v4-chrome) !important;
+  box-shadow: 0 0 0 2.5px var(--v4-steel-soft) !important;
+}
+html[dir="rtl"] #screen-home .ask-chip::before {
+  inset-inline-start: auto !important;
+  inset-inline-end: 12px !important;
+}
+#screen-home .ask-chip:hover {
+  background: var(--v3-card) !important;
+  border-color: color-mix(in srgb, var(--v4-steel) 38%, var(--v3-hair)) !important;
+}
+
+#screen-home .ans-body {
+  box-shadow: inset 0 1px 0 var(--v4-bevel), var(--v3-shadow) !important;
+}
+#screen-home .ans-pill { background: var(--v4-steel) !important; }
+#screen-home .fact span { background: var(--v4-steel) !important; }
+
+/* --------------------------------------------------------------------------
+   7 · SECTION HEAD
+   -------------------------------------------------------------------------- */
+#screen-home .sec-head .sec-kicker {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  color: var(--v4-steel-lo) !important;
+  letter-spacing: .17em !important;
+}
+html[data-theme="dark"] #screen-home .sec-head .sec-kicker { color: var(--v4-steel) !important; }
+#screen-home .sec-head .sec-kicker::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 14px !important;
+  height: 2px !important;
+  border-radius: 2px !important;
+  background: var(--v4-chrome) !important;
+  box-shadow: 0 0 8px rgba(233, 238, 245, .4);
+}
+#screen-home .sec-head h2 {
+  font-family: var(--f-disp) !important;
+  font-size: 25px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.045em !important;
+}
+
+/* --------------------------------------------------------------------------
+   8 · SERVICES  —  white slabs with metal badges
+   -------------------------------------------------------------------------- */
+/* one column: four full-width tiles, each with the presence of the
+   exchange hero card */
+#services .svc-grid {
+  grid-template-columns: 1fr !important;
+  gap: 12px !important;
+}
+
+#services .svc-grid {
+  perspective: 1400px;
+  perspective-origin: 50% 0%;
+}
+
+#services .svc-card,
+#services .svc-card.svc-ex,
+#services .svc-card.svc-home,
+#services .svc-card.svc-visa,
+#services .svc-card.svc-edu {
+  --acc: var(--v4-steel);
+  --acc-txt: var(--v4-steel-lo);
+  --acc-soft: var(--v4-steel-soft);
+  --tint-1: var(--v3-card);
+  --tint-2: color-mix(in srgb, var(--v3-card) 95%, var(--v3-ink));
+  --glow: rgba(139, 147, 158, .06);
+  --tex: color-mix(in srgb, var(--acc) 26%, transparent);
+  grid-column: 1 / -1 !important;
+  min-height: 168px !important;
+  padding: 20px 19px 18px !important;
+  border-radius: 28px !important;
+  border: 1px solid rgba(255, 255, 255, .26) !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .26) 0%, rgba(255, 255, 255, 0) 24%),
+    radial-gradient(120% 100% at 100% 0%, var(--glow), transparent 60%),
+    linear-gradient(175deg, var(--tint-1) 0%, var(--tint-2) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 var(--v4-bevel),
+    inset 0 -1px 0 rgba(16, 17, 20, .05),
+    0 1px 2px rgba(16, 17, 20, .06),
+    0 2px 0 rgba(16, 17, 20, .025),
+    0 18px 30px -22px color-mix(in srgb, var(--tint-1) 42%, rgba(16, 17, 20, .30)),
+    0 44px 64px -52px rgba(16, 17, 20, .50) !important;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  will-change: transform;
+  transition:
+    transform .38s var(--v3-ease),
+    box-shadow .38s var(--v3-ease),
+    border-color .3s ease !important;
+}
+html[data-theme="dark"] #services .svc-card {
+  --acc-txt: var(--v4-steel) !important;
+  --tint-1: var(--v3-card);
+  --tint-2: color-mix(in srgb, var(--v3-card) 92%, #000);
+  --glow: rgba(196, 204, 214, .06);
+  --tex: color-mix(in srgb, var(--acc) 30%, transparent);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .05) 0%, rgba(255, 255, 255, 0) 22%),
+    radial-gradient(120% 100% at 100% 0%, var(--glow), transparent 62%),
+    linear-gradient(180deg, var(--tint-1) 0%, var(--tint-2) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .08),
+    inset 0 -1px 0 rgba(0, 0, 0, .45),
+    0 1px 2px rgba(0, 0, 0, .5),
+    0 2px 0 rgba(0, 0, 0, .35),
+    0 20px 34px -22px color-mix(in srgb, var(--tint-1) 38%, #000),
+    0 48px 70px -54px rgba(0, 0, 0, .9) !important;
+}
+
+/* --------------------------------------------------------------------------
+   each tile is cut from a different material: rich clay for housing, deep
+   passport blue for visas, violet for education. The exchange keeps graphite
+   + steel. These are full-colour surfaces, so the type on them is white and
+   the badges stay bright silver to pop against the field.
+   -------------------------------------------------------------------------- */
+#services .svc-card.svc-home {
+  --acc: #FFD9C2;
+  --acc-txt: #FFF1E7;
+  --acc-soft: rgba(255, 255, 255, .18);
+  --tint-1: #B8663C;
+  --tint-2: #8A4423;
+  --glow: rgba(255, 214, 188, .22);
+  --tex: rgba(255, 236, 224, .22);
+}
+#services .svc-card.svc-visa {
+  --acc: #BED9F7;
+  --acc-txt: #EAF3FF;
+  --acc-soft: rgba(255, 255, 255, .18);
+  --tint-1: #446F9F;
+  --tint-2: #2A4A70;
+  --glow: rgba(206, 230, 255, .22);
+  --tex: rgba(232, 242, 255, .20);
+}
+#services .svc-card.svc-edu {
+  --acc: #D8C4F6;
+  --acc-txt: #F4EBFF;
+  --acc-soft: rgba(255, 255, 255, .18);
+  --tint-1: #6E4FA2;
+  --tint-2: #4C3377;
+  --glow: rgba(226, 210, 255, .22);
+  --tex: rgba(240, 232, 255, .20);
+}
+
+html[data-theme="dark"] #services .svc-card.svc-home {
+  --acc: #F0B48C !important;
+  --acc-txt: #FFF1E7 !important;
+  --acc-soft: rgba(255, 255, 255, .18);
+  --tint-1: #9E5430;
+  --tint-2: #6B351C;
+  --glow: rgba(240, 180, 140, .20);
+  --tex: rgba(255, 236, 224, .20);
+}
+html[data-theme="dark"] #services .svc-card.svc-visa {
+  --acc: #A9CBF2 !important;
+  --acc-txt: #EAF3FF !important;
+  --acc-soft: rgba(255, 255, 255, .18);
+  --tint-1: #3B6390;
+  --tint-2: #233C59;
+  --glow: rgba(169, 203, 242, .20);
+  --tex: rgba(232, 242, 255, .18);
+}
+html[data-theme="dark"] #services .svc-card.svc-edu {
+  --acc: #C9B0F0 !important;
+  --acc-txt: #F4EBFF !important;
+  --acc-soft: rgba(255, 255, 255, .18);
+  --tint-1: #64488F;
+  --tint-2: #3F2B63;
+  --glow: rgba(201, 176, 240, .20);
+  --tex: rgba(240, 232, 255, .18);
+}
+
+/* keep the coloured edge readable on the dark ground */
+html[data-theme="dark"] #services .svc-card:not(.svc-ex) {
+  border-color: rgba(255, 255, 255, .18) !important;
+}
+/* identity.css paints every dark tile flat with a 3-class selector — restate
+   the colour field at the same specificity so the material survives */
+html[data-theme="dark"] #services .svc-card.svc-home,
+html[data-theme="dark"] #services .svc-card.svc-visa,
+html[data-theme="dark"] #services .svc-card.svc-edu {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 24%),
+    radial-gradient(120% 100% at 100% 0%, var(--glow), transparent 62%),
+    linear-gradient(180deg, var(--tint-1) 0%, var(--tint-2) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .10),
+    inset 0 -1px 0 rgba(0, 0, 0, .45),
+    0 1px 2px rgba(0, 0, 0, .5),
+    0 2px 0 rgba(0, 0, 0, .35),
+    0 20px 34px -22px color-mix(in srgb, var(--tint-1) 38%, #000),
+    0 48px 70px -54px rgba(0, 0, 0, .9) !important;
+}
+
+/* a steel seam at the top edge, like a lit metal status bar */
+#services .svc-card::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset-block-start: -1px !important;
+  inset-inline-start: 22px !important;
+  width: 44px !important;
+  height: 3px !important;
+  border-radius: 0 0 3px 3px !important;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 42%, #FFFFFF) 0%, var(--acc) 46%, color-mix(in srgb, var(--acc) 0%, transparent) 100%) !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+  opacity: .95;
+  transition: width .45s var(--v3-ease);
+}
+#services .svc-card.svc-ex::after { width: 74px !important; }
+#services .svc-card.svc-home::after { width: 56px !important; }
+#services .svc-card.svc-visa::after { width: 40px !important; }
+#services .svc-card.svc-edu::after { width: 62px !important; }
+#services .svc-card:not(.svc-ex)::after {
+  background: linear-gradient(90deg, rgba(255, 255, 255, .98) 0%, rgba(255, 255, 255, .5) 46%, rgba(255, 255, 255, 0) 100%) !important;
+}
+
+/* each tile gets its own engraved texture in the lower corner: a mesh for
+   housing, passport hatching for visas, fine grain for education and a
+   dense halftone for the exchange */
+#services .svc-card::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset-block-end: -26px !important;
+  inset-inline-end: -26px !important;
+  width: 210px !important;
+  height: 210px !important;
+  background-repeat: repeat !important;
+  -webkit-mask-image: radial-gradient(circle 160px at 100% 100%, #000 0%, rgba(0, 0, 0, .5) 42%, transparent 100%);
+  mask-image: radial-gradient(circle 160px at 100% 100%, #000 0%, rgba(0, 0, 0, .5) 42%, transparent 100%);
+  opacity: .5 !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+#services .svc-card.svc-ex::before {
+  background-image: radial-gradient(circle, var(--tex) 1.15px, transparent 1.5px) !important;
+  background-size: 9px 9px !important;
+  opacity: .62 !important;
+}
+#services .svc-card.svc-home::before {
+  background-image:
+    linear-gradient(var(--tex) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tex) 1px, transparent 1px) !important;
+  background-size: 12px 12px !important;
+}
+#services .svc-card.svc-visa::before {
+  background-image: repeating-linear-gradient(135deg, var(--tex) 0 1px, transparent 1px 8px) !important;
+}
+#services .svc-card.svc-edu::before {
+  background-image: radial-gradient(circle, var(--tex) .9px, transparent 1.2px) !important;
+  background-size: 6px 6px !important;
+  opacity: .5 !important;
+}
+/* same textures in dark: identity.css overrides the corner patch with a flat
+   tint, so restate the engraved pattern at matching specificity */
+html[data-theme="dark"] #services .svc-card.svc-ex::before {
+  background-image: radial-gradient(circle, var(--tex) 1.15px, transparent 1.5px) !important;
+  background-size: 9px 9px !important;
+  background-repeat: repeat !important;
+}
+html[data-theme="dark"] #services .svc-card.svc-home::before {
+  background-image:
+    linear-gradient(var(--tex) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tex) 1px, transparent 1px) !important;
+  background-size: 12px 12px !important;
+  background-repeat: repeat !important;
+}
+html[data-theme="dark"] #services .svc-card.svc-visa::before {
+  background-image: repeating-linear-gradient(135deg, var(--tex) 0 1px, transparent 1px 8px) !important;
+  background-repeat: repeat !important;
+}
+html[data-theme="dark"] #services .svc-card.svc-edu::before {
+  background-image: radial-gradient(circle, var(--tex) .9px, transparent 1.2px) !important;
+  background-size: 6px 6px !important;
+  background-repeat: repeat !important;
+}
+
+#services .svc-body {
+  position: relative !important;
+  z-index: 1 !important;
+}
+/* a soft top-light on the face of every tile, like a lit acrylic slab */
+#services .svc-body::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: -20px -19px auto -19px !important;
+  height: 92px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .26) 0%, rgba(255, 255, 255, 0) 100%) !important;
+  opacity: .85;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+html[data-theme="dark"] #services .svc-body::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 100%) !important;
+}
+#services .svc-card.svc-ex .svc-body::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .08) 0%, rgba(255, 255, 255, 0) 100%) !important;
+}
+
+/* the exchange tile is the black card: graphite + bright steel */
+#services .svc-card.svc-ex {
+  --acc: var(--v4-steel-hi);
+  --acc-txt: var(--v4-steel-hi);
+  --acc-soft: rgba(233, 238, 245, .16);
+  --tex: rgba(214, 222, 232, .30);
+  min-height: 196px !important;
+  border-color: rgba(139, 147, 158, .3) !important;
+  background:
+    radial-gradient(100% 110% at 100% 0%, rgba(233, 238, 245, .17), transparent 54%),
+    radial-gradient(90% 100% at 0% 108%, rgba(139, 147, 158, .10), transparent 60%),
+    linear-gradient(158deg, #212227 0%, #121317 52%, #08090B 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    inset 0 -1px 0 rgba(0, 0, 0, .6),
+    0 2px 0 rgba(0, 0, 0, .4),
+    0 26px 44px -26px rgba(0, 0, 0, .9),
+    0 60px 80px -60px rgba(0, 0, 0, .85) !important;
+  color: var(--v3-on-dark) !important;
+}
+html[data-theme="dark"] #services .svc-card.svc-ex {
+  border-color: rgba(196, 204, 214, .38) !important;
+}
+#services .svc-card.svc-ex::before {
+  width: 260px !important;
+  height: 260px !important;
+  -webkit-mask-image: radial-gradient(circle 250px at 100% 110%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(circle 250px at 100% 110%, #000 0%, transparent 100%);
+  opacity: .6 !important;
+}
+
+/* icon badge — the steel "special part" */
+#services .svc-visual {
+  top: 17px !important;
+  inset-inline-end: 17px !important;
+}
+#services .svc-visual svg {
+  width: 20px !important;
+  height: 20px !important;
+  padding: 9px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(155deg, #FFFFFF 0%, #E7ECF3 42%, #C3CBD6 78%, #9AA3B0 100%) !important;
+  color: #23282F !important;
+  border: 1px solid rgba(255, 255, 255, .72) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .9),
+    inset 0 -1px 0 rgba(120, 130, 144, .55),
+    0 8px 18px -10px rgba(10, 12, 16, .65) !important;
+}
+#services .svc-card.svc-ex .svc-visual svg {
+  background: var(--v4-chrome) !important;
+  color: #23282F !important;
+  border-color: rgba(255, 255, 255, .5) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .6),
+    0 8px 18px -10px rgba(233, 238, 245, .7) !important;
+}
+html[data-theme="dark"] #services .svc-card:not(.svc-ex) .svc-visual svg {
+  background: linear-gradient(155deg, #F6F9FD 0%, #D9E0EA 46%, #A2ACB9 100%) !important;
+  color: #1A1D22 !important;
+  border-color: rgba(255, 255, 255, .22) !important;
+}
+html[data-theme="dark"] #services .svc-visual svg {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .5),
+    0 6px 16px -8px rgba(0, 0, 0, .9) !important;
+}
+
+/* type inside the cards */
+#services .svc-kicker {
+  gap: 6px !important;
+  color: var(--acc-txt) !important;
+  font-weight: 750 !important;
+  letter-spacing: .16em !important;
+}
+#services .svc-kicker::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 11px !important;
+  height: 1.5px !important;
+  border-radius: 2px !important;
+  background: currentColor !important;
+  opacity: .7 !important;
+}
+#services .svc-card.svc-ex .svc-kicker { color: var(--v4-steel-hi) !important; }
+
+#services .svc-kicker { font-size: 9px !important; }
+#services .svc-title {
+  max-width: calc(100% - 60px) !important;
+  font-family: var(--f-disp) !important;
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.04em !important;
+}
+#services .svc-card.svc-ex .svc-title {
+  font-size: 25px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.045em !important;
+}
+#services .svc-card.svc-edu .svc-title { font-size: 21px !important; }
+html[dir="rtl"] #services .svc-title {
+  font-family: var(--f-fa, "Vazirmatn", "Inter", system-ui, sans-serif) !important;
+  font-weight: 800 !important;
+}
+
+#services .svc-sub {
+  max-width: 46ch !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+  color: color-mix(in srgb, var(--v3-muted) 76%, var(--acc)) !important;
+}
+#services .svc-card.svc-ex .svc-sub { color: rgba(238, 237, 232, .6) !important; }
+
+/* numbers */
+#services .svc-live {
+  gap: 18px !important;
+  padding-top: 14px !important;
+}
+#services .svc-live .sv + .sv {
+  padding-inline-start: 18px !important;
+  border-inline-start-color: color-mix(in srgb, var(--acc) 30%, var(--v3-hair)) !important;
+}
+#services .svc-live b {
+  font-family: var(--f-disp) !important;
+  font-size: 27px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.05em !important;
+  color: color-mix(in srgb, var(--v3-ink) 86%, var(--acc)) !important;
+}
+#services .svc-live i {
+  font-size: 9px !important;
+  color: color-mix(in srgb, var(--v3-muted) 68%, var(--acc)) !important;
+}
+#services .svc-card.svc-ex .svc-live b {
+  font-size: 38px !important;
+  color: #F8F7F3 !important;
+}
+#services .svc-card.svc-ex .svc-live i {
+  font-size: 9.5px !important;
+  color: var(--v4-steel-hi) !important;
+  font-weight: 700 !important;
+}
+
+/* the action: a full-width hairline row, text at the start, a steel disc at
+   the far edge — the same rhythm as the exchange hero */
+html body #screen-home #services .svc-card .svc-cta {
+  order: 4 !important;
+  display: flex !important;
+  align-self: stretch !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  margin-top: 14px !important;
+  padding-top: 12px !important;
+  border-top: 1px solid color-mix(in srgb, var(--acc) 26%, var(--v3-hair)) !important;
+  font-size: 12px !important;
+  gap: 8px !important;
+  color: color-mix(in srgb, var(--v3-ink) 84%, var(--acc)) !important;
+  font-weight: 700 !important;
+}
+html body #screen-home #services .svc-card .svc-cta::after {
+  display: inline-grid !important;
+  place-items: center !important;
+  flex: 0 0 auto !important;
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 50% !important;
+  background: var(--acc-soft) !important;
+  color: var(--acc-txt) !important;
+  font-size: 12px !important;
+}
+html[data-theme="dark"] body #screen-home #services .svc-card .svc-cta::after {
+  color: var(--acc) !important;
+}
+html body #screen-home #services .svc-card.svc-ex .svc-cta {
+  border-top-color: rgba(255, 255, 255, .12) !important;
+  color: rgba(248, 247, 243, .9) !important;
+}
+html body #screen-home #services .svc-card.svc-ex .svc-cta::after {
+  background: rgba(233, 238, 245, .16) !important;
+  color: var(--v4-steel-hi) !important;
+}
+
+/* white type on the saturated colour fields */
+html #services .svc-card:not(.svc-ex) .svc-kicker {
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  color: rgba(255, 255, 255, .84) !important;
+}
+#services .svc-card:not(.svc-ex) .svc-kicker::before { opacity: .9 !important; }
+#services .svc-card:not(.svc-ex) .svc-title { color: #FFFFFF !important; }
+#services .svc-card:not(.svc-ex) .svc-sub { color: rgba(255, 255, 255, .82) !important; }
+#services .svc-card:not(.svc-ex) .svc-live b { color: #FFFFFF !important; }
+#services .svc-card:not(.svc-ex) .svc-live i { color: rgba(255, 255, 255, .74) !important; }
+#services .svc-card:not(.svc-ex) .svc-live .sv + .sv {
+  border-inline-start-color: rgba(255, 255, 255, .3) !important;
+}
+html body #screen-home #services .svc-card:not(.svc-ex) .svc-cta {
+  color: #FFFFFF !important;
+  border-top-color: rgba(255, 255, 255, .28) !important;
+}
+html body #screen-home #services .svc-card:not(.svc-ex) .svc-cta::after {
+  background: rgba(255, 255, 255, .22) !important;
+  color: #FFFFFF !important;
+}
+
+/* education joins the same vertical rhythm */
+#services .svc-card.svc-edu { min-height: 172px !important; }
+
+/* --------------------------------------------------------------------------
+   9 · FOOTER + TAB BAR
+   -------------------------------------------------------------------------- */
+footer { color: var(--v3-muted) !important; }
+
+.tabbar {
+  border-color: var(--v3-hair) !important;
+  background: color-mix(in srgb, var(--v3-card) 84%, transparent) !important;
+  box-shadow:
+    inset 0 1px 0 var(--v4-bevel),
+    0 20px 40px -24px rgba(16, 17, 20, .45) !important;
+}
+html[data-theme="dark"] .tabbar {
+  background: color-mix(in srgb, var(--v3-card) 82%, transparent) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .07),
+    0 20px 40px -22px rgba(0, 0, 0, .95) !important;
+}
+.tabbar .tab {
+  position: relative !important;
+}
+.tabbar .tab.active {
+  background: linear-gradient(180deg, #26272C 0%, var(--v4-pill) 60%, #08090A 100%) !important;
+  color: var(--v4-on-pill) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    inset 0 0 0 1px rgba(139, 147, 158, .28),
+    0 12px 24px -14px rgba(0, 0, 0, .85) !important;
+}
+.tabbar .tab.active svg { color: var(--v4-steel-hi) !important; }
+/* small steel tick under the active label */
+.tabbar .tab.active::after {
+  content: "" !important;
+  position: absolute !important;
+  inset-block-end: 4px !important;
+  inset-inline-start: 50% !important;
+  transform: translateX(-50%);
+  width: 13px !important;
+  height: 2px !important;
+  border-radius: 2px !important;
+  background: var(--v4-chrome) !important;
+  opacity: .9;
+  pointer-events: none !important;
+}
+html[dir="rtl"] .tabbar .tab.active::after { transform: translateX(50%); }
+/* the legacy dark rule paints this tab near-white at a higher specificity */
+html[data-theme="dark"] .tabbar .tab.active {
+  background: linear-gradient(180deg, #FBFAF6 0%, var(--v4-pill) 58%, #DEDBD2 100%) !important;
+  color: var(--v4-on-pill) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .8),
+    inset 0 0 0 1px rgba(196, 204, 214, .4),
+    0 12px 26px -14px rgba(0, 0, 0, .9) !important;
+}
+html[data-theme="dark"] .tabbar .tab.active svg { color: #2A2F36 !important; }
+html[data-theme="dark"] .tabbar .tab.active::after { background: #2A2F36 !important; }
+.tabbar .tab:not(.active):hover {
+  background: color-mix(in srgb, var(--v4-steel) 10%, transparent) !important;
+  color: var(--v3-ink) !important;
+}
+.tabbar .tab.active:hover { color: var(--v4-on-pill) !important; }
+
+/* --------------------------------------------------------------------------
+   10 · HOVER + FOCUS
+   -------------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  /* lift the slab off the page: pivot from its base, so the top tips away */
+  html body #screen-home #services .svc-card:not(.svc-ex):hover {
+    transform: translateY(-7px) rotateX(2.8deg) scale(1.004) !important;
+    border-color: rgba(255, 255, 255, .44) !important;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, 0) 24%),
+      radial-gradient(120% 100% at 100% 0%, var(--glow), transparent 60%),
+      linear-gradient(175deg, var(--tint-1) 0%, var(--tint-2) 100%) !important;
+    box-shadow:
+      inset 0 1px 0 var(--v4-bevel),
+      inset 0 -1px 0 rgba(16, 17, 20, .05),
+      0 2px 4px rgba(16, 17, 20, .07),
+      0 30px 46px -24px color-mix(in srgb, var(--tint-1) 46%, rgba(16, 17, 20, .2)),
+      0 64px 84px -60px rgba(16, 17, 20, .42) !important;
+  }
+  html[data-theme="dark"] body #screen-home #services .svc-card:not(.svc-ex):hover {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, .12) 0%, rgba(255, 255, 255, 0) 24%),
+      radial-gradient(120% 100% at 100% 0%, var(--glow), transparent 62%),
+      linear-gradient(180deg, var(--tint-1) 0%, var(--tint-2) 100%) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .1),
+      inset 0 -1px 0 rgba(0, 0, 0, .5),
+      0 2px 4px rgba(0, 0, 0, .5),
+      0 32px 48px -24px color-mix(in srgb, var(--tint-1) 40%, #000),
+      0 66px 88px -60px rgba(0, 0, 0, .9) !important;
+  }
+  #services .svc-card:hover::after { width: 92px !important; }
+  html body #screen-home #services .svc-card.svc-ex:hover {
+    transform: translateY(-7px) rotateX(2.8deg) scale(1.004) !important;
+    border-color: rgba(233, 238, 245, .42) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .18),
+      inset 0 -1px 0 rgba(0, 0, 0, .6),
+      0 2px 0 rgba(0, 0, 0, .4),
+      0 34px 52px -24px rgba(0, 0, 0, .95),
+      0 0 0 1px rgba(233, 238, 245, .12),
+      0 70px 90px -60px rgba(0, 0, 0, .9) !important;
+  }
+  #services .svc-card:hover .svc-visual svg {
+    transform: translateY(-3px) rotate(-5deg) scale(1.06) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .8),
+      0 10px 20px -8px color-mix(in srgb, var(--acc) 72%, transparent) !important;
+  }
+  #services .svc-card:hover .svc-cta::after { transform: translateX(3px); }
+  html[dir="rtl"] #services .svc-card:hover .svc-cta::after { transform: translateX(-3px); }
+
+  .signin-pill:hover,
+  html[data-theme="dark"] .signin-pill:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+  #screen-home .hero-cta .btn-dark:hover {
+    background: linear-gradient(155deg, #FFFFFF 0%, #DEE5EE 46%, #AEB7C3 100%) !important;
+    color: #1A1E24 !important;
+    transform: translateY(-1px) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .65),
+      0 18px 34px -16px rgba(139, 147, 158, .95) !important;
+  }
+  #screen-home .hero-cta .btn-outline:hover {
+    background: rgba(255, 255, 255, .12) !important;
+    border-color: rgba(255, 255, 255, .3) !important;
+    color: #FFFFFF !important;
+  }
+  #screen-home .ask-btn:hover {
+    filter: brightness(1.1);
+    color: var(--v4-on-pill) !important;
+  }
+  #screen-home .assist .ask-chip:hover {
+    border-color: color-mix(in srgb, var(--v4-steel) 38%, var(--v3-hair)) !important;
+  }
+}
+
+/* press sinks the slab back into the page */
+html body #screen-home #services .svc-card:active {
+  transform: translateY(1px) scale(.992) !important;
+  transition-duration: .12s !important;
+}
+#screen-home .sec-head .sec-kicker::before { pointer-events: none; }
+
+/* --------------------------------------------------------------------------
+   11 · MOTION  —  the tiles arrive like cards dealt onto the page. The fill
+   is "backwards" (not "both") so once the animation is done its transform
+   stops applying and the hover tilt is free to take over.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes v4TileIn {
+    0%   { opacity: 0; transform: translateY(34px) rotateX(10deg) scale(.985); }
+    55%  { opacity: 1; }
+    100% { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); }
+  }
+  #services .svc-card {
+    animation: v4TileIn .72s var(--v3-ease) backwards;
+  }
+  #services .svc-card.svc-ex { animation-delay: .02s; }
+  #services .svc-card.svc-home { animation-delay: .09s; }
+  #services .svc-card.svc-visa { animation-delay: .16s; }
+  #services .svc-card.svc-edu { animation-delay: .23s; }
+}
+
+/* where supported, tie the deal-in to the scroll so it is seen on a phone */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #services .svc-card {
+      animation-duration: auto;
+      animation-delay: 0s;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #services .svc-card { animation: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   12 · SMALL SCREENS  —  keep 360 px breathing without overflow
+   -------------------------------------------------------------------------- */
+@media (max-width: 372px) {
+  #screen-home .hero { padding: 18px 17px 0 !important; }
+  #screen-home .hero h1 { font-size: clamp(27px, 8.4vw, 32px) !important; }
+  #hero-stats { margin-inline: -17px !important; padding-inline: 17px !important; }
+  #services .svc-grid { gap: 11px !important; }
+  #services .svc-card,
+  #services .svc-card.svc-ex,
+  #services .svc-card.svc-home,
+  #services .svc-card.svc-visa,
+  #services .svc-card.svc-edu {
+    min-height: 158px !important;
+    padding: 18px 16px 16px !important;
+  }
+  #services .svc-card.svc-ex { min-height: 186px !important; }
+  #services .svc-card.svc-edu { min-height: 164px !important; }
+  #services .svc-visual { top: 15px !important; inset-inline-end: 15px !important; }
+  #services .svc-visual svg {
+    width: 19px !important;
+    height: 19px !important;
+    padding: 8px !important;
+    border-radius: 13px !important;
+  }
+  #services .svc-kicker {
+    max-width: calc(100% - 54px) !important;
+    font-size: 8.5px !important;
+    letter-spacing: .14em !important;
+  }
+  #services .svc-title {
+    font-size: 20px !important;
+    max-width: calc(100% - 54px) !important;
+  }
+  #services .svc-card.svc-ex .svc-title { font-size: 23px !important; }
+  #services .svc-card.svc-edu .svc-title { font-size: 20px !important; }
+  #services .svc-sub { font-size: 12px !important; }
+  #services .svc-live { gap: 15px !important; padding-top: 12px !important; }
+  #services .svc-live .sv + .sv { padding-inline-start: 15px !important; }
+  #services .svc-live i { font-size: 8.5px !important; letter-spacing: .07em !important; }
+  #services .svc-live b { font-size: 25px !important; }
+  #services .svc-card.svc-ex .svc-live b { font-size: 34px !important; }
+  html body #screen-home #services .svc-card .svc-cta {
+    margin-top: 12px !important;
+    padding-top: 11px !important;
+    font-size: 11.5px !important;
+  }
+  html body #screen-home #services .svc-card .svc-cta::after {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  #screen-home .ask-chip { padding: 8px 10px !important; font-size: 11px !important; }
+  #screen-home .ask-chip { padding-inline-start: 21px !important; }
+}
