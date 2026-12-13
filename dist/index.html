@@ -12585,7 +12585,688 @@ html body #screen-home #services .svc-card:active {
 }
 
 </style>
-<meta name="helpfy-build" content="2026-12-12T15:19:11.295Z" />
+  <style data-src="screens-v5.css">
+/* ==========================================================================
+   HELPFY — SCREENS V5  ·  "One material, four colours"
+   --------------------------------------------------------------------------
+   Additive layer, loaded after home-v4.css. It carries the Home V4 language
+   onto Exchange, Housing, Visas and Education: flat saturated colour fields,
+   crisp 1px edges, silver metal for badges and icons, and a clean lift on
+   hover. No markup, id or JS hook changes.
+
+   Every screen keeps the colour it already owns on the Home cards:
+     Exchange  · graphite + steel
+     Housing   · clay
+     Visas     · passport blue
+     Education · violet
+   The colour is reserved for the hero and the choice/summary surfaces; forms,
+   lists and sheets stay crisp white so they remain easy to read and use.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1 · TOKENS
+   -------------------------------------------------------------------------- */
+#screen-exchange,
+#screen-hamkhoonefy,
+#screen-visafy,
+#screen-educational {
+  --v5-metal: linear-gradient(155deg, #FFFFFF 0%, #E7ECF3 42%, #C3CBD6 78%, #9AA3B0 100%);
+  --v5-metal-soft: linear-gradient(155deg, #FFFFFF 0%, #EEF1F5 48%, #D2D8E1 100%);
+  --v5-edge: rgba(255, 255, 255, .26);
+  --v5-edge-soft: rgba(255, 255, 255, .20);
+  --v5-sub: rgba(255, 255, 255, .80);
+  --v5-meta: rgba(255, 255, 255, .62);
+  --v5-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .22),
+    0 1px 2px rgba(16, 17, 20, .10),
+    0 8px 16px -10px rgba(16, 17, 20, .45);
+  --v5-shadow-sm:
+    inset 0 1px 0 rgba(255, 255, 255, .18),
+    0 1px 2px rgba(16, 17, 20, .08),
+    0 6px 12px -9px rgba(16, 17, 20, .40);
+  --f-disp: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#screen-exchange {
+  --v5: #1C1D22;
+  --v5-deep: #111216;
+  --sig: #2A2D33;
+  --sig-ink: #16181C;
+  --acc: #8B939E;
+  --acc-dep: #4B525C;
+}
+#screen-hamkhoonefy {
+  --v5: #B8663C;
+  --v5-deep: #8A4423;
+  --sig: #B8663C;
+  --sig-ink: #8A4423;
+  --acc: #B8663C;
+  --acc-dep: #8A4423;
+}
+#screen-visafy {
+  --v5: #446F9F;
+  --v5-deep: #2A4A70;
+  --sig: #446F9F;
+  --sig-ink: #2A4A70;
+  --acc: #446F9F;
+  --acc-dep: #2A4A70;
+}
+#screen-educational {
+  --v5: #6E4FA2;
+  --v5-deep: #4C3377;
+  --sig: #6E4FA2;
+  --sig-ink: #4C3377;
+  --acc: #6E4FA2;
+  --acc-dep: #4C3377;
+}
+
+html[data-theme="dark"] #screen-hamkhoonefy { --v5: #9E5430; --v5-deep: #6B351C; }
+html[data-theme="dark"] #screen-visafy     { --v5: #3B6390; --v5-deep: #233C59; }
+html[data-theme="dark"] #screen-educational{ --v5: #64488F; --v5-deep: #3F2B63; }
+html[data-theme="dark"] #screen-exchange   { --v5: #191A1F; --v5-deep: #0D0E11; }
+
+html[dir="rtl"] #screen-exchange,
+html[dir="rtl"] #screen-hamkhoonefy,
+html[dir="rtl"] #screen-visafy,
+html[dir="rtl"] #screen-educational {
+  --f-disp: "Vazirmatn", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   2 · THE COLOUR COVER  ·  one flat field, white type, silver edge
+   -------------------------------------------------------------------------- */
+#screen-hamkhoonefy .plat-hero,
+#screen-visafy .plat-hero,
+#screen-educational .plat-hero,
+#screen-exchange .exr-hero,
+#screen-exchange .exr-gate {
+  border: 1px solid var(--v5-edge) !important;
+  background: var(--v5) !important;
+  color: #FFFFFF !important;
+  box-shadow: var(--v5-shadow) !important;
+}
+/* the old radial tint patch and the light sweep are what made the covers
+   look hazy — the field is flat now */
+#screen-hamkhoonefy .plat-hero::before,
+#screen-visafy .plat-hero::before,
+#screen-educational .plat-hero::before,
+#screen-exchange .exr-hero::before,
+#screen-exchange .exr-gate::before {
+  content: none !important;
+  display: none !important;
+}
+#screen-hamkhoonefy .plat-hero::after,
+#screen-visafy .plat-hero::after,
+#screen-educational .plat-hero::after,
+#screen-exchange .exr-hero::after,
+#screen-exchange .exr-gate::after {
+  content: none !important;
+  display: none !important;
+}
+
+:is(#screen-hamkhoonefy, #screen-visafy, #screen-educational) .plat-hero .plat-title,
+#screen-exchange .exr-h1,
+#screen-exchange .exr-gate-title {
+  font-family: var(--f-disp) !important;
+  color: #FFFFFF !important;
+  text-shadow: none !important;
+}
+:is(#screen-hamkhoonefy, #screen-visafy, #screen-educational) .plat-hero .plat-sub,
+#screen-exchange .exr-lead,
+#screen-exchange .exr-gate-sub {
+  color: var(--v5-sub) !important;
+  text-shadow: none !important;
+}
+:is(#screen-exchange, #screen-hamkhoonefy, #screen-visafy, #screen-educational) .plat-hero .plat-kicker {
+  border: 1px solid var(--v5-edge-soft) !important;
+  background: rgba(255, 255, 255, .14) !important;
+  color: #FFFFFF !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:is(#screen-exchange, #screen-hamkhoonefy, #screen-visafy, #screen-educational) .plat-hero .plat-kicker::before {
+  background: rgba(255, 255, 255, .92) !important;
+}
+#screen-exchange .exr-eyebrow {
+  color: var(--v5-meta) !important;
+}
+#screen-exchange .exr-gate-note {
+  color: var(--v5-meta) !important;
+}
+
+/* the corner glyph becomes a small silver badge, like the Home cards */
+:is(#screen-exchange, #screen-hamkhoonefy, #screen-visafy, #screen-educational) .plat-hero .plat-mark,
+html[data-theme="dark"] :is(#screen-exchange, #screen-hamkhoonefy, #screen-visafy, #screen-educational) .plat-hero .plat-mark {
+  border: 1px solid rgba(255, 255, 255, .72) !important;
+  background: var(--v5-metal) !important;
+  color: #23282F !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .9),
+    inset 0 -1px 0 rgba(120, 130, 144, .55),
+    0 1px 2px rgba(10, 12, 16, .18) !important;
+}
+
+/* live tape inside the Exchange cover — a steel inset, not a white card */
+#screen-exchange .exr-ticker {
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  background: rgba(255, 255, 255, .10) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10) !important;
+}
+#screen-exchange .exr-tick-lab {
+  color: var(--v5-meta) !important;
+}
+#screen-exchange .exr-tick b {
+  color: #FFFFFF !important;
+}
+#screen-exchange .exr-tick + .exr-tick::before {
+  background: rgba(255, 255, 255, .22) !important;
+}
+#screen-exchange .exr-tick b.is-up { color: #4BE39A !important; }
+#screen-exchange .exr-tick b.is-down { color: #FF8A85 !important; }
+
+/* --------------------------------------------------------------------------
+   3 · EXCHANGE  ·  graphite panels, silver instruments
+   -------------------------------------------------------------------------- */
+#screen-exchange .exr-tier {
+  border: 1px solid rgba(255, 255, 255, .20) !important;
+  background: rgba(255, 255, 255, .07) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10) !important;
+}
+#screen-exchange .exr-tier-name { color: #FFFFFF !important; }
+#screen-exchange .exr-tier-sub  { color: rgba(255, 255, 255, .78) !important; }
+#screen-exchange .exr-tier-meta { color: rgba(255, 255, 255, .55) !important; }
+#screen-exchange .exr-tier .exr-tier-ic,
+#screen-exchange .exr-tier--club .exr-tier-ic,
+html[data-theme="dark"] #screen-exchange .exr-tier .exr-tier-ic,
+html[data-theme="dark"] #screen-exchange .exr-tier--club .exr-tier-ic {
+  border: 1px solid rgba(255, 255, 255, .72) !important;
+  background: var(--v5-metal) !important;
+  color: #23282F !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .9),
+    inset 0 -1px 0 rgba(120, 130, 144, .5) !important;
+}
+#screen-exchange .exr-tier .exr-tier-badge {
+  border: 1px solid rgba(255, 255, 255, .66) !important;
+  background: var(--v5-metal-soft) !important;
+  color: #23282F !important;
+}
+#screen-exchange .exr-tier-arrow { color: rgba(255, 255, 255, .66) !important; }
+#screen-exchange .exr-tier:focus-visible { outline-color: rgba(255, 255, 255, .7) !important; }
+
+/* the recommended tier is the deepest slab, with a silver rim */
+#screen-exchange .exr-tier--club {
+  border-color: rgba(233, 238, 245, .40) !important;
+  background: var(--v5-deep) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .14),
+    0 1px 2px rgba(0, 0, 0, .35),
+    0 8px 16px -10px rgba(0, 0, 0, .8) !important;
+}
+#screen-exchange .exr-tier--club .exr-tier-ic {
+  background: var(--v5-metal) !important;
+  border-color: rgba(255, 255, 255, .72) !important;
+  color: #23282F !important;
+}
+#screen-exchange .exr-tier--club .exr-tier-sub  { color: rgba(255, 255, 255, .74) !important; }
+#screen-exchange .exr-tier--club .exr-tier-meta { color: rgba(255, 255, 255, .52) !important; }
+#screen-exchange .exr-tier--club .exr-tier-arrow { color: rgba(255, 255, 255, .6) !important; }
+#screen-exchange .exr-tier .exr-tier-badge--hot,
+#screen-exchange .exr-tier--club .exr-tier-badge--hot,
+html[data-theme="dark"] #screen-exchange .exr-tier .exr-tier-badge--hot,
+html[data-theme="dark"] #screen-exchange .exr-tier--club .exr-tier-badge--hot {
+  border-color: #FFFFFF !important;
+  background: #FFFFFF !important;
+  color: #111216 !important;
+}
+#screen-exchange .exr-tier-glow { display: none !important; }
+
+@media (hover: hover) and (pointer: fine) {
+  #screen-exchange .exr-tier:hover {
+    transform: translateY(-4px) !important;
+    border-color: rgba(255, 255, 255, .34) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .16),
+      0 1px 2px rgba(0, 0, 0, .16),
+      0 14px 22px -12px rgba(0, 0, 0, .6) !important;
+  }
+  #screen-exchange .exr-tier--club:hover {
+    border-color: rgba(233, 238, 245, .52) !important;
+  }
+}
+#screen-exchange .exr-tier:active {
+  transform: translateY(1px) scale(.995) !important;
+}
+
+/* the trade ticket keeps its white body, but the instruments go steel */
+#screen-exchange .exr-go {
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+  background: #121317 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .14),
+    0 1px 2px rgba(16, 17, 20, .12),
+    0 8px 16px -10px rgba(16, 17, 20, .50) !important;
+}
+#screen-exchange .exr-go-ic {
+  background: rgba(255, 255, 255, .14) !important;
+}
+#screen-exchange .exr-seg-ind {
+  background: #FFFFFF !important;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 1px 2px rgba(16, 17, 20, .10) !important;
+}
+/* the "you pay" field: a cool steel tint instead of the old amber wash */
+#screen-exchange .exr-amount--out {
+  background: #F0F1F4 !important;
+  border-color: rgba(24, 26, 32, .12) !important;
+  color: #1B1D22 !important;
+}
+html[data-theme="dark"] #screen-exchange .exr-amount--out {
+  background: #1E2026 !important;
+  border-color: rgba(255, 255, 255, .10) !important;
+  color: #F5F5F7 !important;
+}
+
+#screen-exchange .exr-chip.active {
+  background: #121317 !important;
+  border-color: #121317 !important;
+  color: #FFFFFF !important;
+}
+/* the white indicator sits under the active label — keep that label dark */
+#screen-exchange .exr-seg-btn.active {
+  color: #1B1D22 !important;
+}
+
+/* --------------------------------------------------------------------------
+   4 · HOUSING  ·  two clay entry tiles
+   -------------------------------------------------------------------------- */
+#screen-hamkhoonefy .h-big-ph {
+  border: 1px solid var(--v5-edge) !important;
+  background: var(--v5) !important;
+  color: #FFFFFF !important;
+  box-shadow: var(--v5-shadow) !important;
+}
+#screen-hamkhoonefy .h-big + .h-big .h-big-ph {
+  background: var(--v5-deep) !important;
+}
+#screen-hamkhoonefy .h-big-ph em {
+  color: rgba(255, 255, 255, .76) !important;
+}
+#screen-hamkhoonefy .h-big-ph b {
+  color: #FFFFFF !important;
+}
+#screen-hamkhoonefy .h-big-ph i {
+  color: rgba(255, 255, 255, .82) !important;
+}
+#screen-hamkhoonefy .h-big-learn {
+  color: #FFFFFF !important;
+}
+#screen-hamkhoonefy .h-big-visual,
+html[data-theme="dark"] #screen-hamkhoonefy .h-big-visual {
+  border: 1px solid rgba(255, 255, 255, .70) !important;
+  background: var(--v5-metal) !important;
+  color: #23282F !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .90),
+    inset 0 -1px 0 rgba(120, 130, 144, .50),
+    0 1px 2px rgba(10, 12, 16, .20) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  #screen-hamkhoonefy .h-big:hover .h-big-ph {
+    transform: translateY(-6px) !important;
+    border-color: rgba(255, 255, 255, .40) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .26),
+      0 1px 2px rgba(16, 17, 20, .10),
+      0 14px 22px -12px rgba(16, 17, 20, .48) !important;
+  }
+  #screen-hamkhoonefy .h-big + .h-big:hover .h-big-ph {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .22),
+      0 1px 2px rgba(16, 17, 20, .12),
+      0 14px 22px -12px rgba(16, 17, 20, .52) !important;
+  }
+}
+
+/* dark: accent chips, match badges and CTAs go clay so white type stays legible */
+html[data-theme="dark"] #screen-hamkhoonefy .fchip.active,
+html[data-theme="dark"] #screen-hamkhoonefy .h-req.full:not(.ghost),
+html[data-theme="dark"] #screen-hamkhoonefy .hm-score,
+html[data-theme="dark"] #screen-hamkhoonefy .hf-like,
+html[data-theme="dark"] #screen-hamkhoonefy .hd-like,
+html[data-theme="dark"] #screen-hamkhoonefy .hd-heart.on {
+  background: #9E5430 !important;
+  border-color: #9E5430 !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] #screen-hamkhoonefy .hd-heart:not(.on) {
+  background: rgba(16, 17, 20, .55) !important;
+  border-color: rgba(255, 255, 255, .22) !important;
+  color: #FFFFFF !important;
+}
+
+/* --------------------------------------------------------------------------
+   5 · VISAS  ·  passport blue routes
+   -------------------------------------------------------------------------- */
+#screen-visafy .v-mode,
+#screen-visafy .v-mode.v-assist,
+#screen-visafy .v-mode.v-tour {
+  border: 1px solid var(--v5-edge) !important;
+  background: var(--v5) !important;
+  color: #FFFFFF !important;
+  box-shadow: var(--v5-shadow) !important;
+}
+#screen-visafy .v-mode.v-tour {
+  background: var(--v5-deep) !important;
+}
+#screen-visafy .v-mode-tx b { color: #FFFFFF !important; }
+#screen-visafy .v-mode-tx i { color: rgba(255, 255, 255, .80) !important; }
+#screen-visafy .v-mode-ic,
+#screen-visafy .v-assist .v-mode-ic,
+#screen-visafy .v-tour .v-mode-ic {
+  border: 1px solid rgba(255, 255, 255, .70) !important;
+  background: var(--v5-metal) !important;
+  color: #23282F !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .90),
+    inset 0 -1px 0 rgba(120, 130, 144, .50),
+    0 1px 2px rgba(10, 12, 16, .20) !important;
+}
+#screen-visafy .v-mode .v-go,
+#screen-visafy .v-assist .v-go,
+#screen-visafy .v-tour .v-go {
+  border: 1px solid rgba(255, 255, 255, .70) !important;
+  background: var(--v5-metal-soft) !important;
+  color: #23282F !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .90),
+    0 1px 2px rgba(10, 12, 16, .16) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  #screen-visafy .v-mode:hover {
+    transform: translateY(-5px) !important;
+    border-color: rgba(255, 255, 255, .40) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .26),
+      0 1px 2px rgba(16, 17, 20, .10),
+      0 14px 22px -12px rgba(16, 17, 20, .48) !important;
+  }
+}
+#screen-visafy .v-mode:active {
+  transform: translateY(1px) scale(.995) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6 · EDUCATION  ·  violet numbers + the founding slab
+   -------------------------------------------------------------------------- */
+#screen-educational .estat-cell {
+  border: 1px solid var(--v5-edge) !important;
+  background: var(--v5) !important;
+  color: #FFFFFF !important;
+  box-shadow: var(--v5-shadow-sm) !important;
+}
+#screen-educational .estat-cell b,
+#screen-educational .estat-cell b span {
+  color: #FFFFFF !important;
+}
+#screen-educational .estat-cell b span { opacity: .72; }
+#screen-educational .estat-cell i {
+  color: rgba(255, 255, 255, .78) !important;
+}
+#screen-educational .estat-bar {
+  background: rgba(255, 255, 255, .24) !important;
+}
+#screen-educational .estat-bar i {
+  background: #FFFFFF !important;
+}
+
+#screen-educational .offer-card,
+#screen-educational .offer-card.accent {
+  border: 1px solid var(--v5-edge) !important;
+  background: var(--v5-deep) !important;
+  color: #FFFFFF !important;
+  box-shadow: var(--v5-shadow) !important;
+}
+#screen-educational .offer-card::before { content: none !important; }
+#screen-educational .offer-tag {
+  border: 1px solid rgba(255, 255, 255, .64) !important;
+  background: var(--v5-metal-soft) !important;
+  color: #23282F !important;
+}
+#screen-educational .offer-t,
+#screen-educational .offer-done-t {
+  color: #FFFFFF !important;
+}
+#screen-educational .offer-s {
+  color: rgba(255, 255, 255, .82) !important;
+}
+#screen-educational .offer-go,
+#screen-educational .offer-save {
+  border: 1px solid rgba(255, 255, 255, .80) !important;
+  background: #FFFFFF !important;
+  color: #1B1D22 !important;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 1px 2px rgba(10, 12, 16, .20) !important;
+}
+#screen-educational .offer-go:active,
+#screen-educational .offer-save:active {
+  transform: translateY(1px) scale(.995) !important;
+}
+#screen-educational .offer-msg {
+  color: #FFFFFF !important;
+  text-decoration-color: rgba(255, 255, 255, .5);
+}
+#screen-educational .offer-card .tut-input input {
+  border-color: rgba(255, 255, 255, .72) !important;
+  background: #FFFFFF !important;
+  color: #1B1D22 !important;
+}
+#screen-educational .offer-card .tut-input input::placeholder {
+  color: rgba(27, 29, 34, .45) !important;
+}
+
+/* the Learn / me&ai switch: violet active segment, on-identity */
+#screen-educational .etab.active,
+html[data-theme="dark"] #screen-educational .etab.active {
+  background: var(--v5) !important;
+  border-color: var(--v5) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20) !important;
+}
+
+/* course tiles: crisp white body, flat colour badge and button, no wash */
+#screen-educational .ecard {
+  background: var(--surface) !important;
+  border: 1px solid var(--soft-line) !important;
+}
+#screen-educational .ecard::before,
+html[data-theme="dark"] #screen-educational .ecard::before {
+  content: none !important;
+  display: none !important;
+}
+#screen-educational .ecard .ecov {
+  background: var(--c1, var(--acc)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .45),
+    0 1px 2px rgba(16, 16, 18, .18) !important;
+}
+#screen-educational .ecard .enroll {
+  background: var(--c1, var(--acc)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .30),
+    0 1px 2px rgba(16, 16, 18, .18) !important;
+}
+#screen-educational .ecard .enroll:hover {
+  filter: brightness(1.05) !important;
+}
+
+/* learning-path tiles: same rule — flat badge, no tinted wash */
+#screen-educational #pt-launch .pt-lcard::before,
+html[data-theme="dark"] #screen-educational #pt-launch .pt-lcard::before {
+  content: none !important;
+  display: none !important;
+}
+#screen-educational #pt-launch .pt-lcard-top::before,
+html[data-theme="dark"] #screen-educational #pt-launch .pt-lcard-top::before {
+  background: var(--pt-accent) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .42),
+    0 1px 2px rgba(16, 16, 18, .18) !important;
+}
+html[data-theme="dark"] #screen-educational .ecard .eprice b {
+  color: #C3AAEE !important;
+}
+html[data-theme="dark"] #screen-educational .h-req.full {
+  background: #F5F5F7 !important;
+  border-color: #F5F5F7 !important;
+  color: #121214 !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  #screen-educational .estat-cell:hover {
+    transform: translateY(-4px) !important;
+  }
+  #screen-educational .estat-cell {
+    transition: transform .28s cubic-bezier(.22, .61, .36, 1) !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7 · FLOATING ASSISTANT  ·  the sticker character, on every service screen
+   -------------------------------------------------------------------------- */
+.ask-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 16px 6px 7px !important;
+  border: 1px solid rgba(16, 17, 20, .12) !important;
+  border-radius: 999px !important;
+  background: #FFFFFF !important;
+  color: #1B1D22 !important;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 1px 2px rgba(16, 17, 20, .10),
+    0 10px 20px -12px rgba(16, 17, 20, .45) !important;
+}
+html[dir="rtl"] .ask-fab {
+  padding: 6px 7px 6px 16px !important;
+}
+.ask-fab-lab {
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.ask-fab-stk {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .90);
+  border-radius: 50%;
+  background: #E9EDF3;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -1px 0 rgba(120, 130, 144, .35);
+}
+.ask-fab-stk .stk { --stk: 34px; }
+.ask-fab-stk .stk > svg { filter: drop-shadow(0 2px 3px rgba(16, 17, 20, .18)); }
+.ask-fab:active { transform: translateY(1px) scale(.99); }
+
+html[data-theme="dark"] .ask-fab {
+  border-color: rgba(255, 255, 255, .18) !important;
+  background: #141519 !important;
+  color: #FFFFFF !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .14),
+    0 1px 2px rgba(0, 0, 0, .45),
+    0 10px 20px -12px rgba(0, 0, 0, .80) !important;
+}
+html[data-theme="dark"] .ask-fab-stk {
+  border-color: rgba(255, 255, 255, .22);
+  background: #2A2D33;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    inset 0 -1px 0 rgba(0, 0, 0, .45);
+}
+
+/* the sheet gets a head: sticker + title, like a chat opening */
+.ask-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.ask-sheet-head b {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+.ask-sheet-stk {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .90);
+  border-radius: 50%;
+  background: #E9EDF3;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -1px 0 rgba(120, 130, 144, .35);
+}
+.ask-sheet-stk .stk { --stk: 40px; }
+html[data-theme="dark"] .ask-sheet-stk {
+  border-color: rgba(255, 255, 255, .20);
+  background: #2A2D33;
+}
+.ask-sheet-body {
+  border: 1px solid rgba(16, 17, 20, .10);
+  border-bottom: 0;
+  box-shadow:
+    0 -1px 0 rgba(255, 255, 255, .9) inset,
+    0 -18px 40px -28px rgba(16, 17, 20, .45);
+}
+
+/* --------------------------------------------------------------------------
+   8 · ONE SHADOW LANGUAGE FOR THE WHITE CONTENT CARDS
+   -------------------------------------------------------------------------- */
+#screen-exchange .exr-card,
+#screen-exchange .exr-wallet,
+#screen-exchange .exr-conv {
+  border-color: var(--paper-edge) !important;
+  box-shadow:
+    inset 0 1px 0 var(--card-hi),
+    0 1px 2px rgba(16, 16, 18, .05),
+    0 8px 16px -12px rgba(16, 16, 18, .30) !important;
+}
+
+/* --------------------------------------------------------------------------
+   9 · MOTION  ·  clean lift, nothing 3D
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  #screen-exchange .exr-tier,
+  #screen-exchange .exr-tier:hover,
+  #screen-hamkhoonefy .h-big-ph,
+  #screen-hamkhoonefy .h-big:hover .h-big-ph,
+  #screen-visafy .v-mode,
+  #screen-visafy .v-mode:hover,
+  #screen-educational .estat-cell,
+  #screen-educational .estat-cell:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+  .ask-fab-stk .stk svg,
+  .ask-sheet-stk .stk svg {
+    animation: none !important;
+  }
+}
+
+</style>
+<meta name="helpfy-build" content="2026-12-13T13:28:06.006Z" />
 </head>
 <body>
 
@@ -13625,13 +14306,16 @@ html body #screen-home #services .svc-card:active {
     </main>
 
         <button class="ask-fab" id="ask-fab" aria-label="Ask Helpfy" hidden>
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      <span data-i18n="fabT">Ask Helpfy</span>
+      <span class="ask-fab-stk" id="ask-fab-stk" aria-hidden="true"></span>
+      <span class="ask-fab-lab" data-i18n="fabT">Ask Helpfy</span>
     </button>
     <div class="ask-sheet" id="ask-sheet" hidden>
       <div class="h-sheet-back" id="ask-back"></div>
       <div class="ask-sheet-body">
-        <b data-i18n="fabS">Ask about your application</b>
+        <div class="ask-sheet-head">
+          <span class="ask-sheet-stk" id="ask-sheet-stk" aria-hidden="true"></span>
+          <b data-i18n="fabS">Ask about your application</b>
+        </div>
         <div class="ask-chips col" id="ask-qs">
           <button class="ask-chip" data-aq="1" data-i18n="aQ1">What documents do I need?</button>
           <button class="ask-chip" data-aq="2" data-i18n="aQ2">When is the deadline?</button>
@@ -14717,7 +15401,11 @@ function showScreen(id) {
   }
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
   const fab = document.getElementById("ask-fab");
-  if (fab) fab.hidden = !(id === "education" || id === "visa");
+  const hasAssistant = id === "exchange" || id === "housing" || id === "visa" || id === "education";
+  if (fab) {
+    fab.hidden = !hasAssistant;
+    if (hasAssistant) paintAskSticker();
+  }
   try { logEv("nav", "view", id); } catch (_) {}
 }
 
@@ -22356,9 +23044,17 @@ function askSubmit(q) {
     document.getElementById("screen-home")?.querySelector(".assist")?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, 220);
 }
+/* the floating assistant wears the same sticker as the profile */
+function paintAskSticker() {
+  const fabSlot = document.getElementById("ask-fab-stk");
+  if (fabSlot) fabSlot.innerHTML = assistMascot("stk-fab");
+  const sheetSlot = document.getElementById("ask-sheet-stk");
+  if (sheetSlot) sheetSlot.innerHTML = assistMascot("stk-fab");
+}
 function openAsk() {
   const sh = document.getElementById("ask-sheet");
   if (!sh) return;
+  paintAskSticker();
   sh.hidden = false;
   tg?.HapticFeedback?.impactOccurred?.("light");
   setTimeout(() => { try { document.getElementById("ask-mini")?.focus({ preventScroll: true }); } catch (_) {} }, 60);

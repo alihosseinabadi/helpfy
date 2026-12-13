@@ -310,7 +310,11 @@ function showScreen(id) {
   }
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
   const fab = document.getElementById("ask-fab");
-  if (fab) fab.hidden = !(id === "education" || id === "visa");
+  const hasAssistant = id === "exchange" || id === "housing" || id === "visa" || id === "education";
+  if (fab) {
+    fab.hidden = !hasAssistant;
+    if (hasAssistant) paintAskSticker();
+  }
   try { logEv("nav", "view", id); } catch (_) {}
 }
 
@@ -7949,9 +7953,17 @@ function askSubmit(q) {
     document.getElementById("screen-home")?.querySelector(".assist")?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, 220);
 }
+/* the floating assistant wears the same sticker as the profile */
+function paintAskSticker() {
+  const fabSlot = document.getElementById("ask-fab-stk");
+  if (fabSlot) fabSlot.innerHTML = assistMascot("stk-fab");
+  const sheetSlot = document.getElementById("ask-sheet-stk");
+  if (sheetSlot) sheetSlot.innerHTML = assistMascot("stk-fab");
+}
 function openAsk() {
   const sh = document.getElementById("ask-sheet");
   if (!sh) return;
+  paintAskSticker();
   sh.hidden = false;
   tg?.HapticFeedback?.impactOccurred?.("light");
   setTimeout(() => { try { document.getElementById("ask-mini")?.focus({ preventScroll: true }); } catch (_) {} }, 60);

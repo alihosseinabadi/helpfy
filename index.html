@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="identity.css?v=94" />
   <link rel="stylesheet" href="home-v3.css?v=4" />
   <link rel="stylesheet" href="home-v4.css?v=3" />
+  <link rel="stylesheet" href="screens-v5.css?v=2" />
 </head>
 <body>
 
@@ -1057,13 +1058,16 @@
     </main>
 
         <button class="ask-fab" id="ask-fab" aria-label="Ask Helpfy" hidden>
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      <span data-i18n="fabT">Ask Helpfy</span>
+      <span class="ask-fab-stk" id="ask-fab-stk" aria-hidden="true"></span>
+      <span class="ask-fab-lab" data-i18n="fabT">Ask Helpfy</span>
     </button>
     <div class="ask-sheet" id="ask-sheet" hidden>
       <div class="h-sheet-back" id="ask-back"></div>
       <div class="ask-sheet-body">
-        <b data-i18n="fabS">Ask about your application</b>
+        <div class="ask-sheet-head">
+          <span class="ask-sheet-stk" id="ask-sheet-stk" aria-hidden="true"></span>
+          <b data-i18n="fabS">Ask about your application</b>
+        </div>
         <div class="ask-chips col" id="ask-qs">
           <button class="ask-chip" data-aq="1" data-i18n="aQ1">What documents do I need?</button>
           <button class="ask-chip" data-aq="2" data-i18n="aQ2">When is the deadline?</button>
@@ -1215,7 +1219,7 @@
        is fully offline. Uncomment to upgrade the dense channel at runtime.
   <script src="e5.js?v=1"></script>
   -->
-<script src="app.js?v=72"></script>
+<script src="app.js?v=73"></script>
   <script src="exchange-premium.js?v=15"></script>
   <script src="app-polish.js?v=3"></script>
   <script src="edu-part-data.js?v=1"></script>
