@@ -249,6 +249,61 @@ html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
 .ru6-ans b { display: block; font-size: .84rem; }
 .ru6-ans i, .ru6-ans em { color: rgba(255, 255, 255, .82) !important; }
 
+/* ---------- lesson: reading, second grammar point, culture, exercises ---------- */
+.ru6-lesson-nav {
+  display: flex; gap: 6px; margin: 12px 0 14px;
+  overflow-x: auto; padding-bottom: 4px; scrollbar-width: none;
+}
+.ru6-lesson-nav::-webkit-scrollbar { display: none; }
+.ru6-lesson-nav button {
+  flex: none; min-height: 30px; padding: 0 11px;
+  border: 1px solid var(--ru6-line); border-radius: 999px;
+  background: var(--surface); color: var(--ru6);
+  font: 800 .64rem/1 var(--font-body, inherit); cursor: pointer;
+}
+.ru6-prep-blk { scroll-margin-top: 12px; }
+.ru6-read { position: relative; padding-inline-end: 34px; }
+.ru6-read-tr { display: grid; gap: 2px; margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: var(--ru6-tint); }
+.ru6-read-tr i, .ru6-read-tr em { font-size: .69rem; font-style: normal; line-height: 1.5; }
+.ru6-read-tr i { color: var(--ru6); }
+.ru6-read-tr em { color: var(--ru6-meta); }
+.ru6-tr-toggle {
+  min-height: 34px; margin-top: 10px; padding: 0 13px;
+  border: 1px dashed var(--ru6); border-radius: 999px;
+  background: transparent; color: var(--ru6);
+  font: 700 .69rem/1 var(--font-body, inherit); cursor: pointer;
+}
+.ru6-gram2 {
+  display: grid; gap: 2px; margin-top: 10px; padding: 11px 12px;
+  border-inline-start: 3px solid var(--ru6); border-radius: 4px 12px 12px 4px;
+  background: var(--ru6-tint);
+}
+.ru6-gram2 b { font-size: .78rem; font-weight: 700; line-height: 1.5; color: var(--ru6-ink); }
+.ru6-gram2 i, .ru6-gram2 em { font-size: .67rem; font-style: normal; line-height: 1.45; }
+.ru6-gram2 i { color: var(--ru6); }
+.ru6-gram2 em { color: var(--ru6-meta); }
+.ru6-task { padding: 12px 0; border-bottom: 1px solid var(--ru6-line); }
+.ru6-task:last-child { border-bottom: 0; padding-bottom: 0; }
+.ru6-task > p { margin: 0 0 2px; font-size: .8rem; font-weight: 700; line-height: 1.45; }
+.ru6-task > em { display: block; margin-bottom: 9px; font-size: .67rem; font-style: normal; color: var(--ru6-meta); }
+.ru6-opts { display: grid; gap: 7px; }
+.ru6-opt {
+  display: grid; gap: 1px; text-align: start; padding: 9px 12px;
+  border: 1px solid var(--ru6-line); border-radius: 13px;
+  background: var(--surface); color: var(--ru6-ink); cursor: pointer;
+}
+.ru6-opt b { font-size: .76rem; font-weight: 700; }
+.ru6-opt i { font-size: .64rem; font-style: normal; color: var(--ru6-meta); }
+.ru6-opt.ok { border-color: var(--ru6); background: var(--ru6-tint); }
+.ru6-opt.ok b, .ru6-opt.ok i { color: var(--ru6); }
+.ru6-opt.bad { border-color: #B23A46; background: rgba(178, 58, 70, .08); }
+.ru6-fb { margin-top: 9px; padding: 10px 12px; border-radius: 12px; }
+.ru6-fb.ok { background: var(--ru6-tint); }
+.ru6-fb.bad { background: rgba(178, 58, 70, .09); }
+.ru6-fb > b { font-size: .74rem; }
+.ru6-fb > p { margin: 3px 0 6px; font-size: .68rem; line-height: 1.45; color: var(--ru6-meta); }
+.ru6-fb .ru6-ans { margin-top: 0; }
+
 /* ---------- chat ---------- */
 .ru6-chat-head {
   display: flex; align-items: center; gap: 9px;

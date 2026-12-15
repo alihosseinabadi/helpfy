@@ -13518,6 +13518,61 @@ html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
 .ru6-ans b { display: block; font-size: .84rem; }
 .ru6-ans i, .ru6-ans em { color: rgba(255, 255, 255, .82) !important; }
 
+/* ---------- lesson: reading, second grammar point, culture, exercises ---------- */
+.ru6-lesson-nav {
+  display: flex; gap: 6px; margin: 12px 0 14px;
+  overflow-x: auto; padding-bottom: 4px; scrollbar-width: none;
+}
+.ru6-lesson-nav::-webkit-scrollbar { display: none; }
+.ru6-lesson-nav button {
+  flex: none; min-height: 30px; padding: 0 11px;
+  border: 1px solid var(--ru6-line); border-radius: 999px;
+  background: var(--surface); color: var(--ru6);
+  font: 800 .64rem/1 var(--font-body, inherit); cursor: pointer;
+}
+.ru6-prep-blk { scroll-margin-top: 12px; }
+.ru6-read { position: relative; padding-inline-end: 34px; }
+.ru6-read-tr { display: grid; gap: 2px; margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: var(--ru6-tint); }
+.ru6-read-tr i, .ru6-read-tr em { font-size: .69rem; font-style: normal; line-height: 1.5; }
+.ru6-read-tr i { color: var(--ru6); }
+.ru6-read-tr em { color: var(--ru6-meta); }
+.ru6-tr-toggle {
+  min-height: 34px; margin-top: 10px; padding: 0 13px;
+  border: 1px dashed var(--ru6); border-radius: 999px;
+  background: transparent; color: var(--ru6);
+  font: 700 .69rem/1 var(--font-body, inherit); cursor: pointer;
+}
+.ru6-gram2 {
+  display: grid; gap: 2px; margin-top: 10px; padding: 11px 12px;
+  border-inline-start: 3px solid var(--ru6); border-radius: 4px 12px 12px 4px;
+  background: var(--ru6-tint);
+}
+.ru6-gram2 b { font-size: .78rem; font-weight: 700; line-height: 1.5; color: var(--ru6-ink); }
+.ru6-gram2 i, .ru6-gram2 em { font-size: .67rem; font-style: normal; line-height: 1.45; }
+.ru6-gram2 i { color: var(--ru6); }
+.ru6-gram2 em { color: var(--ru6-meta); }
+.ru6-task { padding: 12px 0; border-bottom: 1px solid var(--ru6-line); }
+.ru6-task:last-child { border-bottom: 0; padding-bottom: 0; }
+.ru6-task > p { margin: 0 0 2px; font-size: .8rem; font-weight: 700; line-height: 1.45; }
+.ru6-task > em { display: block; margin-bottom: 9px; font-size: .67rem; font-style: normal; color: var(--ru6-meta); }
+.ru6-opts { display: grid; gap: 7px; }
+.ru6-opt {
+  display: grid; gap: 1px; text-align: start; padding: 9px 12px;
+  border: 1px solid var(--ru6-line); border-radius: 13px;
+  background: var(--surface); color: var(--ru6-ink); cursor: pointer;
+}
+.ru6-opt b { font-size: .76rem; font-weight: 700; }
+.ru6-opt i { font-size: .64rem; font-style: normal; color: var(--ru6-meta); }
+.ru6-opt.ok { border-color: var(--ru6); background: var(--ru6-tint); }
+.ru6-opt.ok b, .ru6-opt.ok i { color: var(--ru6); }
+.ru6-opt.bad { border-color: #B23A46; background: rgba(178, 58, 70, .08); }
+.ru6-fb { margin-top: 9px; padding: 10px 12px; border-radius: 12px; }
+.ru6-fb.ok { background: var(--ru6-tint); }
+.ru6-fb.bad { background: rgba(178, 58, 70, .09); }
+.ru6-fb > b { font-size: .74rem; }
+.ru6-fb > p { margin: 3px 0 6px; font-size: .68rem; line-height: 1.45; color: var(--ru6-meta); }
+.ru6-fb .ru6-ans { margin-top: 0; }
+
 /* ---------- chat ---------- */
 .ru6-chat-head {
   display: flex; align-items: center; gap: 9px;
@@ -13668,7 +13723,7 @@ html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
 }
 
 </style>
-<meta name="helpfy-build" content="2026-12-15T11:06:31.100Z" />
+<meta name="helpfy-build" content="2026-12-15T11:57:13.235Z" />
 </head>
 <body>
 
@@ -23850,7 +23905,7 @@ ensureRates();
   const KEY = "helpfy_ru6";
   const LV = ["A1", "A2", "B1", "B2"];
   const GOALS = ["travel", "work", "study", "friends"];
-  const TOPICS = ["intro", "cafe", "metro", "flat", "work", "weekend"];
+  const TOPICS = ["intro", "cafe", "metro", "flat", "work", "weekend", "shop", "family"];
   const E = (fn) => (typeof fn === "function" ? fn : (s) => String(s == null ? "" : s));
   const esc = E(window.escHtml);
 
@@ -23888,7 +23943,10 @@ ensureRates();
       wrap: "Nicely done", wrapSub: "You practised", nextTopic: "Next topic",
       saved: "Saved on this device", practice: "practice", speaking: "Speaking now",
       tutSub: "Ask about Russian grammar, words and phrases.", tutPh: "Ask about Russian…",
-      listen: "Listen", dictate: "Speak", dictating: "Listening…"
+      listen: "Listen", dictate: "Speak", dictating: "Listening…",
+      read: "Read first", culture: "Culture note", tasks: "Check yourself",
+      showTr: "Show translation", hideTr: "Hide translation", lesson: "Lesson",
+      correct: "Correct.", wrong: "Not quite — try again."
     },
     ru: {
       kicker: "Русский · практика", title: "Говори по-русски.",
@@ -23919,7 +23977,10 @@ ensureRates();
       wrap: "Отлично", wrapSub: "Ты потренировал", nextTopic: "Другая тема",
       saved: "Сохранено на устройстве", practice: "практика", speaking: "Разговор",
       tutSub: "Спроси о грамматике, словах и фразах.", tutPh: "Спроси о русском…",
-      listen: "Послушать", dictate: "Говорить", dictating: "Слушаю…"
+      listen: "Послушать", dictate: "Говорить", dictating: "Слушаю…",
+      read: "Сначала прочитайте", culture: "Культурная заметка", tasks: "Проверьте себя",
+      showTr: "Показать перевод", hideTr: "Скрыть перевод", lesson: "Урок",
+      correct: "Верно.", wrong: "Не совсем — попробуйте снова."
     },
     fa: {
       kicker: "روسی · تمرین", title: "روسی حرف بزن.",
@@ -23950,7 +24011,10 @@ ensureRates();
       wrap: "خوب شد", wrapSub: "تمرین کردی", nextTopic: "موضوع بعدی",
       saved: "روی دستگاه ذخیره شد", practice: "تمرین", speaking: "در حال صحبت",
       tutSub: "درباره دستور، واژهها و جملهها بپرس.", tutPh: "درباره روسی بپرس…",
-      listen: "گوش دهید", dictate: "صحبت کنید", dictating: "در حال گوش دادن…"
+      listen: "گوش دهید", dictate: "صحبت کنید", dictating: "در حال گوش دادن…",
+      read: "ابتدا بخوانید", culture: "یادداشت فرهنگی", tasks: "خودتان را بیازمایید",
+      showTr: "نمایش ترجمه", hideTr: "پنهان کردن ترجمه", lesson: "درس",
+      correct: "درست است.", wrong: "نه کاملاً — دوباره تلاش کنید."
     }
   };
 
@@ -23960,7 +24024,9 @@ ensureRates();
     metro: { en: "Metro", ru: "Метро", fa: "مترو" },
     flat: { en: "Home", ru: "Дом", fa: "خانه" },
     work: { en: "Work", ru: "Работа", fa: "کار" },
-    weekend: { en: "Weekend", ru: "Выходные", fa: "آخر هفته" }
+    weekend: { en: "Weekend", ru: "Выходные", fa: "آخر هفته" },
+    shop: { en: "Shopping", ru: "В магазине", fa: "در فروشگاه" },
+    family: { en: "Family", ru: "Семья", fa: "خانواده" }
   };
 
   /* ---------- lesson packs: grammar, words, phrase, drill, dialogue ---------- */
@@ -24030,6 +24096,130 @@ ensureRates();
         { ask: w("Когда тебе удобно встретиться?", "Kogda tebe udobno vstrettsya?", "When is it convenient to meet?"), key: ["суббот", "воскресень", "завтра", "вечер"], reply: w("Договорились! Где встретимся?", "Dogovorilis'! Gde vstretsimsya?", "Agreed! Where shall we meet?"), say: w("В субботу вечером.", "V subbotu vecherom.", "On Saturday evening.") },
         { ask: w("Где встретимся?", "Gde vstretsimsya?", "Where shall we meet?"), key: ["кафе", "парк", "метро", "центр"], reply: w("Отлично! До субботы.", "Otlichno! Do subboty.", "Perfect! See you Saturday."), say: w("В кафе у метро.", "V kafe u metro.", "At the café by the metro.") }
       ]
+    },
+    shop: {
+      gram: w("«Сколько стоит?» — вопрос о цене. «Я хочу купить…» — намерение. «Можно примерить?» — просьба.", "Skolko stoit? asks the price. Ya khochu kupit'… says what you want. Mozhno primerit'? asks to try something on.", "Сколько стоит? = how much? Я хочу купить… = I want to buy… Можно примерить? = may I try it on?"),
+      words: [w("магазин", "magazin", "shop"), w("купить", "kupit'", "to buy"), w("цена", "tsena", "price"), w("примерка", "prim-erka", "trying on"), w("касса", "kassa", "checkout")],
+      phrase: w("Сколько стоит эта сумка?", "Skolko stoit eta sumka?", "How much is this bag?"),
+      drill: { q: w("Спроси цену пальто.", "Ask the price of the coat.", "Ask the price of the coat."), a: w("Сколько стоит пальто?", "Skolko stoit pal'to?", "How much is the coat?") },
+      stages: [
+        { ask: w("Здравствуйте! Что вы ищете?", "Zdravstvuyte! Chto vy ishchete?", "Hello! What are you looking for?"), key: ["ищу", "хочу", "купить", "сумк", "пальт"], reply: w("Вот, пожалуйста. Примерить?", "Vot, pozhaluysta. Primerit'?", "Here you are. Try it on?"), say: w("Я хочу купить сумку.", "Ya khochu kupit' sumku.", "I want to buy a bag.") },
+        { ask: w("Вам нравится?", "Vam nravitsya?", "Do you like it?"), key: ["нравится", "да", "нет", "красиво"], reply: w("Хорошо. Какой размер?", "Khorosho. Kakoy razmer?", "Good. What size?"), say: w("Да, мне нравится.", "Da, mne nravitsya.", "Yes, I like it.") },
+        { ask: w("Сколько стоит?", "Skolko stoit?", "How much is it?"), key: ["стоит", "рубл", "цена", "тысяч"], reply: w("Две тысячи рублей. Касса рядом.", "Dve tysyachi rubley. Kassa ryadom.", "Two thousand rubles. The checkout is nearby."), say: w("Две тысячи рублей?", "Dve tysyachi rubley?", "Two thousand rubles?") }
+      ]
+    },
+    family: {
+      gram: w("«У меня есть…» — у меня есть брат. «Мой / моя / мои» меняются по роду и числу: мой брат, моя сестра, мои родители.", "U menya est'… = I have… Moy / moya / moi change by gender and number: moy brat, moya sestra, moi roditeli.", "У меня есть… = I have… Мой / моя / мои agree with the noun: мой брат, моя сестра, мои родители."),
+      words: [w("семья", "sem'ya", "family"), w("брат", "brat", "brother"), w("сестра", "sestra", "sister"), w("родители", "roditeli", "parents"), w("друг", "drug", "friend")],
+      phrase: w("У меня есть брат и сестра.", "U menya est' brat i sestra.", "I have a brother and a sister."),
+      drill: { q: w("Скажи «У меня есть сестра».", "Say 'I have a sister'.", "Say 'I have a sister' in Russian."), a: w("У меня есть сестра.", "U menya est' sestra.", "I have a sister.") },
+      stages: [
+        { ask: w("У тебя есть братья или сёстры?", "U tebya est' brat'ya ili syostry?", "Do you have brothers or sisters?"), key: ["есть", "брат", "сестра", "нет"], reply: w("Классно! А родители?", "Klassno! A roditeli?", "Cool! And your parents?"), say: w("У меня есть сестра.", "U menya est' sestra.", "I have a sister.") },
+        { ask: w("Где живут твои родители?", "Gde zhivut tvoi roditeli?", "Where do your parents live?"), key: ["живут", "город", "дальше", "здесь"], reply: w("Понятно. Ты часто их видишь?", "Ponyatno. Ty chasto ikh vidish?", "I see. Do you see them often?"), say: w("Они живут в другом городе.", "Oni zhivut v drugom gorode.", "They live in another city.") },
+        { ask: w("Кто твой лучший друг?", "Kto tvoy luchshiy drug?", "Who is your best friend?"), key: ["друг", "подруга", "лучший", "здесь"], reply: w("Очень хорошо! Семья и друзья — главное.", "Ochen khorosho! Sem'ya i druz'ya — glavnoye.", "Very good! Family and friends are what matters."), say: w("Мой друг живёт здесь.", "Moy drug zhivyot zdes.", "My friend lives here.") }
+      ]
+    }
+  };
+
+  /* ---------- the lesson you read before you speak ----------
+     Each topic is a real mini-course: a Russian text, a second grammar point,
+     a culture note, extra words and two checked exercises. */
+  const LESSONS = {
+    intro: {
+      read: w("В России люди здороваются за руку. Если вы не знакомы, говорите «Здравствуйте». Друзья говорят «Привет». Когда вы представляетесь, скажите своё имя и откуда вы.",
+        "V Rossii lyudi zdorovayutsya za ruku. Esli vy ne znakomy, govorite 'Zdravstvuyte'. Druzya govoryat 'Privet'. Kogda vy predstavlyayetes, skazhite svoyo imya i otkuda vy.",
+        "In Russia people shake hands when greeting. If you don't know someone, say «Здравствуйте». Friends say «Привет». When introducing yourself, give your name and where you are from."),
+      gram2: w("«Я из Ирана», «я из Москвы» — после «из» страна или город в родительном падеже: из России, из Ирана.", "Ya iz Irana, ya iz Moskvy — after iz, use the genitive: iz Rossii, iz Irana.", "Я из… = I'm from… After из, the place takes the genitive: из России, из Ирана."),
+      culture: w("При первом знакомстве будьте вежливы: руку обычно подаёт старший или хозяин.", "Pri pervom znakomstve bud'te vezhlivy: ruku obychno podayot starshiy ili khozyain.", "At a first meeting in Russia, stay formal; the older person or host usually extends a hand first."),
+      words2: [w("познакомиться", "poznakomit'sya", "to get acquainted"), w("извините", "izvinite", "excuse me")],
+      tasks: [
+        { q: w("Вы разговариваете с преподавателем. Как поздороваться?", "You are speaking to a teacher. How do you greet them?", "You're speaking to a teacher. How do you greet them?"), opts: [w("Привет", "Privet", "Hi"), w("Здравствуйте", "Zdravstvuyte", "Hello (formal)"), w("Пока", "Poka", "Bye")], a: 1, why: w("«Здравствуйте» — вежливая форма для незнакомых и старших.", "Use Zdravstvuyte for people you don't know well.", "Здравствуйте is the polite greeting for strangers and elders.") },
+        { q: w("Как вежливо спросить имя?", "How do you politely ask someone's name?", "How do you politely ask someone's name?"), opts: [w("Как тебя зовут?", "Kak tebya zovut?", "What's your name? (informal)"), w("Как вас зовут?", "Kak vas zovut?", "What's your name? (formal)"), w("Кто вы?", "Kto vy?", "Who are you?")], a: 1, why: w("«Вас» — вежливая форма.", "Вас is the polite form of 'you'.", "вас is the polite form of 'you'.") }
+      ]
+    },
+    cafe: {
+      read: w("В кафе сначала выбирают место, потом заказывают. Официант спрашивает: «Что вы хотите?» Вы отвечаете: «Я хочу кофе, пожалуйста». Когда вы закончили, просите счёт. Часто платят у кассы, а не за столом.",
+        "V kafe snachala vybirayut mesto, potom zakazyvayut. Ofitsiant sprashivaet: 'Chto vy khotite?' Vy otvechaete: 'Ya khochu kofe, pozhaluysta'. Kogda vy zakonchili, prosite schyot. Chasto platyat u kassy, a ne za stolom.",
+        "In a café you choose a seat first, then order. The waiter asks «Что вы хотите?» and you answer «Я хочу кофе, пожалуйста». When you finish, ask for the bill. You often pay at the counter, not at the table."),
+      gram2: w("«Мне нравится…» — кому нравится, стоит в дательном падеже: мне нравится чай. Не «я нравится».", "Mne nravitsya… — the person is in the dative: mne nravitsya chay. Not 'ya nravitsya'.", "With нравится, the person who likes is in the dative: мне нравится чай (not я нравится)."),
+      culture: w("Чаевые не обязательны; часто округляют сумму. В маленьких кафе заказ приносят к столу, в больших — можно забрать самому.", "Tipping is optional; many people round up. Small cafés serve at the table; in bigger ones you may collect your own order.", "Tipping isn't required — rounding up is common. Small cafés serve you at the table, bigger ones may ask you to collect your order."),
+      words2: [w("меню", "menyu", "menu"), w("заказать", "zakazat'", "to order"), w("официант", "ofitsiant", "waiter")],
+      tasks: [
+        { q: w("Как вежливо попросить чай?", "How do you politely ask for tea?", "How do you politely ask for tea?"), opts: [w("Дай чай", "Day chay", "Give tea"), w("Я хочу чай, пожалуйста", "Ya khochu chay, pozhaluysta", "I want tea, please"), w("Чай?", "Chay?", "Tea?")], a: 1, why: w("«Я хочу…, пожалуйста» — стандартная вежливая форма.", "Я хочу… пожалуйста is the standard polite request.", "Я хочу… пожалуйста is the standard polite request.") },
+        { q: w("«Сколько стоит?» — вопрос…", "«Сколько стоит?» is a question about…", "Сколько стоит? is a question about…"), opts: [w("о цене", "o tsene", "price"), w("о времени", "o vremeni", "time"), w("о погоде", "o pogode", "weather")], a: 0, why: w("«Стоить» значит 'стоить, быть по цене'.", "Стоит means 'costs'.", "Стоит means 'costs'.") }
+      ]
+    },
+    metro: {
+      read: w("Метро в Москве красивое и глубокое. Станции называются по-русски. На входе написано «Вход», на выходе — «Выход». Если вы заблудились, спросите: «Извините, где станция?» Люди обычно помогут. В метро говорят тихо.",
+        "Metro v Moskve krasivoye i glubokoye. Stantsii nazyvayutsya po-russki. Na vkhode napisano 'Vkhod', na vykhode — 'Vykhod'. Esli vy zabudilis', sprosite: 'Izvinite, gde stantsiya?' Lyudi obychno pomogut. V metro govoryat tikho.",
+        "The Moscow metro is beautiful and deep. Stations are named in Russian. The entrance says «Вход» and the exit says «Выход». If you are lost, ask «Извините, где станция?» People usually help. Keep your voice low in the metro."),
+      gram2: w("«Идите прямо» — идите прямо; «поверните налево / направо» — поверните. Это вежливые формы приказания для незнакомых.", "Idite pryamo = go straight; povernite nalevo / napravo = turn left / right. These are polite imperative forms.", "Идите прямо = go straight; поверните налево/направо = turn left/right. Polite imperative forms."),
+      culture: w("Станции объявляют по-русски; на пересадки нужно больше времени, потому что многие станции глубоко.", "Stantsii ob'yavlyayut po-russki; na peresadki nuzhno bol'she vremeni, potomu chto mnogiye stantsii gluboko.", "Stations are announced in Russian. Allow extra time for transfers — many stations are very deep."),
+      words2: [w("вход", "vkhod", "entrance"), w("выход", "vykhod", "exit"), w("помочь", "pomoch'", "to help")],
+      tasks: [
+        { q: w("Как попросить о помощи?", "How do you ask for help?", "How do you ask for help?"), opts: [w("Извините, где метро?", "Izvinite, gde metro?", "Excuse me, where is the metro?"), w("Дай мне метро", "Day mne metro", "Give me metro"), w("Метро есть?", "Metro est'?", "Metro exists?")], a: 0, why: w("«Извините» — вежливое начало.", "Извините is a polite way to start.", "Извините is a polite way to start.") },
+        { q: w("«Поверните направо» значит…", "«Поверните направо» means…", "Поверните направо means…"), opts: [w("поверните налево", "povernite nalevo", "turn left"), w("поверните направо", "povernite napravo", "turn right"), w("идите прямо", "idite pryamo", "go straight")], a: 1, why: w("«Направо» — вправо, «налево» — влево.", "Направо is right, налево is left.", "направо = right, налево = left.") }
+      ]
+    },
+    flat: {
+      read: w("Многие горожане живут в квартирах. В квартире бывает одна, две или три комнаты. Кухня часто маленькая, а гостиная — самая большая комната. Когда ищут квартиру, смотрят на цену, метро и район.",
+        "Mnogiye gorozhane zhivut v kvartirakh. V kvartire byvaet odna, dve ili tri komnaty. Kukhnya chasto malen'kaya, a gostinaya — samaya bol'shaya komnata. Kogda ishchut kvartiru, smotryat na tsenu, metro i rayon.",
+        "Many city dwellers live in flats. A flat may have one, two or three rooms. The kitchen is often small, while the living room is the biggest room. When looking for a flat, people check the price, the metro and the neighbourhood."),
+      gram2: w("«Мне нравится комната» — комната подлежащее, а «мне» в дательном падеже. Тот же порядок в «мне нравится музыка».", "In Mne nravitsya komnata, 'komnata' is the subject and 'mne' is dative. Same in mne nravitsya muzyka.", "In «мне нравится комната», the room is the subject and «мне» is dative. Same pattern: «мне нравится музыка»."),
+      culture: w("Обычная квартира небольшая. Многие семьи держат дачу за городом и проводят там выходные.", "A typical flat is small. Many families keep a dacha in the country and spend weekends there.", "A typical flat is small; many families have a dacha outside the city and spend weekends there."),
+      words2: [w("гостиная", "gostinaya", "living room"), w("кухня", "kukhnya", "kitchen"), w("район", "rayon", "district")],
+      tasks: [
+        { q: w("«Сколько комнат?» — правильный ответ…", "«Сколько комнат?» — the correct answer is…", "Сколько комнат? — the correct answer is…"), opts: [w("Две комнаты", "Dve komnaty", "Two rooms"), w("Два комнаты", "Dva komnaty", "Two rooms (wrong form)"), w("Две комната", "Dve komnata", "Two room (wrong form)")], a: 0, why: w("«Две» сочетается с «комнаты».", "Две goes with комнаты.", "две goes with комнаты.") },
+        { q: w("«Мне нравится квартира» значит…", "«Мне нравится квартира» means…", "Мне нравится квартира means…"), opts: [w("мне нравится квартира", "mne nravitsya kvartira", "I like the flat"), w("у меня есть квартира", "u menya est' kvartira", "I have a flat"), w("я снимаю квартиру", "ya snimayu kvartiru", "I rent a flat")], a: 0, why: w("«Нравится» — глагол 'нравиться'.", "Нравится is the verb 'to like'.", "нравится is the verb 'to like'.") }
+      ]
+    },
+    work: {
+      read: w("Работа — важная тема разговора. В России часто спрашивают «Кем вы работаете?» или «Чем вы занимаетесь?» Отвечают просто: «Я работаю в офисе», «Я учусь», «Я занимаюсь проектом». Небольшой разговор о работе — обычный способ начать общение.",
+        "Rabota — vazhnaya tema razgovora. V Rossii chasto sprashivayut 'Kem vy rabotaete?' ili 'Chem vy zanimaetes?' Otvechayut prosto: 'Ya rabotayu v ofise', 'Ya uchus', 'Ya zanimayus proektom'. Nebol'shoy razgovor o rabote — obychnyy sposob nachat obshcheniye.",
+        "Work is a common conversation topic. In Russia people often ask «Кем вы работаете?» or «Чем вы занимаетесь?» Simple answers are «Я работаю в офисе», «Я учусь», «Я занимаюсь проектом». A short chat about work is a normal way to start talking."),
+      gram2: w("«Заниматься» + творительный падеж: заниматься проектом, заниматься спортом. «Работать в» + место: работать в офисе, в компании.", "Zanimat'sya + instrumental: zanimat'sya proektom, sportom. Rabotat' v + place: v ofise, v kompanii.", "Заниматься + instrumental: проектом, спортом. Работать в + place: в офисе, в компании."),
+      culture: w("Разговор о работе обычен, но вопросы о зарплате при первом знакомстве считают личными.", "Talking about work is normal, but asking about salary early on is considered personal.", "Talking about work is normal, but salary questions early in a relationship are considered personal."),
+      words2: [w("компания", "kompaniya", "company"), w("коллега", "kollega", "colleague"), w("срок", "srok", "deadline")],
+      tasks: [
+        { q: w("«Я работаю … офисе» — какой предлог?", "«Я работаю … офисе» — which preposition?", "Я работаю … офисе — which preposition?"), opts: [w("в", "v", "in"), w("на", "na", "on"), w("у", "u", "at someone's")], a: 0, why: w("«В офисе» — в + предложный падеж.", "В офисе uses в + locative.", "в офисе uses в + locative.") },
+        { q: w("«Чем вы занимаетесь?» — вопрос…", "«Чем вы занимаетесь?» is a question about…", "Чем вы занимаетесь? is a question about…"), opts: [w("о работе", "o rabote", "work"), w("о погоде", "o pogode", "weather"), w("о цене", "o tsene", "price")], a: 0, why: w("«Заниматься» — этим словом описывают занятие.", "Заниматься describes what you do.", "заниматься describes what you do.") }
+      ]
+    },
+    weekend: {
+      read: w("Выходные в России — суббота и воскресенье. Люди гуляют в парке, ходят в гости, смотрят фильмы или едут за город. Если погода хорошая, многие едут на дачу. В понедельник все снова работают и учатся.",
+        "Vykhodnye v Rossii — subbota i voskresen'ye. Lyudi gulyayut v parke, khodyat v gosti, smotryat fil'my ili edut za gorod. Yesli pogoda khoroshaya, mnogiye edut na dachu. V ponedel'nik vse snova rabotayut i uchatsya.",
+        "The weekend in Russia is Saturday and Sunday. People walk in the park, visit friends, watch films or go out of town. If the weather is good, many head to their dacha. On Monday everyone works and studies again."),
+      gram2: w("«Я буду + infinitive» — будущее время: я буду гулять, я буду читать. «В субботу» говорит, когда.", "Ya budu + infinitive is the future: ya budu gulyat', ya budu chitat'. V subbotu says when.", "Я буду + infinitive is the future: я буду гулять, я буду читать. В субботу says when."),
+      culture: w("Суббота и воскресенье — выходные. Многие семьи проводят их вместе, часто на даче.", "Saturday and Sunday are both days off. Many families spend them together, often at a dacha.", "Saturday and Sunday are both days off; many families spend them together, often at a dacha."),
+      words2: [w("дача", "dacha", "country cottage"), w("отдыхать", "otdykhat'", "to relax"), w("погода", "pogoda", "weather")],
+      tasks: [
+        { q: w("«Я ___ гулять в субботу»", "«Я ___ гулять в субботу»", "Я ___ гулять в субботу"), opts: [w("буду", "budu", "will"), w("есть", "est'", "am / is"), w("иду", "idu", "am going")], a: 0, why: w("«Буду» + неопределённая форма глагола = будущее.", "Буду + infinitive forms the future.", "буду + infinitive forms the future.") },
+        { q: w("«Давай встретимся!» — это…", "«Davay vstretsimsya!» is…", "Давай встретимся! is…"), opts: [w("приглашение", "priglasheniye", "an invitation"), w("вопрос о цене", "vopros o tsene", "a price question"), w("прощание", "proshchaniye", "a goodbye")], a: 0, why: w("«Давай…» — предложение сделать что-то вместе.", "Давай… suggests doing something together.", "давай… suggests doing something together.") }
+      ]
+    },
+    shop: {
+      read: w("В магазине можно попросить помощи: «Подскажите, пожалуйста…» Если вещь не подходит, говорят: «Можно примерить?» Цена обычно написана на этикетке. Платить можно картой или наличными.",
+        "V magazine mozhno poprosit' pomoshchi: 'Podskazhite, pozhaluysta…' Esli veshch' ne podkhodit, govoryat: 'Mozhno primerit'?' Tsena obychno napisana na etiketke. Platit' mozhno kartoy ili nalichnymi.",
+        "In a shop you can ask for help: «Подскажите, пожалуйста…» If something doesn't fit, say «Можно примерить?» The price is usually on the label. You can pay by card or in cash."),
+      gram2: w("«Можно + глагол?» — можно примерить, можно посмотреть. Это самый полезный вопрос в магазине.", "Mozhno + verb? = may I…: mozhno primerit', mozhno posmotret'. Very useful in shops.", "Можно + verb? = may I…: можно примерить, можно посмотреть. The most useful question in a shop."),
+      culture: w("В маленьких магазинах продавец может ходить рядом. Если вы просто смотрите, скажите: «Я просто смотрю, спасибо».", "In small shops the assistant may follow you. If you are only browsing, say «Я просто смотрю, спасибо».", "In small shops staff may follow you closely. If you're just browsing, say «Я просто смотрю, спасибо»."),
+      words2: [w("примерить", "primerit'", "to try on"), w("размер", "razmer", "size"), w("карта", "karta", "card")],
+      tasks: [
+        { q: w("Как попросить примерить вещь?", "How do you ask to try something on?", "How do you ask to try something on?"), opts: [w("Можно примерить?", "Mozhno primerit'?", "May I try it on?"), w("Я примерю", "Ya primeryu", "I will try"), w("Примерь", "Primery", "Try it")], a: 0, why: w("«Можно» — вежливая просьба разрешения.", "Можно is the polite way to ask permission.", "можно is the polite way to ask permission.") },
+        { q: w("«Сколько стоит?» — вопрос о…", "«Сколько стоит?» asks about…", "Сколько стоит? asks about…"), opts: [w("цене", "tsene", "price"), w("размере", "razmere", "size"), w("времени", "vremeni", "time")], a: 0, why: w("«Стоить» — 'стоить, быть ценой'.", "Стоить means 'to cost'.", "стоить means 'to cost'.") }
+      ]
+    },
+    family: {
+      read: w("Семья в России часто большая. Родители, братья и сёстры живут в разных городах, но встречаются на праздниках. Слово «родные» значит близкие люди, а не только родители. Друзей тоже иногда называют семьёй.",
+        "Sem'ya v Rossii chasto bol'shaya. Roditeli, brat'ya i syostry zhivut v raznykh gorodakh, no vstrechayutsya na prazdnikakh. Slovo 'rodnye' znachit blizkiye lyudi, a ne tol'ko roditeli. Druzey tozhe inogda nazyvayut sem'yey.",
+        "Families in Russia are often large. Parents, brothers and sisters may live in different cities but meet on holidays. The word «родные» means close people, not only parents. Friends are sometimes called family too."),
+      gram2: w("«У меня есть брат», но «у меня нет брата». После «нет» существительное стоит в родительном падеже.", "U menya est' brat, but u menya net brata. After net, the noun is genitive.", "У меня есть брат, but У меня нет брата. After нет, use the genitive."),
+      culture: w("Семейные праздники важны; вопросы о семье — обычная беседа. Тема бывших партнёров считается деликатной.", "Family holidays matter, and asking about family is normal small talk. Ex-partners are a delicate topic.", "Family holidays matter and asking about family is normal small talk. Ex-partners are a sensitive topic."),
+      words2: [w("родные", "rodnye", "close family"), w("праздник", "prazdnik", "holiday"), w("вместе", "vmeste", "together")],
+      tasks: [
+        { q: w("«У меня есть сестра» значит…", "«У меня есть сестра» means…", "У меня есть сестра means…"), opts: [w("у меня есть сестра", "u menya est' sestra", "I have a sister"), w("я сестра", "ya sestra", "I am a sister"), w("я скучаю по сестре", "ya skuchayu po sestre", "I miss my sister")], a: 0, why: w("«У меня есть» = 'имею'.", "У меня есть = 'I have'.", "у меня есть = 'I have'.") },
+        { q: w("«У меня нет брата» значит…", "«У меня нет брата» means…", "У меня нет брата means…"), opts: [w("у меня нет брата", "u menya net brata", "I have no brother"), w("у меня есть брат", "u menya est' brat", "I have a brother"), w("брат здесь", "brat zdes'", "my brother is here")], a: 0, why: w("«Нет» заменяет «не имею».", "Нет means 'do not have'.", "нет means 'do not have'.") }
+      ]
     }
   };
 
@@ -24056,6 +24246,8 @@ ensureRates();
   let chatId = null;
   let overlay = null;         // {type:'match', id}
   let revealed = false;
+  let lessonTr = false;
+  let taskAnswers = {};
 
   /* speech: listen to Russian, and dictate a reply. Both are optional —
      if the WebView has no speech engine, the buttons simply do not appear. */
@@ -24228,19 +24420,45 @@ ensureRates();
   /* ---------- prep note ---------- */
   function prepView(chat, pid) {
     const pack = PACKS[chat.topic] || PACKS.intro;
-    const words = pack.words.map((x) => `<span class="ru6-word"><b>${escv(x.ru)}</b>${showTr() ? `<i>${escv(x.tr)}</i>` : ""}<em>${escv(x.en)}</em></span>`).join("");
+    const ls = LESSONS[chat.topic] || LESSONS.intro;
+    const easy = Number(S.level) <= 1;
+    const tr = lessonTr || (showTr() && easy);
+    const words = pack.words.concat(ls.words2 || []).map((x) =>
+      `<span class="ru6-word"><b>${escv(x.ru)}</b>${tr ? `<i>${escv(x.tr)}</i>` : ""}<em>${escv(x.en)}</em></span>`).join("");
+    const tasks = (ls.tasks || []).map((task, i) => {
+      const key = chat.topic + ":" + i;
+      const picked = taskAnswers[key];
+      const opts = task.opts.map((o, j) => {
+        const ok = picked !== undefined && j === task.a;
+        const bad = picked === j && j !== task.a;
+        return `<button type="button" class="ru6-opt${ok ? " ok" : ""}${bad ? " bad" : ""}" data-ru6="task" data-task="${i}" data-opt="${j}"><b>${escv(o.ru)}</b>${tr ? `<i>${escv(o.tr)}</i>` : ""}</button>`;
+      }).join("");
+      const fb = picked === undefined ? "" :
+        `<div class="ru6-fb ${picked === task.a ? "ok" : "bad"}"><b>${escv(picked === task.a ? t("correct") : t("wrong"))}</b><p>${escv(task.why.en)}</p><div class="ru6-ans"><b>${escv(task.opts[task.a].ru)}</b><em>${escv(task.opts[task.a].en)}</em></div></div>`;
+      return `<div class="ru6-task"><p>${escv(task.q.ru)}</p><em>${escv(task.q.en)}</em><div class="ru6-opts">${opts}</div>${fb}</div>`;
+    }).join("");
     return `<button type="button" class="ru6-back ru6-back-top" data-ru6="back-chat" aria-label="${escv(t("back"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="ru6-card ru6-prep">
-      <div class="ru6-prep-h"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("prep"))}</b></div>
+      <div class="ru6-prep-h"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("lesson"))} · ${escv(t("prep"))}</b></div>
       <div class="ru6-prep-topic"><span class="ru6-lab">${escv(t("topicToday"))}</span><b>${escv(topicName(chat.topic))}</b>
         <div class="ru6-chips ru6-chips-sm">${TOPICS.map((k) => `<button type="button" class="ru6-chip${k === chat.topic ? " on" : ""}" data-ru6="topic" data-topic="${k}">${escv(topicName(k))}</button>`).join("")}</div>
       </div>
-      <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("grammar"))}</span><p>${escv(pack.gram.ru)}</p>${showTr() ? `<i>${escv(pack.gram.tr)}</i>` : ""}<em>${escv(pack.gram.en)}</em></div>
-      <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("words"))}</span><div class="ru6-words">${words}</div></div>
-      <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("phrase"))}</span><b class="ru6-phrase">${escv(pack.phrase.ru)}</b>${showTr() ? `<i>${escv(pack.phrase.tr)}</i>` : ""}<em>${escv(pack.phrase.en)}</em>${TTS ? `<button type="button" class="ru6-speak ru6-speak-inline" data-ru6="speak" data-text="${escv(pack.phrase.ru)}" aria-label="${escv(t("listen"))}">${speakerIcon}</button>` : ""}</div>
-      <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("drill"))}</span><p>${escv(pack.drill.q.ru)}</p><em>${escv(pack.drill.q.en)}</em>
-        ${revealed ? `<div class="ru6-ans"><b>${escv(pack.drill.a.ru)}</b>${showTr() ? `<i>${escv(pack.drill.a.tr)}</i>` : ""}<em>${escv(pack.drill.a.en)}</em></div>` : `<button type="button" class="ru6-reveal" data-ru6="reveal">${escv(t("reveal"))}</button>`}
+      <div class="ru6-lesson-nav">${[["read", t("read")], ["words", t("words")], ["gram", t("grammar")], ["phrase", t("phrase")], ["culture", t("culture")], ["tasks", t("tasks")]].map(([k, label]) => `<button type="button" data-ru6="jump" data-sec="${k}">${escv(label)}</button>`).join("")}</div>
+      <div class="ru6-prep-blk" id="ru6-sec-read"><span class="ru6-lab">${escv(t("read"))}</span>
+        <p class="ru6-read">${escv(ls.read.ru)}${TTS ? `<button type="button" class="ru6-speak ru6-speak-inline" data-ru6="speak" data-text="${escv(ls.read.ru)}" aria-label="${escv(t("listen"))}">${speakerIcon}</button>` : ""}</p>
+        ${tr ? `<div class="ru6-read-tr"><i>${escv(ls.read.tr)}</i><em>${escv(ls.read.en)}</em></div>` : ""}
+        <button type="button" class="ru6-tr-toggle" data-ru6="tr-toggle">${escv(tr ? t("hideTr") : t("showTr"))}</button>
       </div>
+      <div class="ru6-prep-blk" id="ru6-sec-words"><span class="ru6-lab">${escv(t("words"))}</span><div class="ru6-words">${words}</div></div>
+      <div class="ru6-prep-blk" id="ru6-sec-gram"><span class="ru6-lab">${escv(t("grammar"))}</span><p>${escv(pack.gram.ru)}</p>${tr ? `<i>${escv(pack.gram.tr)}</i>` : ""}<em>${escv(pack.gram.en)}</em>
+        <div class="ru6-gram2"><b>${escv(ls.gram2.ru)}</b>${tr ? `<i>${escv(ls.gram2.tr)}</i>` : ""}<em>${escv(ls.gram2.en)}</em></div>
+      </div>
+      <div class="ru6-prep-blk" id="ru6-sec-phrase"><span class="ru6-lab">${escv(t("phrase"))}</span><b class="ru6-phrase">${escv(pack.phrase.ru)}</b>${tr ? `<i>${escv(pack.phrase.tr)}</i>` : ""}<em>${escv(pack.phrase.en)}</em>${TTS ? `<button type="button" class="ru6-speak ru6-speak-inline" data-ru6="speak" data-text="${escv(pack.phrase.ru)}" aria-label="${escv(t("listen"))}">${speakerIcon}</button>` : ""}</div>
+      <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("drill"))}</span><p>${escv(pack.drill.q.ru)}</p><em>${escv(pack.drill.q.en)}</em>
+        ${revealed ? `<div class="ru6-ans"><b>${escv(pack.drill.a.ru)}</b>${tr ? `<i>${escv(pack.drill.a.tr)}</i>` : ""}<em>${escv(pack.drill.a.en)}</em></div>` : `<button type="button" class="ru6-reveal" data-ru6="reveal">${escv(t("reveal"))}</button>`}
+      </div>
+      <div class="ru6-prep-blk" id="ru6-sec-culture"><span class="ru6-lab">${escv(t("culture"))}</span><p>${escv(ls.culture.ru)}</p>${tr ? `<i>${escv(ls.culture.tr)}</i>` : ""}<em>${escv(ls.culture.en)}</em></div>
+      <div class="ru6-prep-blk" id="ru6-sec-tasks"><span class="ru6-lab">${escv(t("tasks"))}</span>${tasks}</div>
       <button type="button" class="ru6-cta" data-ru6="begin">${escv(t("startChat"))}</button>
     </div>`;
   }
@@ -24410,6 +24628,19 @@ ensureRates();
       case "prep-toggle": view = "prep"; render(); break;
       case "begin": view = "chat"; render(true); break;
       case "reveal": revealed = true; render(true); break;
+      case "tr-toggle": lessonTr = !lessonTr; render(true); break;
+      case "jump": {
+        const sec = root.querySelector("#ru6-sec-" + b.dataset.sec);
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        break;
+      }
+      case "task": {
+        if (b.dataset.task === undefined || b.dataset.opt === undefined) break;
+        const tp = chatId && S.chats[chatId] ? S.chats[chatId].topic : "intro";
+        taskAnswers[tp + ":" + b.dataset.task] = Number(b.dataset.opt);
+        render(true);
+        break;
+      }
       case "suggest": {
         const input = document.getElementById("ru6-in");
         const txt = ((b.childNodes[0] && b.childNodes[0].textContent) || b.textContent).trim();
