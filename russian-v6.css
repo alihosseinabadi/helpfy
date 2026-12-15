@@ -1,0 +1,378 @@
+/* ==========================================================================
+   HELPFY — RUSSIAN PRACTICE V6
+   --------------------------------------------------------------------------
+   Dating-app energy, study-app purpose. Flat violet hero, crisp white cards,
+   silver badges, one clean lift on hover. No haze on tiles, no gradients on
+   surfaces (silver metal is the only gradient, as on Home V4).
+   ========================================================================== */
+#screen-educational {
+  --ru6: #6E4FA2;
+  --ru6-deep: #4C3377;
+  --ru6-ink: #1B1D22;
+  --ru6-meta: #72757E;
+  --ru6-line: rgba(18, 18, 20, .10);
+  --ru6-tint: #F1EDF8;
+  --ru6-metal: linear-gradient(155deg, #FFFFFF 0%, #E7ECF3 46%, #C9D2DE 100%);
+  --ru6-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 1px 2px rgba(16, 16, 18, .06), 0 10px 22px -16px rgba(16, 16, 18, .40);
+}
+html[data-theme="dark"] #screen-educational {
+  --ru6: #7E5DB6;
+  --ru6-deep: #3F2B63;
+  --ru6-ink: #F5F5F7;
+  --ru6-meta: #A0A2AB;
+  --ru6-line: rgba(255, 255, 255, .11);
+  --ru6-tint: #24202E;
+  --ru6-metal: linear-gradient(155deg, #F2F5F9 0%, #D9E0EA 48%, #B9C3D1 100%);
+  --ru6-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 1px 2px rgba(0, 0, 0, .45), 0 12px 26px -18px rgba(0, 0, 0, .85);
+}
+
+/* the legacy catalog + old AI/learning launchers stay mounted for their JS
+   hooks but never show — Courses is Russian practice now */
+#edu-legacy,
+#screen-educational #pt-launch,
+#screen-educational #aime-launch { display: none !important; }
+#screen-educational #ru6-root { padding-bottom: 130px; }
+.ru6 { display: block; }
+
+/* ---------- shared card + type ---------- */
+.ru6-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--ru6-line);
+  border-radius: 24px;
+  box-shadow: var(--ru6-shadow);
+  padding: 18px;
+  color: var(--ru6-ink);
+}
+.ru6-sec-h {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 22px 2px 11px;
+}
+.ru6-sec-h b {
+  font-family: var(--f-disp, var(--font-display));
+  font-size: 1.28rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1;
+  color: var(--ru6-ink);
+}
+.ru6-sec-h2 { margin-top: 24px; }
+.ru6-kicker {
+  font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ru6); white-space: nowrap;
+}
+.ru6-lead, .ru6-note { margin: 0 0 14px; font-size: .76rem; line-height: 1.5; color: var(--ru6-meta); }
+.ru6-note { margin: 12px 2px 0; font-size: .7rem; }
+.ru6-sample { opacity: .85; }
+.ru6-lab {
+  display: block; margin: 0 0 8px;
+  font-size: .62rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--ru6-meta);
+}
+.ru6-lab2 { margin-top: 18px; }
+.ru6-silver {
+  display: inline-grid; place-items: center; flex: none;
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .76);
+  background: var(--ru6-metal);
+  box-shadow: inset 0 1px 0 #FFF, inset 0 -1px 0 rgba(120, 130, 144, .45), 0 1px 2px rgba(16, 16, 18, .14);
+  color: #24282F; font-family: var(--f-disp, var(--font-display));
+  font-size: .82rem; font-weight: 900;
+}
+
+/* ---------- setup ---------- */
+.ru6-setup .ru6-sec-h { margin: 0 0 6px; }
+.ru6-fld { margin-top: 18px; }
+.ru6-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ru6-chip {
+  min-height: 42px; padding: 0 14px;
+  border: 1px solid var(--ru6-line); border-radius: 999px;
+  background: var(--surface); color: var(--ru6-ink);
+  font: 700 .74rem/1 var(--font-body, inherit);
+  cursor: pointer; transition: transform .16s ease, border-color .16s ease, background .16s ease;
+}
+.ru6-chip:hover { border-color: var(--ru6); }
+.ru6-chip:active { transform: scale(.97); }
+.ru6-chip.on {
+  background: var(--ru6); border-color: var(--ru6); color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24);
+}
+html[data-theme="dark"] .ru6-chip.on { background: #7E5DB6; color: #FFFFFF; }
+.ru6-chips-sm { gap: 6px; }
+.ru6-chips-sm .ru6-chip { min-height: 34px; padding: 0 11px; font-size: .67rem; }
+.ru6-cta {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 52px; margin-top: 22px;
+  border: 1px solid var(--ru6-deep); border-radius: 999px;
+  background: var(--ru6); color: #FFFFFF;
+  font: 800 .84rem/1 var(--font-body, inherit); letter-spacing: -.01em;
+  cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 1px 2px rgba(16, 16, 18, .16);
+  transition: transform .16s ease, filter .16s ease;
+}
+.ru6-cta:hover { filter: brightness(1.06); }
+.ru6-cta:active { transform: scale(.985); }
+
+/* ---------- my card strip ---------- */
+.ru6-my {
+  display: flex; align-items: center; gap: 11px;
+  padding: 12px 13px; border: 1px solid var(--ru6-line); border-radius: 22px;
+  background: var(--surface); box-shadow: var(--ru6-shadow);
+}
+.ru6-my-av { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: var(--ru6-tint); overflow: hidden; }
+.ru6-my-av .stk { --stk: 44px; }
+.ru6-my-tx { display: flex; flex-direction: column; min-width: 0; flex: 1; gap: 3px; }
+.ru6-my-tx b { font-size: .8rem; font-weight: 800; color: var(--ru6-ink); }
+.ru6-my-tx i { font-size: .69rem; font-style: normal; color: var(--ru6-meta); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ru6-edit {
+  flex: none; min-height: 34px; padding: 0 12px;
+  border: 1px solid var(--ru6-line); border-radius: 999px;
+  background: transparent; color: var(--ru6); font: 800 .7rem/1 var(--font-body, inherit); cursor: pointer;
+}
+
+/* ---------- deck ---------- */
+.ru6-deck { position: relative; margin-top: 4px; }
+.ru6-deck-stack {
+  position: absolute; inset: 8px 10px -8px; z-index: 0;
+  border: 1px solid var(--ru6-line); border-radius: 22px; background: var(--surface);
+  transform: scale(.965); box-shadow: var(--ru6-shadow);
+}
+.ru6-person { position: relative; z-index: 1; padding: 18px 18px 16px; }
+.ru6-person-top { display: flex; align-items: center; gap: 13px; }
+.ru6-person-av {
+  flex: none; width: 82px; height: 82px; display: grid; place-items: center;
+  border: 1px solid rgba(255, 255, 255, .85); border-radius: 24px;
+  background: var(--ru6-tint); overflow: hidden;
+  box-shadow: inset 0 1px 0 #FFF, 0 1px 2px rgba(16, 16, 18, .12);
+}
+.ru6-person-av .stk { --stk: 78px; }
+.ru6-person-id { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ru6-person-id b { font-family: var(--f-disp, var(--font-display)); font-size: 1.5rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.05; color: var(--ru6-ink); }
+.ru6-person-id i { font-size: .72rem; font-style: normal; color: var(--ru6-meta); }
+.ru6-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+.ru6-badge {
+  display: inline-flex; align-items: center; min-height: 23px; padding: 0 9px;
+  border: 1px solid var(--ru6-line); border-radius: 999px;
+  background: var(--ru6-tint); color: var(--ru6);
+  font-size: .6rem; font-weight: 800; letter-spacing: .02em; white-space: nowrap;
+}
+html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
+.ru6-topicrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.ru6-tchip {
+  display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px;
+  border: 1px solid var(--ru6-line); border-radius: 999px;
+  background: var(--surface); color: var(--ru6-ink); font-size: .65rem; font-weight: 700;
+}
+.ru6-voice {
+  display: grid; gap: 2px; padding: 12px 13px;
+  border: 1px solid var(--ru6-line); border-left: 3px solid var(--ru6);
+  border-radius: 4px 14px 14px 4px; background: var(--ru6-tint);
+}
+.ru6-voice-ic { display: inline-flex; color: var(--ru6); }
+.ru6-voice-ic svg { width: 17px; height: 17px; }
+.ru6-voice b { font-size: .83rem; font-weight: 700; color: var(--ru6-ink); }
+.ru6-voice i, .ru6-voice em { font-size: .67rem; font-style: normal; color: var(--ru6-meta); }
+.ru6-actions { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 18px; }
+.ru6-pass, .ru6-like {
+  display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%;
+  cursor: pointer; transition: transform .16s ease, box-shadow .16s ease;
+}
+.ru6-pass svg, .ru6-like svg { width: 24px; height: 24px; }
+.ru6-pass {
+  border: 1px solid var(--ru6-line); background: var(--surface); color: var(--ru6-meta);
+  box-shadow: 0 1px 2px rgba(16, 16, 18, .08);
+}
+.ru6-like {
+  border: 1px solid #FFFFFF; background: var(--ru6); color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 1px 2px rgba(16, 16, 18, .20);
+}
+.ru6-pass:hover, .ru6-like:hover { transform: translateY(-3px); }
+.ru6-pass:active, .ru6-like:active { transform: scale(.95); }
+.ru6-empty { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 34px 20px; }
+.ru6-empty b { font-size: .9rem; }
+.ru6-empty-mark {
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  background: var(--ru6-metal); color: #24282F; font-weight: 900;
+  border: 1px solid #FFF; box-shadow: inset 0 1px 0 #FFF;
+}
+.ru6-empty .ru6-cta { margin-top: 4px; }
+
+/* ---------- matches rail ---------- */
+.ru6-rail { margin-top: 18px; }
+.ru6-rail-h {
+  display: block; margin: 0 0 9px 2px; font-size: .62rem; font-weight: 800;
+  letter-spacing: .07em; text-transform: uppercase; color: var(--ru6-meta);
+}
+.ru6-rail-row { display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: none; }
+.ru6-rail-row::-webkit-scrollbar { display: none; }
+.ru6-mate {
+  flex: none; display: grid; justify-items: center; gap: 5px;
+  border: 0; background: transparent; color: var(--ru6-ink); cursor: pointer;
+}
+.ru6-mate-av {
+  width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--ru6-tint); border: 2px solid var(--ru6); overflow: hidden;
+}
+.ru6-mate-av .stk { --stk: 50px; }
+.ru6-mate b { font-size: .65rem; font-weight: 700; }
+
+/* ---------- prep note ---------- */
+.ru6-back {
+  display: grid; place-items: center; flex: none;
+  width: 38px; height: 38px; border: 1px solid var(--ru6-line); border-radius: 50%;
+  background: var(--surface); color: var(--ru6-ink); cursor: pointer;
+}
+.ru6-back svg { width: 19px; height: 19px; }
+.ru6-back-top { margin: 18px 0 10px; }
+.ru6-prep { padding: 18px; }
+.ru6-prep-h { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.ru6-prep-h b { font-family: var(--f-disp, var(--font-display)); font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; }
+.ru6-prep-topic { padding-bottom: 14px; border-bottom: 1px solid var(--ru6-line); }
+.ru6-prep-topic > b { display: block; margin-bottom: 10px; font-size: .95rem; font-weight: 800; color: var(--ru6); }
+.ru6-prep-blk { padding: 14px 0; border-bottom: 1px solid var(--ru6-line); }
+.ru6-prep-blk p { margin: 0 0 4px; font-size: .82rem; font-weight: 600; line-height: 1.45; color: var(--ru6-ink); }
+.ru6-prep-blk i, .ru6-prep-blk em { display: block; font-size: .69rem; font-style: normal; line-height: 1.45; color: var(--ru6-meta); }
+.ru6-phrase { display: block; margin: 2px 0 4px; font-size: .9rem; font-weight: 800; color: var(--ru6-ink); }
+.ru6-words { display: flex; flex-wrap: wrap; gap: 7px; }
+.ru6-word {
+  display: grid; gap: 1px; min-width: 92px; padding: 9px 11px;
+  border: 1px solid var(--ru6-line); border-radius: 14px; background: var(--ru6-tint);
+}
+.ru6-word b { font-size: .78rem; font-weight: 800; color: var(--ru6-ink); }
+.ru6-word i { font-size: .64rem; font-style: normal; color: var(--ru6); }
+.ru6-word em { font-size: .64rem; font-style: normal; color: var(--ru6-meta); }
+.ru6-reveal {
+  min-height: 36px; margin-top: 8px; padding: 0 14px;
+  border: 1px dashed var(--ru6); border-radius: 999px;
+  background: transparent; color: var(--ru6); font: 700 .7rem/1 var(--font-body, inherit); cursor: pointer;
+}
+.ru6-ans {
+  margin-top: 9px; padding: 10px 12px; border-radius: 12px;
+  background: var(--ru6); color: #FFFFFF;
+}
+.ru6-ans b { display: block; font-size: .84rem; }
+.ru6-ans i, .ru6-ans em { color: rgba(255, 255, 255, .82) !important; }
+
+/* ---------- chat ---------- */
+.ru6-chat-head {
+  display: flex; align-items: center; gap: 9px;
+  padding: 12px 12px; margin: 18px 0 12px;
+  border: 1px solid var(--ru6-line); border-radius: 20px;
+  background: var(--ru6); color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20), 0 1px 2px rgba(16, 16, 18, .16);
+}
+.ru6-chat-head .ru6-back { border-color: rgba(255, 255, 255, .45); background: rgba(255, 255, 255, .14); color: #FFFFFF; }
+.ru6-chat-av { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .92); overflow: hidden; }
+.ru6-chat-av .stk { --stk: 40px; }
+.ru6-chat-id { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.ru6-chat-id b { font-size: .85rem; font-weight: 800; }
+.ru6-chat-id i { font-size: .65rem; font-style: normal; color: rgba(255, 255, 255, .78); }
+.ru6-live {
+  flex: none; padding: 5px 8px; border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px;
+  font-size: .55rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+}
+.ru6-chat-prep { margin: 0 0 10px 2px; }
+.ru6-chat-prep button {
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 0; background: transparent; color: var(--ru6);
+  font: 800 .7rem/1 var(--font-body, inherit); cursor: pointer; padding: 4px 0;
+}
+.ru6-chat-prep span { font-size: 1rem; }
+.ru6-thread {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 16px 13px; min-height: 230px; max-height: 48dvh; overflow-y: auto;
+  border: 1px solid var(--ru6-line); border-radius: 20px;
+  background: var(--surface); box-shadow: var(--ru6-shadow);
+}
+.ru6-msg { display: flex; gap: 9px; max-width: 92%; }
+.ru6-msg-me { align-self: flex-end; }
+.ru6-msg-me b {
+  display: block; padding: 11px 14px; border-radius: 18px 18px 5px 18px;
+  background: var(--ru6); color: #FFFFFF; font-size: .82rem; font-weight: 600; line-height: 1.45;
+}
+.ru6-msg-p { align-self: flex-start; }
+.ru6-msg-av { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--ru6-tint); overflow: hidden; }
+.ru6-msg-av .stk { --stk: 32px; }
+.ru6-msg-body {
+  display: grid; gap: 2px; padding: 11px 13px; border-radius: 5px 18px 18px 18px;
+  border: 1px solid var(--ru6-line); background: var(--ru6-tint);
+}
+.ru6-msg-body b { font-size: .82rem; font-weight: 600; line-height: 1.45; color: var(--ru6-ink); }
+.ru6-msg-body i { font-size: .67rem; font-style: normal; color: var(--ru6); }
+.ru6-msg-body em { font-size: .67rem; font-style: normal; color: var(--ru6-meta); }
+.ru6-wrap {
+  padding: 14px; border: 1px solid var(--ru6-line); border-radius: 18px;
+  background: var(--ru6-tint); display: grid; gap: 8px; justify-items: start;
+}
+.ru6-wrap > b { display: flex; align-items: center; gap: 8px; font-size: .92rem; }
+.ru6-wrap p { margin: 0; font-size: .72rem; line-height: 1.5; color: var(--ru6-meta); }
+.ru6-wrap .ru6-cta { margin-top: 4px; min-height: 44px; }
+.ru6-suggest { display: flex; align-items: center; gap: 9px; margin: 12px 2px 8px; flex-wrap: wrap; }
+.ru6-suggest .ru6-lab { margin: 0; }
+.ru6-sug {
+  display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px;
+  padding: 9px 13px; border: 1px solid var(--ru6); border-radius: 999px;
+  background: var(--surface); color: var(--ru6-ink);
+  font: 700 .75rem/1.3 var(--font-body, inherit); cursor: pointer;
+}
+.ru6-sug i { font-size: .62rem; font-style: normal; font-weight: 500; color: var(--ru6-meta); }
+.ru6-compose {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 6px 6px 14px; border: 1px solid var(--ru6-line); border-radius: 999px;
+  background: var(--surface); box-shadow: var(--ru6-shadow);
+}
+.ru6-compose input {
+  flex: 1; min-width: 0; min-height: 42px;
+  border: 0; outline: 0; background: transparent; color: var(--ru6-ink);
+  font: 600 .82rem/1.2 var(--font-body, inherit);
+}
+.ru6-compose input::placeholder { color: var(--ru6-meta); }
+.ru6-compose button {
+  flex: none; display: grid; place-items: center; width: 42px; height: 42px;
+  border: 1px solid var(--ru6-deep); border-radius: 50%;
+  background: var(--ru6); color: #FFFFFF; cursor: pointer;
+}
+.ru6-compose button svg { width: 19px; height: 19px; }
+
+/* ---------- match overlay ---------- */
+.ru6-ovl {
+  position: fixed; inset: 0; z-index: 320;
+  display: grid; place-items: center; padding: 24px;
+  background: rgba(12, 12, 16, .62);
+}
+.ru6-ovl-card {
+  width: min(100%, 340px); padding: 24px 20px 18px;
+  border: 1px solid rgba(255, 255, 255, .30); border-radius: 26px;
+  background: var(--ru6-deep); color: #FFFFFF; text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 20px 50px -20px rgba(0, 0, 0, .7);
+}
+.ru6-ovl-avs { display: flex; justify-content: center; align-items: center; margin-bottom: 14px; }
+.ru6-ovl-avs > span {
+  width: 66px; height: 66px; display: grid; place-items: center; border-radius: 50%;
+  background: #FFFFFF; border: 3px solid rgba(255, 255, 255, .90); overflow: hidden;
+}
+.ru6-ovl-avs > span + span { margin-inline-start: -14px; }
+.ru6-ovl-avs .stk { --stk: 62px; }
+.ru6-ovl-card > b { display: block; font-family: var(--f-disp, var(--font-display)); font-size: 1.5rem; font-weight: 800; letter-spacing: -.04em; }
+.ru6-ovl-card p { margin: 7px 0 18px; font-size: .78rem; line-height: 1.5; color: rgba(255, 255, 255, .82); }
+.ru6-ovl-card .ru6-cta { background: #FFFFFF; border-color: #FFFFFF; color: var(--ru6-deep); margin-top: 0; }
+.ru6-text-btn {
+  min-height: 42px; margin-top: 8px; padding: 0 14px;
+  border: 0; background: transparent; color: rgba(255, 255, 255, .85);
+  font: 700 .75rem/1 var(--font-body, inherit); cursor: pointer;
+}
+
+/* ---------- focus / motion ---------- */
+.ru6 :focus-visible { outline: 2px solid var(--ru6); outline-offset: 2px; }
+.ru6-ovl :focus-visible { outline-color: #FFFFFF; }
+@media (prefers-reduced-motion: reduce) {
+  .ru6 * { transition: none !important; animation: none !important; }
+  .ru6-pass:hover, .ru6-like:hover { transform: none !important; }
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 374px) {
+  .ru6-person-av { width: 72px; height: 72px; border-radius: 20px; }
+  .ru6-person-av .stk { --stk: 68px; }
+  .ru6-person-id b { font-size: 1.3rem; }
+  .ru6-actions { gap: 16px; }
+  .ru6-pass, .ru6-like { width: 52px; height: 52px; }
+  .ru6-chip { padding: 0 11px; font-size: .7rem; }
+  .ru6-thread { max-height: 44dvh; }
+}
