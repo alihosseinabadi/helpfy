@@ -56,7 +56,10 @@
       listen: "Listen", dictate: "Speak", dictating: "Listening…",
       read: "Read first", culture: "Culture note", tasks: "Check yourself",
       showTr: "Show translation", hideTr: "Hide translation", lesson: "Lesson",
-      correct: "Correct.", wrong: "Not quite — try again."
+      correct: "Correct.", wrong: "Not quite — try again.",
+      practiceWords: "Practice words", learned: "Learned", know: "I know it", next: "Next",
+      quiz: "Quiz", learnMode: "Learn", sayWord: "Say it", goChat: "Go to chat",
+      ruOnly: "Russian only", voice: "Voice", voiceHint: "Tap the mic and speak Russian"
     },
     ru: {
       kicker: "Русский · практика", title: "Говори по-русски.",
@@ -90,7 +93,10 @@
       listen: "Послушать", dictate: "Говорить", dictating: "Слушаю…",
       read: "Сначала прочитайте", culture: "Культурная заметка", tasks: "Проверьте себя",
       showTr: "Показать перевод", hideTr: "Скрыть перевод", lesson: "Урок",
-      correct: "Верно.", wrong: "Не совсем — попробуйте снова."
+      correct: "Верно.", wrong: "Не совсем — попробуйте снова.",
+      practiceWords: "Практика слов", learned: "Выучено", know: "Знаю", next: "Дальше",
+      quiz: "Тест", learnMode: "Учить", sayWord: "Скажи", goChat: "В чат",
+      ruOnly: "Только русский", voice: "Голос", voiceHint: "Нажми микрофон и говори по-русски"
     },
     fa: {
       kicker: "روسی · تمرین", title: "روسی حرف بزن.",
@@ -124,7 +130,10 @@
       listen: "گوش دهید", dictate: "صحبت کنید", dictating: "در حال گوش دادن…",
       read: "ابتدا بخوانید", culture: "یادداشت فرهنگی", tasks: "خودتان را بیازمایید",
       showTr: "نمایش ترجمه", hideTr: "پنهان کردن ترجمه", lesson: "درس",
-      correct: "درست است.", wrong: "نه کاملاً — دوباره تلاش کنید."
+      correct: "درست است.", wrong: "نه کاملاً — دوباره تلاش کنید.",
+      practiceWords: "تمرین واژهها", learned: "یاد گرفته شده", know: "می دانم", next: "بعدی",
+      quiz: "آزمون", learnMode: "یادگیری", sayWord: "بگو", goChat: "به چت",
+      ruOnly: "فقط روسی", voice: "صوتی", voiceHint: "روی میکروفن بزن و روسی صحبت کن"
     }
   };
 
@@ -333,6 +342,39 @@
     }
   };
 
+  /* ---------- 100-word training bank ----------
+     Words come from the lessons first, then general high-frequency words. */
+  const EXTRA_WORDS = [
+    w("спасибо", "spasibo", "thank you"), w("да", "da", "yes"), w("нет", "net", "no"),
+    w("до свидания", "do svidaniya", "goodbye"), w("доброе утро", "dobroye utro", "good morning"),
+    w("вечер", "vecher", "evening"), w("утро", "utro", "morning"), w("день", "den'", "day"),
+    w("неделя", "nedelya", "week"), w("месяц", "mesyats", "month"), w("год", "god", "year"),
+    w("сегодня", "segodnya", "today"), w("завтра", "zavtra", "tomorrow"), w("вчера", "vchera", "yesterday"),
+    w("сейчас", "seychas", "now"), w("когда", "kogda", "when"), w("почему", "pochemu", "why"),
+    w("как", "kak", "how"), w("что", "chto", "what"), w("кто", "kto", "who"),
+    w("мой", "moy", "my"), w("твой", "tvoy", "your"), w("наш", "nash", "our"), w("этот", "etot", "this"),
+    w("большой", "bol'shoy", "big"), w("маленький", "malen'kiy", "small"),
+    w("хороший", "khoroshiy", "good"), w("плохой", "plokhoy", "bad"),
+    w("красивый", "krasivyy", "beautiful"), w("новый", "novyy", "new"), w("старый", "staryy", "old"),
+    w("хочу", "khochu", "I want"), w("могу", "mogu", "I can"), w("нужно", "nuzhno", "need"),
+    w("люблю", "lyublyu", "I love"), w("знать", "znat'", "to know"),
+    w("говорить", "govorit'", "to speak"), w("понимать", "ponimat'", "to understand")
+  ];
+  const WORD_BANK = (() => {
+    const out = [], seen = {};
+    const add = (x, topic) => {
+      if (!x || !x.ru || seen[x.ru]) return;
+      seen[x.ru] = 1; out.push({ ru: x.ru, tr: x.tr, en: x.en, topic });
+    };
+    TOPICS.forEach((k) => {
+      (PACKS[k] ? PACKS[k].words : []).forEach((x) => add(x, k));
+      const ls = LESSONS[k];
+      if (ls) (ls.words2 || []).forEach((x) => add(x, k));
+    });
+    EXTRA_WORDS.forEach((x) => add(x, "general"));
+    return out.slice(0, 100);
+  })();
+
   /* ---------- practice partners (sample profiles for the beta) ---------- */
   const PARTNERS = [
     { id: "p1", name: "Lena", city: { en: "Moscow", ru: "Москва", fa: "مسکو" }, lv: 1, goal: "friends", topics: ["intro", "cafe"], tone: "rose", shape: 1, line: w("Привет! Давай познакомимся.", "Privet! Davay poznakomimsya.", "Hi! Let's get to know each other.") },
@@ -342,7 +384,11 @@
     { id: "p5", name: "Mira", city: { en: "Moscow", ru: "Москва", fa: "مسکو" }, lv: 1, goal: "work", topics: ["flat", "work"], tone: "clay", shape: 2, line: w("Я снимаю квартиру рядом с метро.", "Ya snimayu kvartiry ryadom s metro.", "I rent a flat near the metro.") },
     { id: "p6", name: "Daniil", city: { en: "Novosibirsk", ru: "Новосибирск", fa: "نووسیبیرسک" }, lv: 2, goal: "friends", topics: ["weekend", "intro"], tone: "sand", shape: 0, line: w("В выходные я гуляю в парке.", "V vykhodnye ya gulyayu v parke.", "On weekends I walk in the park.") },
     { id: "p7", name: "Nina", city: { en: "Yekaterinburg", ru: "Екатеринбург", fa: "یکاترینبورگ" }, lv: 0, goal: "study", topics: ["cafe", "intro"], tone: "slate", shape: 1, line: w("Здравствуйте! Я хочу чай.", "Zdravstvuyte! Ya khochu chay.", "Hello! I want tea.") },
-    { id: "p8", name: "Kirill", city: { en: "Moscow", ru: "Москва", fa: "مسکو" }, lv: 3, goal: "work", topics: ["flat", "metro"], tone: "stone", shape: 3, line: w("Давай обсудим город и работу.", "Davay obsudim gorod i rabotu.", "Let's talk about the city and work.") }
+    { id: "p8", name: "Kirill", city: { en: "Moscow", ru: "Москва", fa: "مسکو" }, lv: 3, goal: "work", topics: ["flat", "metro"], tone: "stone", shape: 3, line: w("Давай обсудим город и работу.", "Davay obsudim gorod i rabotu.", "Let's talk about the city and work.") },
+    { id: "p9", name: "Vera", city: { en: "Tula", ru: "Тула", fa: "تولا" }, lv: 0, goal: "study", topics: ["intro", "cafe"], tone: "stone", shape: 4, line: w("Я только начинаю учить русский.", "Ya tol'ko nachinayu uchit' russkiy.", "I am just starting to learn Russian.") },
+    { id: "p10", name: "Ilya", city: { en: "Perm", ru: "Пермь", fa: "پرم" }, lv: 1, goal: "travel", topics: ["metro", "weekend"], tone: "slate", shape: 5, line: w("Я люблю гулять по городу.", "Ya lyublyu gulyat' po gorodu.", "I like walking around the city.") },
+    { id: "p11", name: "Olga", city: { en: "Rostov", ru: "Ростов", fa: "روستوف" }, lv: 2, goal: "study", topics: ["cafe", "flat"], tone: "rose", shape: 6, line: w("Я занимаюсь русским каждый день.", "Ya zanimayus' russkim kazhdyy den'.", "I study Russian every day.") },
+    { id: "p12", name: "Pavel", city: { en: "Vladivostok", ru: "Владивосток", fa: "ولادیووستوک" }, lv: 3, goal: "travel", topics: ["weekend", "shop"], tone: "clay", shape: 7, line: w("Расскажи мне о своём городе.", "Rasskazhi mne o svoyom gorode.", "Tell me about your city.") }
   ];
 
   /* ---------- state ---------- */
@@ -350,6 +396,8 @@
   let S = fresh();
   try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (_) {}
   S.matches = S.matches || {};
+  S.learned = S.learned || {};
+  S.trainN = S.trainN || 10;
   let lang = (document.documentElement.lang || "en").slice(0, 2);
   if (!T[lang]) lang = "en";
   let view = S.done ? "feed" : "setup";   // setup | feed | prep | chat
@@ -358,6 +406,18 @@
   let revealed = false;
   let lessonTr = false;
   let taskAnswers = {};
+  let trainMode = "learn";
+  let trainPid = null;
+  let trainMsg = "";
+  let voiceOnly = false;
+  let skipped = {};
+  const learnedCount = () => Object.keys(S.learned).filter((k) => S.learned[k]).length;
+  const learnedSet = () => WORD_BANK.slice(0, S.trainN).filter((x) => S.learned[x.ru]).length;
+  const isTrained = () => learnedSet() >= S.trainN;
+  const nextWord = () => {
+    const bank = WORD_BANK.slice(0, S.trainN);
+    return bank.find((x) => !S.learned[x.ru] && !skipped[x.ru]) || bank.find((x) => !S.learned[x.ru]) || bank[0];
+  };
 
   /* speech: listen to Russian, and dictate a reply. Both are optional —
      if the WebView has no speech engine, the buttons simply do not appear. */
@@ -383,8 +443,17 @@
       rec.lang = "ru-RU"; rec.continuous = false; rec.interimResults = false;
       rec.onresult = (e) => {
         const txt = e.results && e.results[0] && e.results[0][0] ? e.results[0][0].transcript : "";
+        if (!txt) return;
+        if (view === "train") {
+          const target = nextWord();
+          const norm = (s) => s.toLowerCase().replace(/[^А-Яа-яЁё]/g, "");
+          if (norm(txt) === norm(target.ru)) { S.learned[target.ru] = true; trainMsg = ""; save(); render(true); }
+          else { trainMsg = target.ru; render(true); }
+          return;
+        }
+        if (voiceOnly && view === "chat") { send(txt); return; }
         const input = document.getElementById("ru6-in");
-        if (input && txt) { input.value = txt; input.focus(); }
+        if (input) { input.value = txt; input.focus(); }
       };
       rec.onend = () => { dictating = false; const b = root.querySelector('[data-ru6="dictate"]'); if (b) { b.classList.remove("on"); b.setAttribute("aria-label", t("dictate")); } };
       rec.onerror = () => { dictating = false; const b = root.querySelector('[data-ru6="dictate"]'); if (b) b.classList.remove("on"); };
@@ -416,8 +485,10 @@
   function ranked() {
     const li = LV.indexOf(S.level) < 0 ? 1 : Number(S.level);
     return PARTNERS.map((p) => {
+      /* strictly the same level: this is a level-matched practice pair */
       const d = Math.abs(p.lv - li);
-      let sc = d === 0 ? 3 : d === 1 ? 1 : -3;
+      if (d !== 0) return { p, sc: -99 };
+      let sc = 3;
       if (p.goal === S.goal) sc += 2;
       p.topics.forEach((x) => { if (S.topics.indexOf(x) >= 0) sc += 1; });
       return { p, sc };
@@ -569,15 +640,56 @@
       </div>
       <div class="ru6-prep-blk" id="ru6-sec-culture"><span class="ru6-lab">${escv(t("culture"))}</span><p>${escv(ls.culture.ru)}</p>${tr ? `<i>${escv(ls.culture.tr)}</i>` : ""}<em>${escv(ls.culture.en)}</em></div>
       <div class="ru6-prep-blk" id="ru6-sec-tasks"><span class="ru6-lab">${escv(t("tasks"))}</span>${tasks}</div>
-      <button type="button" class="ru6-cta" data-ru6="begin">${escv(t("startChat"))}</button>
+      <button type="button" class="ru6-cta" data-ru6="begin">${escv(t("practiceWords"))}</button>
     </div>`;
+  }
+
+  /* ---------- word training: the gate before chat ---------- */
+  function trainView() {
+    if (!trainPid || !partner(trainPid)) trainPid = Object.keys(S.matches).filter((id) => partner(id))[0] || null;
+    const n = Number(S.trainN) || 10;
+    const bank = WORD_BANK.slice(0, n);
+    const done = learnedSet(), pct = Math.max(0, Math.min(100, Math.round(done / n * 100)));
+    const wd = nextWord();
+    const sizes = [10, 25, 50, 100].map((k) => `<button type="button" class="ru6-chip${k === n ? " on" : ""}" data-ru6="set-n" data-n="${k}">${k}</button>`).join("");
+    let body;
+    if (done >= n) {
+      body = `<div class="ru6-train-done"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("wrap"))}</b>
+        <p>${escv(t("learned"))}: ${done} / ${n}</p>
+        <button type="button" class="ru6-cta" data-ru6="to-chat">${escv(t("goChat"))}</button></div>`;
+    } else if (trainMode === "quiz") {
+      const idx = Math.max(0, bank.indexOf(wd));
+      const opts = [wd, bank[(idx + 1) % bank.length], bank[(idx + 2) % bank.length]]
+        .map((x) => `<button type="button" class="ru6-opt" data-ru6="quiz" data-word="${escv(x.ru)}"><b>${escv(x.ru)}</b><em>${escv(x.en)}</em></button>`).join("");
+      body = `<div class="ru6-train-card"><span class="ru6-lab">${escv(t("quiz"))}</span><b class="ru6-bigword">${escv(wd.ru)}</b>
+        ${TTS ? `<button type="button" class="ru6-speak ru6-speak-inline" data-ru6="speak" data-text="${escv(wd.ru)}" aria-label="${escv(t("listen"))}">${speakerIcon}</button>` : ""}
+        <div class="ru6-opts ru6-quiz-opts">${opts}</div>${trainMsg ? `<p class="ru6-train-msg">${escv(trainMsg)}</p>` : ""}</div>`;
+    } else {
+      body = `<div class="ru6-train-card"><span class="ru6-lab">${escv(t("learnMode"))}</span><b class="ru6-bigword">${escv(wd.ru)}</b>
+        <i class="ru6-train-tr">${escv(wd.tr)}</i><em class="ru6-train-en">${escv(wd.en)}</em>
+        ${TTS ? `<button type="button" class="ru6-speak ru6-speak-inline" data-ru6="speak" data-text="${escv(wd.ru)}" aria-label="${escv(t("listen"))}">${speakerIcon}</button>` : ""}
+        ${SR ? `<button type="button" class="ru6-say" data-ru6="say-word">${micIcon}${escv(t("sayWord"))}</button>` : ""}
+        ${trainMsg ? `<p class="ru6-train-msg">${escv(trainMsg)}</p>` : ""}
+        <div class="ru6-train-actions"><button type="button" class="ru6-cta" data-ru6="know">${escv(t("know"))}</button>
+        <button type="button" class="ru6-text-btn2" data-ru6="skip-word">${escv(t("next"))}</button></div></div>`;
+    }
+    return `<button type="button" class="ru6-back ru6-back-top" data-ru6="back-prep" aria-label="${escv(t("back"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ru6-card ru6-train">
+        <div class="ru6-prep-h"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("practiceWords"))}</b></div>
+        <div class="ru6-fld"><span class="ru6-lab">${escv(t("learned"))}</span><div class="ru6-chips">${sizes}</div></div>
+        <div class="ru6-progress"><span style="width:${pct}%"></span></div>
+        <p class="ru6-progress-lab">${done} / ${n}</p>
+        <div class="ru6-chips ru6-mode"><button type="button" class="ru6-chip${trainMode === "learn" ? " on" : ""}" data-ru6="mode" data-mode="learn">${escv(t("learnMode"))}</button><button type="button" class="ru6-chip${trainMode === "quiz" ? " on" : ""}" data-ru6="mode" data-mode="quiz">${escv(t("quiz"))}</button></div>
+        ${body}
+        <p class="ru6-note">${escv(t("ruOnly"))} · ${escv(t("voiceHint"))}</p>
+      </div>`;
   }
 
   /* ---------- chat ---------- */
   function msgRow(m) {
     if (m.who === "me") return `<div class="ru6-msg ru6-msg-me"><b>${escv(m.text)}</b></div>`;
     return `<div class="ru6-msg ru6-msg-p"><span class="ru6-msg-av">${av(m.name || "partner", m.tone || "graphite", m.shape || 0, "stk-c")}</span>
-      <span class="ru6-msg-body"><b>${escv(m.text)}</b>${showTr() && m.tr ? `<i>${escv(m.tr)}</i>` : ""}${m.en ? `<em>${escv(m.en)}</em>` : ""}${TTS && m.text ? `<button type="button" class="ru6-speak ru6-speak-msg" data-ru6="speak" data-text="${escv(m.text)}" aria-label="${escv(t("listen"))}">${speakerIcon}</button>` : ""}</span></div>`;
+      <span class="ru6-msg-body"><b>${escv(m.text)}</b>${TTS && m.text ? `<button type="button" class="ru6-speak ru6-speak-msg" data-ru6="speak" data-text="${escv(m.text)}" aria-label="${escv(t("listen"))}">${speakerIcon}</button>` : ""}</span></div>`;
   }
   function chatView(pid) {
     const p = partner(pid);
@@ -590,14 +702,17 @@
       <button type="button" class="ru6-back" data-ru6="back" aria-label="${escv(t("back"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <span class="ru6-chat-av">${av(p.name, p.tone, p.shape, "stk-h")}</span>
       <span class="ru6-chat-id"><b>${escv(p.name)}</b><i>${escv(LV[p.lv] + " · " + topicName(chat.topic))}</i></span>
-      <span class="ru6-live">${escv(t("speaking"))}</span>
+      <span class="ru6-live">${escv(t("ruOnly"))}</span>
+      <button type="button" class="ru6-voice-toggle${voiceOnly ? " on" : ""}" data-ru6="voice-toggle" aria-pressed="${voiceOnly}">${escv(t("voice"))}</button>
     </div>`;
-    const wrap = chat.done ? `<div class="ru6-wrap"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("wrap"))}</b><p>${escv(t("wrapSub"))}: ${escv(pack.gram.en)}</p><div class="ru6-topicrow">${pack.words.slice(0, 3).map((x) => `<span class="ru6-tchip">${escv(x.ru)}</span>`).join("")}</div><button type="button" class="ru6-cta" data-ru6="next-topic">${escv(t("nextTopic"))}</button></div>` : "";
+    const wrap = chat.done ? `<div class="ru6-wrap"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("wrap"))}</b><p>${escv(pack.gram.ru)}</p><div class="ru6-topicrow">${pack.words.slice(0, 3).map((x) => `<span class="ru6-tchip">${escv(x.ru)}</span>`).join("")}</div><button type="button" class="ru6-cta" data-ru6="next-topic">${escv(t("nextTopic"))}</button></div>` : "";
     return `${head}
       <div class="ru6-chat-prep"><button type="button" data-ru6="prep-toggle">${escv(t("prep"))}<span aria-hidden="true">›</span></button></div>
       <div class="ru6-thread" id="ru6-thread">${chat.msgs.map(msgRow).join("")}${wrap}</div>
-      <div class="ru6-suggest"><span class="ru6-lab">${escv(t("hint"))}</span><button type="button" class="ru6-sug" data-ru6="suggest">${escv(suggest.ru)}${showTr() ? `<i>${escv(suggest.tr)}</i>` : ""}</button></div>
-      <div class="ru6-compose">${SR ? `<button type="button" class="ru6-dictate" data-ru6="dictate" aria-label="${escv(t("dictate"))}">${micIcon}</button>` : ""}<input id="ru6-in" maxlength="240" autocomplete="off" placeholder="${escv(t("typeRu"))}" /><button type="button" data-ru6="send" aria-label="${escv(t("send"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-4.5 8L20 20 4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 12H4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>`;
+      <div class="ru6-suggest"><span class="ru6-lab">${escv(t("hint"))}</span><button type="button" class="ru6-sug" data-ru6="suggest">${escv(suggest.ru)}</button></div>
+      ${voiceOnly
+        ? `<div class="ru6-voiceonly">${SR ? `<button type="button" class="ru6-bigmike" data-ru6="dictate" aria-label="${escv(t("dictate"))}">${micIcon}</button>` : `<span class="ru6-silver" aria-hidden="true">H</span>`}<span>${escv(t("voiceHint"))}</span></div>`
+        : `<div class="ru6-compose">${SR ? `<button type="button" class="ru6-dictate" data-ru6="dictate" aria-label="${escv(t("dictate"))}">${micIcon}</button>` : ""}<input id="ru6-in" maxlength="240" autocomplete="off" placeholder="${escv(t("typeRu"))}" /><button type="button" data-ru6="send" aria-label="${escv(t("send"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-4.5 8L20 20 4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 12H4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>`}`;
   }
 
   /* ---------- match overlay ---------- */
@@ -619,6 +734,7 @@
     if (view === "setup") body = setupView();
     else if (view === "chat") body = chatView(chatId);
     else if (view === "prep") body = prepView(S.chats[chatId] || { topic: "intro" }, chatId);
+    else if (view === "train") body = trainView();
     else body = deckView();
     root.innerHTML = `<div class="ru6">${body}${overlay ? matchOverlay() : ""}</div>`;
     if (view === "chat" && keepFocus) {
@@ -631,12 +747,19 @@
   function pmsg(p, text, more) {
     return Object.assign({ who: "p", name: p.name, tone: p.tone, shape: p.shape, text: text.ru }, more || {});
   }
+  function ensureChat(pid, topic) {
+    if (S.chats[pid]) return;
+    const p = partner(pid);
+    if (!p) return;
+    const use = topic || p.topics[0] || "intro", pk = PACKS[use] || PACKS.intro;
+    S.chats[pid] = { topic: use, stage: 0, done: false, msgs: [pmsg(p, pk.stages[0].ask)] };
+    save();
+  }
   function startChat(pid, topic) {
     const p = partner(pid);
     if (!p) return;
-    const useTopic = topic || p.topics[0] || "intro";
-    const pack = PACKS[useTopic] || PACKS.intro;
-    S.chats[pid] = { topic: useTopic, stage: 0, done: false, msgs: [pmsg(p, pack.stages[0].ask, { tr: showTr() ? pack.stages[0].ask.tr : "", en: pack.stages[0].ask.en })] };
+    if (!isTrained()) { trainPid = pid; trainMsg = ""; view = "train"; render(); return; }
+    ensureChat(pid, topic);
     revealed = false;
     chatId = pid; view = "chat"; save(); render();
   }
@@ -647,10 +770,10 @@
     ch.msgs.push(pmsg(p, textObj, { tr: showTr() ? textObj.tr : "" }));
     save(); render(true);
   }
-  function send() {
+  function send(textOverride) {
+    if (!chatId) return;
     const input = document.getElementById("ru6-in");
-    if (!input || !chatId) return;
-    const text = input.value.trim();
+    const text = (textOverride !== undefined ? textOverride : (input ? input.value : "")).trim();
     if (!text) return;
     const ch = S.chats[chatId], p = partner(chatId);
     if (!ch || !p) return;
@@ -658,12 +781,13 @@
     const pack = PACKS[ch.topic] || PACKS.intro;
     const st = Math.min(ch.stage, pack.stages.length - 1);
     const hasCyr = /[\u0400-\u04FF]/.test(text);
-    if (!hasCyr) {
-      ch.msgs.push(pmsg(p, { ru: t("tipLatin"), tr: "", en: pack.phrase.en }));
+    const hasOther = /[A-Za-z]/.test(text);
+    if (!hasCyr || hasOther) {
+      ch.msgs.push(pmsg(p, { ru: "Только русский. Нажми фразу ниже." }));
       save(); render(true); return;
     }
     if (text.replace(/[^\u0400-\u04FF]/g, "").length < 3) {
-      ch.msgs.push(pmsg(p, { ru: t("tipShort"), tr: "", en: pack.phrase.en }));
+      ch.msgs.push(pmsg(p, { ru: "Немного длиннее. Используй слова из урока." }));
       save(); render(true); return;
     }
     const hit = pack.stages[st].key.some((k) => text.toLowerCase().indexOf(k) >= 0);
@@ -711,7 +835,12 @@
       }
       return;
     }
-    if (b.dataset.id && act === "open") { overlay = null; chatId = b.dataset.id; view = "chat"; render(); return; }
+    if (b.dataset.id && act === "open") {
+      overlay = null; chatId = b.dataset.id; trainPid = chatId;
+      if (!isTrained()) { ensureChat(chatId); view = "prep"; }
+      else view = "chat";
+      render(); return;
+    }
     switch (act) {
       case "save-card":
         if (!S.goal) S.goal = "friends";
@@ -728,7 +857,8 @@
       case "ovl-start": {
         const id = overlay && overlay.id;
         overlay = null;
-        if (id) startChat(id); else render();
+        if (id) { trainPid = id; chatId = id; ensureChat(id); view = "prep"; }
+        render();
         break;
       }
       case "ovl-later": overlay = null; render(); break;
@@ -736,7 +866,32 @@
       case "back": view = "feed"; chatId = null; render(); break;
       case "back-chat": view = "chat"; render(); break;
       case "prep-toggle": view = "prep"; render(); break;
-      case "begin": view = "chat"; render(true); break;
+      case "begin": trainPid = chatId; trainMsg = ""; view = "train"; render(); break;
+      case "back-prep": view = "prep"; render(); break;
+      case "set-n": S.trainN = Number(b.dataset.n) || 10; skipped = {}; trainMsg = ""; save(); render(); break;
+      case "mode": trainMode = b.dataset.mode || "learn"; trainMsg = ""; render(); break;
+      case "know": {
+        const wd = nextWord();
+        if (wd) { S.learned[wd.ru] = true; delete skipped[wd.ru]; save(); }
+        trainMsg = ""; render(); break;
+      }
+      case "skip-word": {
+        const wd = nextWord();
+        if (wd) skipped[wd.ru] = true;
+        trainMsg = ""; render(); break;
+      }
+      case "quiz": {
+        const wd = nextWord();
+        if (wd && b.dataset.word === wd.ru) { S.learned[wd.ru] = true; trainMsg = ""; save(); }
+        else trainMsg = "Ещё раз. Слушай и повторяй.";
+        render(); break;
+      }
+      case "say-word": dictate(); break;
+      case "to-chat": {
+        if (trainPid && isTrained()) startChat(trainPid, S.chats[trainPid] ? S.chats[trainPid].topic : null);
+        break;
+      }
+      case "voice-toggle": voiceOnly = !voiceOnly; render(true); break;
       case "reveal": revealed = true; render(true); break;
       case "tr-toggle": lessonTr = !lessonTr; render(true); break;
       case "jump": {
@@ -754,7 +909,8 @@
       case "suggest": {
         const input = document.getElementById("ru6-in");
         const txt = ((b.childNodes[0] && b.childNodes[0].textContent) || b.textContent).trim();
-        if (input && chatId) { input.value = txt; input.focus(); }
+        if (voiceOnly && chatId) send(txt);
+        else if (input && chatId) { input.value = txt; input.focus(); }
         break;
       }
       case "speak": speak(b.dataset.text || ""); break;

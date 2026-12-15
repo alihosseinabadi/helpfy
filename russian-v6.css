@@ -304,6 +304,43 @@ html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
 .ru6-fb > p { margin: 3px 0 6px; font-size: .68rem; line-height: 1.45; color: var(--ru6-meta); }
 .ru6-fb .ru6-ans { margin-top: 0; }
 
+/* ---------- word training ---------- */
+.ru6-progress { height: 7px; margin-top: 18px; border-radius: 999px; background: var(--ru6-tint); overflow: hidden; }
+.ru6-progress > span { display: block; height: 100%; border-radius: 999px; background: var(--ru6); transition: width .25s ease; }
+.ru6-progress-lab { margin: 6px 2px 0; font-size: .68rem; font-weight: 800; color: var(--ru6); }
+.ru6-mode { margin-top: 14px; }
+.ru6-train-card, .ru6-train-done {
+  display: grid; justify-items: center; gap: 8px; margin-top: 16px; padding: 20px 16px;
+  border: 1px solid var(--ru6-line); border-radius: 20px; background: var(--ru6-tint); text-align: center;
+}
+.ru6-bigword {
+  font-family: var(--f-disp, var(--font-display));
+  font-size: 2rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.1;
+  color: var(--ru6-ink); overflow-wrap: anywhere;
+}
+.ru6-train-tr { font-size: .82rem; font-style: normal; color: var(--ru6); }
+.ru6-train-en { font-size: .78rem; font-style: normal; color: var(--ru6-meta); }
+.ru6-train-msg { margin: 4px 0 0; font-size: .75rem; font-weight: 700; color: #B23A46; }
+.ru6-say {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 46px; margin-top: 6px; padding: 0 18px;
+  border: 1px solid var(--ru6); border-radius: 999px; background: var(--surface); color: var(--ru6);
+  font: 800 .78rem/1 var(--font-body, inherit); cursor: pointer;
+}
+.ru6-say svg { width: 19px; height: 19px; }
+.ru6-say.on { background: var(--ru6); color: #FFFFFF; }
+.ru6-train-actions { display: grid; gap: 2px; width: 100%; margin-top: 12px; }
+.ru6-train-actions .ru6-cta { margin-top: 0; }
+.ru6-text-btn2 {
+  min-height: 42px; border: 0; background: transparent; color: var(--ru6);
+  font: 800 .74rem/1 var(--font-body, inherit); cursor: pointer;
+}
+.ru6-train-done > b { display: flex; align-items: center; gap: 9px; font-size: 1rem; }
+.ru6-train-done p { margin: 0; font-size: .78rem; color: var(--ru6-meta); }
+.ru6-train-done .ru6-cta { margin-top: 6px; }
+.ru6-quiz-opts { width: 100%; margin-top: 8px; }
+.ru6-quiz-opts .ru6-opt { text-align: center; justify-items: center; }
+.ru6-quiz-opts .ru6-opt em { font-size: .68rem; font-style: normal; color: var(--ru6-meta); }
+
 /* ---------- chat ---------- */
 .ru6-chat-head {
   display: flex; align-items: center; gap: 9px;
@@ -322,6 +359,26 @@ html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
   flex: none; padding: 5px 8px; border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px;
   font-size: .55rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
 }
+.ru6-voice-toggle {
+  flex: none; min-height: 30px; padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px;
+  background: rgba(255, 255, 255, .14); color: #FFFFFF;
+  font: 800 .6rem/1 var(--font-body, inherit); cursor: pointer;
+}
+.ru6-voice-toggle.on { background: #FFFFFF; color: var(--ru6-deep); }
+.ru6-voiceonly {
+  display: grid; justify-items: center; gap: 8px; margin-top: 12px; padding: 18px;
+  border: 1px solid var(--ru6-line); border-radius: 18px; background: var(--surface);
+  text-align: center;
+}
+.ru6-voiceonly span:last-child { font-size: .74rem; color: var(--ru6-meta); }
+.ru6-bigmike {
+  display: grid; place-items: center; width: 76px; height: 76px;
+  border: 1px solid #FFFFFF; border-radius: 50%; background: var(--ru6); color: #FFFFFF; cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 1px 2px rgba(16, 16, 18, .20);
+}
+.ru6-bigmike svg { width: 32px; height: 32px; }
+.ru6-bigmike.on { background: var(--ru6-deep); }
 .ru6-chat-prep { margin: 0 0 10px 2px; }
 .ru6-chat-prep button {
   display: inline-flex; align-items: center; gap: 4px;
