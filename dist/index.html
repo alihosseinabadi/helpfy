@@ -13518,19 +13518,30 @@ html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
 .ru6-ans b { display: block; font-size: .84rem; }
 .ru6-ans i, .ru6-ans em { color: rgba(255, 255, 255, .82) !important; }
 
-/* ---------- lesson: reading, second grammar point, culture, exercises ---------- */
-.ru6-lesson-nav {
-  display: flex; gap: 6px; margin: 12px 0 14px;
-  overflow-x: auto; padding-bottom: 4px; scrollbar-width: none;
+/* ---------- five-step path ---------- */
+.ru6-steps {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 2px; margin: 14px 2px 16px;
 }
-.ru6-lesson-nav::-webkit-scrollbar { display: none; }
-.ru6-lesson-nav button {
-  flex: none; min-height: 30px; padding: 0 11px;
+.ru6-step { flex: 1; display: grid; justify-items: center; gap: 4px; text-align: center; }
+.ru6-step b {
+  display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%;
+  border: 1px solid var(--ru6-line); background: var(--surface); color: var(--ru6-meta);
+  font-size: .66rem; font-weight: 800;
+}
+.ru6-step i { font-size: .58rem; font-style: normal; font-weight: 700; color: var(--ru6-meta); }
+.ru6-step.now b { background: var(--ru6); border-color: var(--ru6); color: #FFFFFF; }
+.ru6-step.now i { color: var(--ru6); }
+.ru6-step.past b { background: var(--ru6-tint); border-color: var(--ru6); color: var(--ru6); }
+.ru6-topic-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 9px; padding-bottom: 12px; border-bottom: 1px solid var(--ru6-line); }
+.ru6-topic-line .ru6-lab { margin: 0; }
+.ru6-topic-line > b { font-size: 1rem; font-weight: 800; color: var(--ru6); }
+.ru6-topic-change {
+  margin-inline-start: auto; min-height: 30px; padding: 0 11px;
   border: 1px solid var(--ru6-line); border-radius: 999px;
   background: var(--surface); color: var(--ru6);
-  font: 800 .64rem/1 var(--font-body, inherit); cursor: pointer;
+  font: 800 .62rem/1 var(--font-body, inherit); cursor: pointer;
 }
-.ru6-prep-blk { scroll-margin-top: 12px; }
 .ru6-read { position: relative; padding-inline-end: 34px; }
 .ru6-read-tr { display: grid; gap: 2px; margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: var(--ru6-tint); }
 .ru6-read-tr i, .ru6-read-tr em { font-size: .69rem; font-style: normal; line-height: 1.5; }
@@ -13589,6 +13600,7 @@ html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
 }
 .ru6-train-tr { font-size: .82rem; font-style: normal; color: var(--ru6); }
 .ru6-train-en { font-size: .78rem; font-style: normal; color: var(--ru6-meta); }
+.ru6-train-tools { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; }
 .ru6-train-msg { margin: 4px 0 0; font-size: .75rem; font-weight: 700; color: #B23A46; }
 .ru6-say {
   display: inline-flex; align-items: center; gap: 8px; min-height: 46px; margin-top: 6px; padding: 0 18px;
@@ -13628,26 +13640,6 @@ html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
   flex: none; padding: 5px 8px; border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px;
   font-size: .55rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
 }
-.ru6-voice-toggle {
-  flex: none; min-height: 30px; padding: 0 10px;
-  border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px;
-  background: rgba(255, 255, 255, .14); color: #FFFFFF;
-  font: 800 .6rem/1 var(--font-body, inherit); cursor: pointer;
-}
-.ru6-voice-toggle.on { background: #FFFFFF; color: var(--ru6-deep); }
-.ru6-voiceonly {
-  display: grid; justify-items: center; gap: 8px; margin-top: 12px; padding: 18px;
-  border: 1px solid var(--ru6-line); border-radius: 18px; background: var(--surface);
-  text-align: center;
-}
-.ru6-voiceonly span:last-child { font-size: .74rem; color: var(--ru6-meta); }
-.ru6-bigmike {
-  display: grid; place-items: center; width: 76px; height: 76px;
-  border: 1px solid #FFFFFF; border-radius: 50%; background: var(--ru6); color: #FFFFFF; cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 1px 2px rgba(16, 16, 18, .20);
-}
-.ru6-bigmike svg { width: 32px; height: 32px; }
-.ru6-bigmike.on { background: var(--ru6-deep); }
 .ru6-chat-prep { margin: 0 0 10px 2px; }
 .ru6-chat-prep button {
   display: inline-flex; align-items: center; gap: 4px;
@@ -13780,7 +13772,7 @@ html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
 }
 
 </style>
-<meta name="helpfy-build" content="2026-12-15T15:39:47.753Z" />
+<meta name="helpfy-build" content="2026-12-15T16:56:16.774Z" />
 </head>
 <body>
 
@@ -24015,7 +24007,10 @@ ensureRates();
       correct: "Correct.", wrong: "Not quite — try again.",
       practiceWords: "Practice words", learned: "Learned", know: "I know it", next: "Next",
       quiz: "Quiz", learnMode: "Learn", sayWord: "Say it", goChat: "Go to chat",
-      ruOnly: "Russian only", voice: "Voice", voiceHint: "Tap the mic and speak Russian"
+      ruOnly: "Russian only", voice: "Voice", voiceHint: "Tap the mic and speak Russian",
+      s1: "Card", s2: "Match", s3: "Lesson", s4: "Words", s5: "Talk",
+      changeTopic: "Change topic", toWords: "Practice 10 words", againWord: "Again",
+      wordStep: "10 words before you talk", topicWord: "Topic words", startLesson: "Start lesson"
     },
     ru: {
       kicker: "Русский · практика", title: "Говори по-русски.",
@@ -24052,7 +24047,10 @@ ensureRates();
       correct: "Верно.", wrong: "Не совсем — попробуйте снова.",
       practiceWords: "Практика слов", learned: "Выучено", know: "Знаю", next: "Дальше",
       quiz: "Тест", learnMode: "Учить", sayWord: "Скажи", goChat: "В чат",
-      ruOnly: "Только русский", voice: "Голос", voiceHint: "Нажми микрофон и говори по-русски"
+      ruOnly: "Только русский", voice: "Голос", voiceHint: "Нажми микрофон и говори по-русски",
+      s1: "Карточка", s2: "Пара", s3: "Урок", s4: "Слова", s5: "Разговор",
+      changeTopic: "Сменить тему", toWords: "Повторить 10 слов", againWord: "Ещё раз",
+      wordStep: "10 слов перед разговором", topicWord: "Слова по теме", startLesson: "Начать урок"
     },
     fa: {
       kicker: "روسی · تمرین", title: "روسی حرف بزن.",
@@ -24089,7 +24087,10 @@ ensureRates();
       correct: "درست است.", wrong: "نه کاملاً — دوباره تلاش کنید.",
       practiceWords: "تمرین واژهها", learned: "یاد گرفته شده", know: "می دانم", next: "بعدی",
       quiz: "آزمون", learnMode: "یادگیری", sayWord: "بگو", goChat: "به چت",
-      ruOnly: "فقط روسی", voice: "صوتی", voiceHint: "روی میکروفن بزن و روسی صحبت کن"
+      ruOnly: "فقط روسی", voice: "صوتی", voiceHint: "روی میکروفن بزن و روسی صحبت کن",
+      s1: "کارت", s2: "همخوانی", s3: "درس", s4: "واژهها", s5: "گفتگو",
+      changeTopic: "تغییر موضوع", toWords: "تمرین ۱۰ واژه", againWord: "دوباره",
+      wordStep: "۱۰ واژه پیش از گفتگو", topicWord: "واژههای موضوع", startLesson: "شروع درس"
     }
   };
 
@@ -24361,17 +24362,25 @@ ensureRates();
   let overlay = null;         // {type:'match', id}
   let revealed = false;
   let lessonTr = false;
+  let showTopics = false;
   let taskAnswers = {};
-  let trainMode = "learn";
   let trainPid = null;
   let trainMsg = "";
-  let voiceOnly = false;
   let skipped = {};
   const learnedCount = () => Object.keys(S.learned).filter((k) => S.learned[k]).length;
-  const learnedSet = () => WORD_BANK.slice(0, S.trainN).filter((x) => S.learned[x.ru]).length;
-  const isTrained = () => learnedSet() >= S.trainN;
+  /* training is always ten words from the current topic, then general words */
+  const trainingWords = () => {
+    const pid = chatId || trainPid;
+    const topic = (pid && S.chats[pid] && S.chats[pid].topic) || "intro";
+    const pk = PACKS[topic] || PACKS.intro, ls = LESSONS[topic] || {};
+    const own = pk.words.concat(ls.words2 || []);
+    const rest = WORD_BANK.filter((x) => own.indexOf(x) < 0);
+    return own.concat(rest).slice(0, 10);
+  };
+  const learnedSet = () => trainingWords().filter((x) => S.learned[x.ru]).length;
+  const isTrained = () => learnedSet() >= 10;
   const nextWord = () => {
-    const bank = WORD_BANK.slice(0, S.trainN);
+    const bank = trainingWords();
     return bank.find((x) => !S.learned[x.ru] && !skipped[x.ru]) || bank.find((x) => !S.learned[x.ru]) || bank[0];
   };
 
@@ -24407,7 +24416,6 @@ ensureRates();
           else { trainMsg = target.ru; render(true); }
           return;
         }
-        if (voiceOnly && view === "chat") { send(txt); return; }
         const input = document.getElementById("ru6-in");
         if (input) { input.value = txt; input.focus(); }
       };
@@ -24576,68 +24584,57 @@ ensureRates();
     }).join("");
     return `<button type="button" class="ru6-back ru6-back-top" data-ru6="back-chat" aria-label="${escv(t("back"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="ru6-card ru6-prep">
-      <div class="ru6-prep-h"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("lesson"))} · ${escv(t("prep"))}</b></div>
-      <div class="ru6-prep-topic"><span class="ru6-lab">${escv(t("topicToday"))}</span><b>${escv(topicName(chat.topic))}</b>
-        <div class="ru6-chips ru6-chips-sm">${TOPICS.map((k) => `<button type="button" class="ru6-chip${k === chat.topic ? " on" : ""}" data-ru6="topic" data-topic="${k}">${escv(topicName(k))}</button>`).join("")}</div>
+      <div class="ru6-prep-h"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("lesson"))}</b></div>
+      <div class="ru6-topic-line"><span class="ru6-lab">${escv(t("topicToday"))}</span><b>${escv(topicName(chat.topic))}</b>
+        <button type="button" class="ru6-topic-change" data-ru6="topic-toggle">${escv(t("changeTopic"))}</button>
       </div>
-      <div class="ru6-lesson-nav">${[["read", t("read")], ["words", t("words")], ["gram", t("grammar")], ["phrase", t("phrase")], ["culture", t("culture")], ["tasks", t("tasks")]].map(([k, label]) => `<button type="button" data-ru6="jump" data-sec="${k}">${escv(label)}</button>`).join("")}</div>
-      <div class="ru6-prep-blk" id="ru6-sec-read"><span class="ru6-lab">${escv(t("read"))}</span>
+      ${showTopics ? `<div class="ru6-chips ru6-chips-sm">${TOPICS.map((k) => `<button type="button" class="ru6-chip${k === chat.topic ? " on" : ""}" data-ru6="topic" data-topic="${k}">${escv(topicName(k))}</button>`).join("")}</div>` : ""}
+      <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("read"))}</span>
         <p class="ru6-read">${escv(ls.read.ru)}${TTS ? `<button type="button" class="ru6-speak ru6-speak-inline" data-ru6="speak" data-text="${escv(ls.read.ru)}" aria-label="${escv(t("listen"))}">${speakerIcon}</button>` : ""}</p>
-        ${tr ? `<div class="ru6-read-tr"><i>${escv(ls.read.tr)}</i><em>${escv(ls.read.en)}</em></div>` : ""}
+        ${tr ? `<div class="ru6-read-tr"><em>${escv(ls.read.en)}</em></div>` : ""}
         <button type="button" class="ru6-tr-toggle" data-ru6="tr-toggle">${escv(tr ? t("hideTr") : t("showTr"))}</button>
       </div>
-      <div class="ru6-prep-blk" id="ru6-sec-words"><span class="ru6-lab">${escv(t("words"))}</span><div class="ru6-words">${words}</div></div>
-      <div class="ru6-prep-blk" id="ru6-sec-gram"><span class="ru6-lab">${escv(t("grammar"))}</span><p>${escv(pack.gram.ru)}</p>${tr ? `<i>${escv(pack.gram.tr)}</i>` : ""}<em>${escv(pack.gram.en)}</em>
-        <div class="ru6-gram2"><b>${escv(ls.gram2.ru)}</b>${tr ? `<i>${escv(ls.gram2.tr)}</i>` : ""}<em>${escv(ls.gram2.en)}</em></div>
+      <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("words"))}</span><div class="ru6-words">${words}</div></div>
+      <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("grammar"))}</span><p>${escv(pack.gram.ru)}</p>
+        <div class="ru6-gram2"><b>${escv(ls.gram2.ru)}</b></div>
+        ${tr ? `<em>${escv(pack.gram.en)} ${escv(ls.gram2.en)}</em>` : ""}
       </div>
-      <div class="ru6-prep-blk" id="ru6-sec-phrase"><span class="ru6-lab">${escv(t("phrase"))}</span><b class="ru6-phrase">${escv(pack.phrase.ru)}</b>${tr ? `<i>${escv(pack.phrase.tr)}</i>` : ""}<em>${escv(pack.phrase.en)}</em>${TTS ? `<button type="button" class="ru6-speak ru6-speak-inline" data-ru6="speak" data-text="${escv(pack.phrase.ru)}" aria-label="${escv(t("listen"))}">${speakerIcon}</button>` : ""}</div>
-      <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("drill"))}</span><p>${escv(pack.drill.q.ru)}</p><em>${escv(pack.drill.q.en)}</em>
-        ${revealed ? `<div class="ru6-ans"><b>${escv(pack.drill.a.ru)}</b>${tr ? `<i>${escv(pack.drill.a.tr)}</i>` : ""}<em>${escv(pack.drill.a.en)}</em></div>` : `<button type="button" class="ru6-reveal" data-ru6="reveal">${escv(t("reveal"))}</button>`}
-      </div>
-      <div class="ru6-prep-blk" id="ru6-sec-culture"><span class="ru6-lab">${escv(t("culture"))}</span><p>${escv(ls.culture.ru)}</p>${tr ? `<i>${escv(ls.culture.tr)}</i>` : ""}<em>${escv(ls.culture.en)}</em></div>
-      <div class="ru6-prep-blk" id="ru6-sec-tasks"><span class="ru6-lab">${escv(t("tasks"))}</span>${tasks}</div>
-      <button type="button" class="ru6-cta" data-ru6="begin">${escv(t("practiceWords"))}</button>
+      <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("culture"))}</span><p>${escv(ls.culture.ru)}</p>${tr ? `<em>${escv(ls.culture.en)}</em>` : ""}</div>
+      <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("tasks"))}</span>${tasks}</div>
+      <button type="button" class="ru6-cta" data-ru6="begin">${escv(t("toWords"))}</button>
     </div>`;
   }
 
   /* ---------- word training: the gate before chat ---------- */
   function trainView() {
     if (!trainPid || !partner(trainPid)) trainPid = Object.keys(S.matches).filter((id) => partner(id))[0] || null;
-    const n = Number(S.trainN) || 10;
-    const bank = WORD_BANK.slice(0, n);
-    const done = learnedSet(), pct = Math.max(0, Math.min(100, Math.round(done / n * 100)));
+    const done = learnedSet(), pct = Math.max(0, Math.min(100, Math.round(done / 10 * 100)));
     const wd = nextWord();
-    const sizes = [10, 25, 50, 100].map((k) => `<button type="button" class="ru6-chip${k === n ? " on" : ""}" data-ru6="set-n" data-n="${k}">${k}</button>`).join("");
-    let body;
-    if (done >= n) {
-      body = `<div class="ru6-train-done"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("wrap"))}</b>
-        <p>${escv(t("learned"))}: ${done} / ${n}</p>
-        <button type="button" class="ru6-cta" data-ru6="to-chat">${escv(t("goChat"))}</button></div>`;
-    } else if (trainMode === "quiz") {
-      const idx = Math.max(0, bank.indexOf(wd));
-      const opts = [wd, bank[(idx + 1) % bank.length], bank[(idx + 2) % bank.length]]
-        .map((x) => `<button type="button" class="ru6-opt" data-ru6="quiz" data-word="${escv(x.ru)}"><b>${escv(x.ru)}</b><em>${escv(x.en)}</em></button>`).join("");
-      body = `<div class="ru6-train-card"><span class="ru6-lab">${escv(t("quiz"))}</span><b class="ru6-bigword">${escv(wd.ru)}</b>
-        ${TTS ? `<button type="button" class="ru6-speak ru6-speak-inline" data-ru6="speak" data-text="${escv(wd.ru)}" aria-label="${escv(t("listen"))}">${speakerIcon}</button>` : ""}
-        <div class="ru6-opts ru6-quiz-opts">${opts}</div>${trainMsg ? `<p class="ru6-train-msg">${escv(trainMsg)}</p>` : ""}</div>`;
-    } else {
-      body = `<div class="ru6-train-card"><span class="ru6-lab">${escv(t("learnMode"))}</span><b class="ru6-bigword">${escv(wd.ru)}</b>
-        <i class="ru6-train-tr">${escv(wd.tr)}</i><em class="ru6-train-en">${escv(wd.en)}</em>
-        ${TTS ? `<button type="button" class="ru6-speak ru6-speak-inline" data-ru6="speak" data-text="${escv(wd.ru)}" aria-label="${escv(t("listen"))}">${speakerIcon}</button>` : ""}
-        ${SR ? `<button type="button" class="ru6-say" data-ru6="say-word">${micIcon}${escv(t("sayWord"))}</button>` : ""}
-        ${trainMsg ? `<p class="ru6-train-msg">${escv(trainMsg)}</p>` : ""}
-        <div class="ru6-train-actions"><button type="button" class="ru6-cta" data-ru6="know">${escv(t("know"))}</button>
-        <button type="button" class="ru6-text-btn2" data-ru6="skip-word">${escv(t("next"))}</button></div></div>`;
-    }
+    const pid = chatId || trainPid;
+    const topic = (pid && S.chats[pid] && S.chats[pid].topic) || "intro";
+    const body = done >= 10
+      ? `<div class="ru6-train-done"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("wrap"))}</b>
+           <p>${escv(t("learned"))}: 10 / 10</p>
+           <button type="button" class="ru6-cta" data-ru6="to-chat">${escv(t("goChat"))}</button></div>`
+      : `<div class="ru6-train-card"><span class="ru6-lab">${escv(t("topicWord"))} · ${escv(topicName(topic))}</span>
+           <b class="ru6-bigword">${escv(wd.ru)}</b>
+           ${showTr() ? `<i class="ru6-train-tr">${escv(wd.tr)}</i><em class="ru6-train-en">${escv(wd.en)}</em>` : ""}
+           <div class="ru6-train-tools">
+             ${TTS ? `<button type="button" class="ru6-speak" data-ru6="speak" data-text="${escv(wd.ru)}" aria-label="${escv(t("listen"))}">${speakerIcon}</button>` : ""}
+             ${SR ? `<button type="button" class="ru6-say" data-ru6="say-word">${micIcon}${escv(t("sayWord"))}</button>` : ""}
+           </div>
+           ${trainMsg ? `<p class="ru6-train-msg">${escv(trainMsg)}</p>` : ""}
+           <div class="ru6-train-actions">
+             <button type="button" class="ru6-cta" data-ru6="know">${escv(t("know"))}</button>
+             <button type="button" class="ru6-text-btn2" data-ru6="skip-word">${escv(t("againWord"))}</button>
+           </div></div>`;
     return `<button type="button" class="ru6-back ru6-back-top" data-ru6="back-prep" aria-label="${escv(t("back"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="ru6-card ru6-train">
-        <div class="ru6-prep-h"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("practiceWords"))}</b></div>
-        <div class="ru6-fld"><span class="ru6-lab">${escv(t("learned"))}</span><div class="ru6-chips">${sizes}</div></div>
+        <div class="ru6-prep-h"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("wordStep"))}</b></div>
         <div class="ru6-progress"><span style="width:${pct}%"></span></div>
-        <p class="ru6-progress-lab">${done} / ${n}</p>
-        <div class="ru6-chips ru6-mode"><button type="button" class="ru6-chip${trainMode === "learn" ? " on" : ""}" data-ru6="mode" data-mode="learn">${escv(t("learnMode"))}</button><button type="button" class="ru6-chip${trainMode === "quiz" ? " on" : ""}" data-ru6="mode" data-mode="quiz">${escv(t("quiz"))}</button></div>
+        <p class="ru6-progress-lab">${done} / 10</p>
         ${body}
-        <p class="ru6-note">${escv(t("ruOnly"))} · ${escv(t("voiceHint"))}</p>
+        <p class="ru6-note">${escv(t("ruOnly"))}</p>
       </div>`;
   }
 
@@ -24659,16 +24656,13 @@ ensureRates();
       <span class="ru6-chat-av">${av(p.name, p.tone, p.shape, "stk-h")}</span>
       <span class="ru6-chat-id"><b>${escv(p.name)}</b><i>${escv(LV[p.lv] + " · " + topicName(chat.topic))}</i></span>
       <span class="ru6-live">${escv(t("ruOnly"))}</span>
-      <button type="button" class="ru6-voice-toggle${voiceOnly ? " on" : ""}" data-ru6="voice-toggle" aria-pressed="${voiceOnly}">${escv(t("voice"))}</button>
     </div>`;
     const wrap = chat.done ? `<div class="ru6-wrap"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("wrap"))}</b><p>${escv(pack.gram.ru)}</p><div class="ru6-topicrow">${pack.words.slice(0, 3).map((x) => `<span class="ru6-tchip">${escv(x.ru)}</span>`).join("")}</div><button type="button" class="ru6-cta" data-ru6="next-topic">${escv(t("nextTopic"))}</button></div>` : "";
     return `${head}
       <div class="ru6-chat-prep"><button type="button" data-ru6="prep-toggle">${escv(t("prep"))}<span aria-hidden="true">›</span></button></div>
       <div class="ru6-thread" id="ru6-thread">${chat.msgs.map(msgRow).join("")}${wrap}</div>
       <div class="ru6-suggest"><span class="ru6-lab">${escv(t("hint"))}</span><button type="button" class="ru6-sug" data-ru6="suggest">${escv(suggest.ru)}</button></div>
-      ${voiceOnly
-        ? `<div class="ru6-voiceonly">${SR ? `<button type="button" class="ru6-bigmike" data-ru6="dictate" aria-label="${escv(t("dictate"))}">${micIcon}</button>` : `<span class="ru6-silver" aria-hidden="true">H</span>`}<span>${escv(t("voiceHint"))}</span></div>`
-        : `<div class="ru6-compose">${SR ? `<button type="button" class="ru6-dictate" data-ru6="dictate" aria-label="${escv(t("dictate"))}">${micIcon}</button>` : ""}<input id="ru6-in" maxlength="240" autocomplete="off" placeholder="${escv(t("typeRu"))}" /><button type="button" data-ru6="send" aria-label="${escv(t("send"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-4.5 8L20 20 4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 12H4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>`}`;
+      <div class="ru6-compose">${SR ? `<button type="button" class="ru6-dictate" data-ru6="dictate" aria-label="${escv(t("dictate"))}">${micIcon}</button>` : ""}<input id="ru6-in" maxlength="240" autocomplete="off" placeholder="${escv(t("typeRu"))}" /><button type="button" data-ru6="send" aria-label="${escv(t("send"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-4.5 8L20 20 4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 12H4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>`;
   }
 
   /* ---------- match overlay ---------- */
@@ -24678,13 +24672,23 @@ ensureRates();
     return `<div class="ru6-ovl"><div class="ru6-ovl-card">
       <span class="ru6-ovl-avs"><span>${av("me", "lilac", 2, "stk-o")}</span><span>${av(p.name, p.tone, p.shape, "stk-o")}</span></span>
       <b>${escv(t("match"))}</b><p>${escv(t("matchSub", { n: p.name }))}</p>
-      <button type="button" class="ru6-cta" data-ru6="ovl-start">${escv(t("start"))}</button>
+      <button type="button" class="ru6-cta" data-ru6="ovl-start">${escv(t("startLesson"))}</button>
       <button type="button" class="ru6-text-btn" data-ru6="ovl-later">${escv(t("later"))}</button>
     </div></div>`;
   }
 
+  /* ---------- one visible path: Card -> Match -> Lesson -> Words -> Talk ---------- */
+  function stepsView() {
+    const at = { setup: 0, feed: 1, prep: 2, train: 3, chat: 4 }[view] || 0;
+    const names = [t("s1"), t("s2"), t("s3"), t("s4"), t("s5")];
+    return `<div class="ru6-steps" aria-label="Study path">${names.map((n, i) =>
+      `<span class="ru6-step${i === at ? " now" : ""}${i < at ? " past" : ""}"><b>${i < at ? "✓" : i + 1}</b><i>${escv(n)}</i></span>`).join("")}</div>`;
+  }
+
   /* ---------- render ---------- */
+  let lastView = null;
   function render(keepFocus) {
+    if (lastView !== view) { lastView = view; window.scrollTo({ top: 0, behavior: "auto" }); }
     paintChrome();
     let body;
     if (view === "setup") body = setupView();
@@ -24692,7 +24696,7 @@ ensureRates();
     else if (view === "prep") body = prepView(S.chats[chatId] || { topic: "intro" }, chatId);
     else if (view === "train") body = trainView();
     else body = deckView();
-    root.innerHTML = `<div class="ru6">${body}${overlay ? matchOverlay() : ""}</div>`;
+    root.innerHTML = `<div class="ru6">${stepsView()}${body}${overlay ? matchOverlay() : ""}</div>`;
     if (view === "chat" && keepFocus) {
       const input = document.getElementById("ru6-in");
       if (input) { input.focus(); const th = document.getElementById("ru6-thread"); if (th) th.scrollTop = th.scrollHeight; }
@@ -24824,8 +24828,7 @@ ensureRates();
       case "prep-toggle": view = "prep"; render(); break;
       case "begin": trainPid = chatId; trainMsg = ""; view = "train"; render(); break;
       case "back-prep": view = "prep"; render(); break;
-      case "set-n": S.trainN = Number(b.dataset.n) || 10; skipped = {}; trainMsg = ""; save(); render(); break;
-      case "mode": trainMode = b.dataset.mode || "learn"; trainMsg = ""; render(); break;
+      case "topic-toggle": showTopics = !showTopics; render(); break;
       case "know": {
         const wd = nextWord();
         if (wd) { S.learned[wd.ru] = true; delete skipped[wd.ru]; save(); }
@@ -24836,18 +24839,12 @@ ensureRates();
         if (wd) skipped[wd.ru] = true;
         trainMsg = ""; render(); break;
       }
-      case "quiz": {
-        const wd = nextWord();
-        if (wd && b.dataset.word === wd.ru) { S.learned[wd.ru] = true; trainMsg = ""; save(); }
-        else trainMsg = "Ещё раз. Слушай и повторяй.";
-        render(); break;
-      }
       case "say-word": dictate(); break;
       case "to-chat": {
         if (trainPid && isTrained()) startChat(trainPid, S.chats[trainPid] ? S.chats[trainPid].topic : null);
         break;
       }
-      case "voice-toggle": voiceOnly = !voiceOnly; render(true); break;
+
       case "reveal": revealed = true; render(true); break;
       case "tr-toggle": lessonTr = !lessonTr; render(true); break;
       case "jump": {
@@ -24865,8 +24862,7 @@ ensureRates();
       case "suggest": {
         const input = document.getElementById("ru6-in");
         const txt = ((b.childNodes[0] && b.childNodes[0].textContent) || b.textContent).trim();
-        if (voiceOnly && chatId) send(txt);
-        else if (input && chatId) { input.value = txt; input.focus(); }
+        if (input && chatId) { input.value = txt; input.focus(); }
         break;
       }
       case "speak": speak(b.dataset.text || ""); break;

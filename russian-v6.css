@@ -249,19 +249,30 @@ html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
 .ru6-ans b { display: block; font-size: .84rem; }
 .ru6-ans i, .ru6-ans em { color: rgba(255, 255, 255, .82) !important; }
 
-/* ---------- lesson: reading, second grammar point, culture, exercises ---------- */
-.ru6-lesson-nav {
-  display: flex; gap: 6px; margin: 12px 0 14px;
-  overflow-x: auto; padding-bottom: 4px; scrollbar-width: none;
+/* ---------- five-step path ---------- */
+.ru6-steps {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 2px; margin: 14px 2px 16px;
 }
-.ru6-lesson-nav::-webkit-scrollbar { display: none; }
-.ru6-lesson-nav button {
-  flex: none; min-height: 30px; padding: 0 11px;
+.ru6-step { flex: 1; display: grid; justify-items: center; gap: 4px; text-align: center; }
+.ru6-step b {
+  display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%;
+  border: 1px solid var(--ru6-line); background: var(--surface); color: var(--ru6-meta);
+  font-size: .66rem; font-weight: 800;
+}
+.ru6-step i { font-size: .58rem; font-style: normal; font-weight: 700; color: var(--ru6-meta); }
+.ru6-step.now b { background: var(--ru6); border-color: var(--ru6); color: #FFFFFF; }
+.ru6-step.now i { color: var(--ru6); }
+.ru6-step.past b { background: var(--ru6-tint); border-color: var(--ru6); color: var(--ru6); }
+.ru6-topic-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 9px; padding-bottom: 12px; border-bottom: 1px solid var(--ru6-line); }
+.ru6-topic-line .ru6-lab { margin: 0; }
+.ru6-topic-line > b { font-size: 1rem; font-weight: 800; color: var(--ru6); }
+.ru6-topic-change {
+  margin-inline-start: auto; min-height: 30px; padding: 0 11px;
   border: 1px solid var(--ru6-line); border-radius: 999px;
   background: var(--surface); color: var(--ru6);
-  font: 800 .64rem/1 var(--font-body, inherit); cursor: pointer;
+  font: 800 .62rem/1 var(--font-body, inherit); cursor: pointer;
 }
-.ru6-prep-blk { scroll-margin-top: 12px; }
 .ru6-read { position: relative; padding-inline-end: 34px; }
 .ru6-read-tr { display: grid; gap: 2px; margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: var(--ru6-tint); }
 .ru6-read-tr i, .ru6-read-tr em { font-size: .69rem; font-style: normal; line-height: 1.5; }
@@ -320,6 +331,7 @@ html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
 }
 .ru6-train-tr { font-size: .82rem; font-style: normal; color: var(--ru6); }
 .ru6-train-en { font-size: .78rem; font-style: normal; color: var(--ru6-meta); }
+.ru6-train-tools { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; }
 .ru6-train-msg { margin: 4px 0 0; font-size: .75rem; font-weight: 700; color: #B23A46; }
 .ru6-say {
   display: inline-flex; align-items: center; gap: 8px; min-height: 46px; margin-top: 6px; padding: 0 18px;
@@ -359,26 +371,6 @@ html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
   flex: none; padding: 5px 8px; border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px;
   font-size: .55rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
 }
-.ru6-voice-toggle {
-  flex: none; min-height: 30px; padding: 0 10px;
-  border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px;
-  background: rgba(255, 255, 255, .14); color: #FFFFFF;
-  font: 800 .6rem/1 var(--font-body, inherit); cursor: pointer;
-}
-.ru6-voice-toggle.on { background: #FFFFFF; color: var(--ru6-deep); }
-.ru6-voiceonly {
-  display: grid; justify-items: center; gap: 8px; margin-top: 12px; padding: 18px;
-  border: 1px solid var(--ru6-line); border-radius: 18px; background: var(--surface);
-  text-align: center;
-}
-.ru6-voiceonly span:last-child { font-size: .74rem; color: var(--ru6-meta); }
-.ru6-bigmike {
-  display: grid; place-items: center; width: 76px; height: 76px;
-  border: 1px solid #FFFFFF; border-radius: 50%; background: var(--ru6); color: #FFFFFF; cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 1px 2px rgba(16, 16, 18, .20);
-}
-.ru6-bigmike svg { width: 32px; height: 32px; }
-.ru6-bigmike.on { background: var(--ru6-deep); }
 .ru6-chat-prep { margin: 0 0 10px 2px; }
 .ru6-chat-prep button {
   display: inline-flex; align-items: center; gap: 4px;
