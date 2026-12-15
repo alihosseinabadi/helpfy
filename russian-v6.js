@@ -52,7 +52,8 @@
       tipShort: "A little longer — use one of today's words.",
       wrap: "Nicely done", wrapSub: "You practised", nextTopic: "Next topic",
       saved: "Saved on this device", practice: "practice", speaking: "Speaking now",
-      tutSub: "Ask about Russian grammar, words and phrases.", tutPh: "Ask about Russian…"
+      tutSub: "Ask about Russian grammar, words and phrases.", tutPh: "Ask about Russian…",
+      listen: "Listen", dictate: "Speak", dictating: "Listening…"
     },
     ru: {
       kicker: "Русский · практика", title: "Говори по-русски.",
@@ -82,7 +83,8 @@
       tipShort: "Чуть длиннее — используй слово из заметки.",
       wrap: "Отлично", wrapSub: "Ты потренировал", nextTopic: "Другая тема",
       saved: "Сохранено на устройстве", practice: "практика", speaking: "Разговор",
-      tutSub: "Спроси о грамматике, словах и фразах.", tutPh: "Спроси о русском…"
+      tutSub: "Спроси о грамматике, словах и фразах.", tutPh: "Спроси о русском…",
+      listen: "Послушать", dictate: "Говорить", dictating: "Слушаю…"
     },
     fa: {
       kicker: "روسی · تمرین", title: "روسی حرف بزن.",
@@ -112,7 +114,8 @@
       tipShort: "کمی طولانیتر — از واژههای امروز استفاده کن.",
       wrap: "خوب شد", wrapSub: "تمرین کردی", nextTopic: "موضوع بعدی",
       saved: "روی دستگاه ذخیره شد", practice: "تمرین", speaking: "در حال صحبت",
-      tutSub: "درباره دستور، واژهها و جملهها بپرس.", tutPh: "درباره روسی بپرس…"
+      tutSub: "درباره دستور، واژهها و جملهها بپرس.", tutPh: "درباره روسی بپرس…",
+      listen: "گوش دهید", dictate: "صحبت کنید", dictating: "در حال گوش دادن…"
     }
   };
 
@@ -218,6 +221,42 @@
   let chatId = null;
   let overlay = null;         // {type:'match', id}
   let revealed = false;
+
+  /* speech: listen to Russian, and dictate a reply. Both are optional —
+     if the WebView has no speech engine, the buttons simply do not appear. */
+  const TTS = typeof window.speechSynthesis === "object" && typeof window.SpeechSynthesisUtterance === "function";
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  let rec = null, dictating = false;
+  const speakerIcon = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9.5h3.5L13 5v14l-4.5-4.5H5v-5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  const micIcon = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  function speak(text) {
+    if (!TTS || !text) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new window.SpeechSynthesisUtterance(text);
+      u.lang = "ru-RU"; u.rate = .92; u.pitch = 1;
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+  function dictate() {
+    if (!SR) return;
+    if (dictating) { if (rec) { try { rec.stop(); } catch (_) {} } return; }
+    try {
+      rec = new SR();
+      rec.lang = "ru-RU"; rec.continuous = false; rec.interimResults = false;
+      rec.onresult = (e) => {
+        const txt = e.results && e.results[0] && e.results[0][0] ? e.results[0][0].transcript : "";
+        const input = document.getElementById("ru6-in");
+        if (input && txt) { input.value = txt; input.focus(); }
+      };
+      rec.onend = () => { dictating = false; const b = root.querySelector('[data-ru6="dictate"]'); if (b) { b.classList.remove("on"); b.setAttribute("aria-label", t("dictate")); } };
+      rec.onerror = () => { dictating = false; const b = root.querySelector('[data-ru6="dictate"]'); if (b) b.classList.remove("on"); };
+      dictating = true;
+      const b = root.querySelector('[data-ru6="dictate"]');
+      if (b) { b.classList.add("on"); b.setAttribute("aria-label", t("dictating")); }
+      rec.start();
+    } catch (_) { dictating = false; }
+  }
 
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} }
   function t(k, vars) {
@@ -330,7 +369,7 @@
             <span class="ru6-lab">${escv(t("wants"))}</span>
             <div class="ru6-topicrow">${topicChips(p.topics)}</div>
             <span class="ru6-lab ru6-lab2">${escv(t("voice"))}</span>
-            <div class="ru6-voice"><span class="ru6-voice-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><b>${escv(p.line.ru)}</b>${showTr() ? `<i>${escv(p.line.tr)}</i><i>${escv(p.line.en)}</i>` : ""}</div>
+            <div class="ru6-voice"><span class="ru6-voice-ic" aria-hidden="true">${micIcon}</span><b>${escv(p.line.ru)}</b>${showTr() ? `<i>${escv(p.line.tr)}</i><i>${escv(p.line.en)}</i>` : ""}${TTS ? `<button type="button" class="ru6-speak" data-ru6="speak" data-text="${escv(p.line.ru)}" aria-label="${escv(t("listen"))}">${speakerIcon}</button>` : ""}</div>
           </div>
           <div class="ru6-actions">
             <button type="button" class="ru6-pass" data-ru6="pass" aria-label="${escv(t("pass"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
@@ -363,7 +402,7 @@
       </div>
       <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("grammar"))}</span><p>${escv(pack.gram.ru)}</p>${showTr() ? `<i>${escv(pack.gram.tr)}</i>` : ""}<em>${escv(pack.gram.en)}</em></div>
       <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("words"))}</span><div class="ru6-words">${words}</div></div>
-      <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("phrase"))}</span><b class="ru6-phrase">${escv(pack.phrase.ru)}</b>${showTr() ? `<i>${escv(pack.phrase.tr)}</i>` : ""}<em>${escv(pack.phrase.en)}</em></div>
+      <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("phrase"))}</span><b class="ru6-phrase">${escv(pack.phrase.ru)}</b>${showTr() ? `<i>${escv(pack.phrase.tr)}</i>` : ""}<em>${escv(pack.phrase.en)}</em>${TTS ? `<button type="button" class="ru6-speak ru6-speak-inline" data-ru6="speak" data-text="${escv(pack.phrase.ru)}" aria-label="${escv(t("listen"))}">${speakerIcon}</button>` : ""}</div>
       <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("drill"))}</span><p>${escv(pack.drill.q.ru)}</p><em>${escv(pack.drill.q.en)}</em>
         ${revealed ? `<div class="ru6-ans"><b>${escv(pack.drill.a.ru)}</b>${showTr() ? `<i>${escv(pack.drill.a.tr)}</i>` : ""}<em>${escv(pack.drill.a.en)}</em></div>` : `<button type="button" class="ru6-reveal" data-ru6="reveal">${escv(t("reveal"))}</button>`}
       </div>
@@ -375,7 +414,7 @@
   function msgRow(m) {
     if (m.who === "me") return `<div class="ru6-msg ru6-msg-me"><b>${escv(m.text)}</b></div>`;
     return `<div class="ru6-msg ru6-msg-p"><span class="ru6-msg-av">${av(m.name || "partner", m.tone || "graphite", m.shape || 0, "stk-c")}</span>
-      <span class="ru6-msg-body"><b>${escv(m.text)}</b>${showTr() && m.tr ? `<i>${escv(m.tr)}</i>` : ""}${m.en ? `<em>${escv(m.en)}</em>` : ""}</span></div>`;
+      <span class="ru6-msg-body"><b>${escv(m.text)}</b>${showTr() && m.tr ? `<i>${escv(m.tr)}</i>` : ""}${m.en ? `<em>${escv(m.en)}</em>` : ""}${TTS && m.text ? `<button type="button" class="ru6-speak ru6-speak-msg" data-ru6="speak" data-text="${escv(m.text)}" aria-label="${escv(t("listen"))}">${speakerIcon}</button>` : ""}</span></div>`;
   }
   function chatView(pid) {
     const p = partner(pid);
@@ -395,7 +434,7 @@
       <div class="ru6-chat-prep"><button type="button" data-ru6="prep-toggle">${escv(t("prep"))}<span aria-hidden="true">›</span></button></div>
       <div class="ru6-thread" id="ru6-thread">${chat.msgs.map(msgRow).join("")}${wrap}</div>
       <div class="ru6-suggest"><span class="ru6-lab">${escv(t("hint"))}</span><button type="button" class="ru6-sug" data-ru6="suggest">${escv(suggest.ru)}${showTr() ? `<i>${escv(suggest.tr)}</i>` : ""}</button></div>
-      <div class="ru6-compose"><input id="ru6-in" maxlength="240" autocomplete="off" placeholder="${escv(t("typeRu"))}" /><button type="button" data-ru6="send" aria-label="${escv(t("send"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-4.5 8L20 20 4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 12H4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>`;
+      <div class="ru6-compose">${SR ? `<button type="button" class="ru6-dictate" data-ru6="dictate" aria-label="${escv(t("dictate"))}">${micIcon}</button>` : ""}<input id="ru6-in" maxlength="240" autocomplete="off" placeholder="${escv(t("typeRu"))}" /><button type="button" data-ru6="send" aria-label="${escv(t("send"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-4.5 8L20 20 4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 12H4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>`;
   }
 
   /* ---------- match overlay ---------- */
@@ -442,7 +481,7 @@
     const p = partner(pid);
     const ch = S.chats[pid];
     if (!p || !ch) return;
-    ch.msgs.push(pmsg(p, textObj.ru, { tr: showTr() ? textObj.tr : "", en: textObj.en }));
+    ch.msgs.push(pmsg(p, textObj, { tr: showTr() ? textObj.tr : "" }));
     save(); render(true);
   }
   function send() {
@@ -542,6 +581,8 @@
         if (input && chatId) { input.value = txt; input.focus(); }
         break;
       }
+      case "speak": speak(b.dataset.text || ""); break;
+      case "dictate": dictate(); break;
       case "send": send(); break;
       case "next-topic": {
         const pid = chatId;

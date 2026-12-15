@@ -358,6 +358,27 @@ html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
   font: 700 .75rem/1 var(--font-body, inherit); cursor: pointer;
 }
 
+/* ---------- listen + dictate ---------- */
+.ru6-voice { position: relative; }
+.ru6-speak {
+  display: grid; place-items: center; flex: none;
+  width: 30px; height: 30px; border: 1px solid var(--ru6-line); border-radius: 50%;
+  background: var(--surface); color: var(--ru6); cursor: pointer;
+  box-shadow: 0 1px 2px rgba(16, 16, 18, .08);
+}
+.ru6-speak svg { width: 16px; height: 16px; }
+.ru6-speak:active { transform: scale(.94); }
+.ru6-voice .ru6-speak { position: absolute; inset-inline-end: 8px; top: 8px; }
+.ru6-speak-inline { margin-top: 8px; }
+.ru6-speak-msg { justify-self: start; margin-top: 3px; }
+.ru6-dictate {
+  flex: none; display: grid; place-items: center; width: 42px; height: 42px;
+  border: 1px solid var(--ru6-line); border-radius: 50%;
+  background: var(--ru6-tint); color: var(--ru6); cursor: pointer;
+}
+.ru6-dictate svg { width: 19px; height: 19px; }
+.ru6-dictate.on { background: var(--ru6); border-color: var(--ru6); color: #FFFFFF; }
+
 /* ---------- focus / motion ---------- */
 .ru6 :focus-visible { outline: 2px solid var(--ru6); outline-offset: 2px; }
 .ru6-ovl :focus-visible { outline-color: #FFFFFF; }
