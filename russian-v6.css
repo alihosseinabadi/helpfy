@@ -30,9 +30,19 @@ html[data-theme="dark"] #screen-educational {
    hooks but never show — Courses is Russian practice now */
 #edu-legacy,
 #screen-educational #pt-launch,
-#screen-educational #aime-launch { display: none !important; }
+#screen-educational #aime-launch,
+#screen-educational #edu-tabs,
+#screen-educational #edu-tutor { display: none !important; }
 #screen-educational #ru6-root { padding-bottom: 130px; }
 .ru6 { display: block; }
+/* keep the first partner card and its Like/Pass buttons on the first screen */
+#screen-educational .plat-education { padding: 20px 20px 20px !important; }
+#screen-educational .plat-education .plat-title { font-size: 1.8rem !important; }
+#screen-educational .plat-education .plat-sub { max-width: 34ch; }
+.ru6-steps { margin: 8px 2px 10px; }
+.ru6-my { padding: 8px 11px; }
+.ru6-my-av { width: 38px; height: 38px; }
+.ru6-my-av .stk { --stk: 36px; }
 
 /* ---------- shared card + type ---------- */
 .ru6-card {
@@ -109,6 +119,40 @@ html[data-theme="dark"] .ru6-chip.on { background: #7E5DB6; color: #FFFFFF; }
 .ru6-cta:hover { filter: brightness(1.06); }
 .ru6-cta:active { transform: scale(.985); }
 
+/* ---------- guided level interview ---------- */
+.ru6-setup { padding-top: 22px; }
+.ru6-setup-dots { display: flex; gap: 6px; margin-bottom: 20px; }
+.ru6-setup-dots span { height: 4px; flex: 1; border-radius: 99px; background: var(--ru6-tint); }
+.ru6-setup-dots span.now, .ru6-setup-dots span.past { background: var(--ru6); }
+.ru6-step-num {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: 12px;
+  border: 1px solid var(--ru6-line); border-radius: 50%; background: var(--ru6-tint);
+  color: var(--ru6); font-family: var(--f-disp, var(--font-display));
+  font-size: .74rem; font-weight: 900;
+}
+.ru6-step-num-done { background: var(--ru6-metal); color: #23282F; border-color: #FFFFFF; }
+.ru6-setup > b {
+  display: block; font-family: var(--f-disp, var(--font-display));
+  font-size: 1.32rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.2;
+}
+.ru6-bigopts { display: grid; gap: 9px; margin-top: 20px; }
+.ru6-bigopt {
+  display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 10px 16px;
+  border: 1px solid var(--ru6-line); border-radius: 18px;
+  background: var(--surface); color: var(--ru6-ink); text-align: start; cursor: pointer;
+  transition: transform .16s ease, border-color .16s ease, background .16s ease;
+}
+.ru6-bigopt b { font-family: var(--f-disp, var(--font-display)); font-size: 1.05rem; font-weight: 800; }
+.ru6-bigopt i { font-size: .74rem; font-style: normal; color: var(--ru6-meta); }
+.ru6-bigopt.on { border-color: var(--ru6); background: var(--ru6-tint); }
+.ru6-bigopt.on b, .ru6-bigopt.on i { color: var(--ru6); }
+.ru6-bigopt:active { transform: scale(.99); }
+.ru6-plan { display: grid; gap: 9px; margin: 18px 0 4px; }
+.ru6-plan > div { display: grid; gap: 2px; padding: 10px 13px; border-radius: 14px; background: var(--ru6-tint); }
+.ru6-plan span { font-size: .58rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ru6-meta); }
+.ru6-plan b { font-size: .84rem; font-weight: 700; color: var(--ru6-ink); }
+.ru6-setup .ru6-cta { margin-top: 18px; }
+
 /* ---------- my card strip ---------- */
 .ru6-my {
   display: flex; align-items: center; gap: 11px;
@@ -136,12 +180,19 @@ html[data-theme="dark"] .ru6-chip.on { background: #7E5DB6; color: #FFFFFF; }
 .ru6-person { position: relative; z-index: 1; padding: 18px 18px 16px; }
 .ru6-person-top { display: flex; align-items: center; gap: 13px; }
 .ru6-person-av {
-  flex: none; width: 82px; height: 82px; display: grid; place-items: center;
-  border: 1px solid rgba(255, 255, 255, .85); border-radius: 24px;
-  background: var(--ru6-tint); overflow: hidden;
-  box-shadow: inset 0 1px 0 #FFF, 0 1px 2px rgba(16, 16, 18, .12);
+  position: relative; flex: none; width: 92px; height: 92px; display: grid; place-items: center;
+  border: 2px solid #FFFFFF; border-radius: 26px;
+  background: var(--ru6-tint);
+  box-shadow: inset 0 1px 0 #FFF, 0 1px 2px rgba(16, 16, 18, .14), 0 0 0 1px var(--ru6);
 }
-.ru6-person-av .stk { --stk: 78px; }
+.ru6-person-av .stk { --stk: 86px; }
+.ru6-ribbon {
+  position: absolute; inset-inline-start: -6px; bottom: -8px;
+  padding: 4px 9px; border: 1px solid #FFFFFF; border-radius: 999px;
+  background: var(--ru6); color: #FFFFFF;
+  font-size: .6rem; font-weight: 900; letter-spacing: .04em;
+  box-shadow: 0 1px 2px rgba(16, 16, 18, .18);
+}
 .ru6-person-id { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .ru6-person-id b { font-family: var(--f-disp, var(--font-display)); font-size: 1.5rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.05; color: var(--ru6-ink); }
 .ru6-person-id i { font-size: .72rem; font-style: normal; color: var(--ru6-meta); }
@@ -166,13 +217,26 @@ html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
 }
 .ru6-voice-ic { display: inline-flex; color: var(--ru6); }
 .ru6-voice-ic svg { width: 17px; height: 17px; }
+.ru6-wave { display: inline-flex; align-items: center; gap: 3px; height: 16px; margin-inline-start: 4px; }
+.ru6-wave i { width: 3px; border-radius: 99px; background: var(--ru6); }
+.ru6-wave i:nth-child(1) { height: 6px; }
+.ru6-wave i:nth-child(2) { height: 12px; }
+.ru6-wave i:nth-child(3) { height: 16px; }
+.ru6-wave i:nth-child(4) { height: 9px; }
+.ru6-wave i:nth-child(5) { height: 5px; }
 .ru6-voice b { font-size: .83rem; font-weight: 700; color: var(--ru6-ink); }
 .ru6-voice i, .ru6-voice em { font-size: .67rem; font-style: normal; color: var(--ru6-meta); }
-.ru6-actions { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 18px; }
+.ru6-actions {
+  display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 18px;
+  position: sticky; bottom: 160px; z-index: 3; padding: 10px 0 4px;
+  background: var(--surface); border-top: 1px solid var(--ru6-line);
+  border-radius: 0 0 20px 20px;
+}
 .ru6-pass, .ru6-like {
-  display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%;
+  display: grid; place-items: center; gap: 2px; width: 78px; min-height: 78px; border-radius: 22px;
   cursor: pointer; transition: transform .16s ease, box-shadow .16s ease;
 }
+.ru6-pass span, .ru6-like span { font: 800 .62rem/1 var(--font-body, inherit); }
 .ru6-pass svg, .ru6-like svg { width: 24px; height: 24px; }
 .ru6-pass {
   border: 1px solid var(--ru6-line); background: var(--surface); color: var(--ru6-meta);
@@ -497,7 +561,7 @@ html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
   .ru6-person-av .stk { --stk: 68px; }
   .ru6-person-id b { font-size: 1.3rem; }
   .ru6-actions { gap: 16px; }
-  .ru6-pass, .ru6-like { width: 52px; height: 52px; }
+  .ru6-pass, .ru6-like { width: 70px; min-height: 70px; border-radius: 20px; }
   .ru6-chip { padding: 0 11px; font-size: .7rem; }
   .ru6-thread { max-height: 44dvh; }
 }

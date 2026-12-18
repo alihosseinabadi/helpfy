@@ -26,7 +26,7 @@
   const T = {
     en: {
       kicker: "Russian · practice", title: "Speak Russian.",
-      sub: "Find a partner at your level, get a prep note, then talk.", tab: "Practice",
+      sub: "Tell us your level, learn the words, then talk with a partner.", tab: "Practice",
       homeTitle: "Russianfy", homeSub: "Speak with a partner, not a textbook.",
       myCard: "Your practice card", edit: "Edit", build: "Build my card",
       level: "Level", goal: "Why you're learning", topics: "Talk about",
@@ -60,13 +60,17 @@
       practiceWords: "Practice words", learned: "Learned", know: "I know it", next: "Next",
       quiz: "Quiz", learnMode: "Learn", sayWord: "Say it", goChat: "Go to chat",
       ruOnly: "Russian only", voice: "Voice", voiceHint: "Tap the mic and speak Russian",
-      s1: "Card", s2: "Match", s3: "Lesson", s4: "Words", s5: "Talk",
-      changeTopic: "Change topic", toWords: "Practice 10 words", againWord: "Again",
-      wordStep: "10 words before you talk", topicWord: "Topic words", startLesson: "Start lesson"
+      s1: "Level", s2: "Match", s3: "Vocabulary", s4: "Words", s5: "Talk",
+      changeTopic: "Change topic", toWords: "Train 10 words", againWord: "Again",
+      wordStep: "10 words before you talk", topicWord: "Topic words", startLesson: "Start lesson",
+      q1: "First, what is your level?", q1s: "I will pick people and words at this level.",
+      q2: "Why are you learning Russian?", q2s: "Your goal shapes your topics and partners.",
+      q3: "What do you want to talk about?", q3s: "Pick at least one. You can change it later.",
+      cont: "Continue", partners: "Speak partners", plan: "Your plan", find: "Find my partner"
     },
     ru: {
       kicker: "Русский · практика", title: "Говори по-русски.",
-      sub: "Найди партнёра по уровню, прочитай заметку и начни разговор.", tab: "Практика",
+      sub: "Скажи свой уровень, выучи слова и поговори с партнёром.", tab: "Практика",
       homeTitle: "Russianfy", homeSub: "Разговор с партнёром, а не учебник.",
       myCard: "Твоя карточка", edit: "Изменить", build: "Создать карточку",
       level: "Уровень", goal: "Зачем учишь", topics: "Темы",
@@ -100,13 +104,17 @@
       practiceWords: "Практика слов", learned: "Выучено", know: "Знаю", next: "Дальше",
       quiz: "Тест", learnMode: "Учить", sayWord: "Скажи", goChat: "В чат",
       ruOnly: "Только русский", voice: "Голос", voiceHint: "Нажми микрофон и говори по-русски",
-      s1: "Карточка", s2: "Пара", s3: "Урок", s4: "Слова", s5: "Разговор",
-      changeTopic: "Сменить тему", toWords: "Повторить 10 слов", againWord: "Ещё раз",
-      wordStep: "10 слов перед разговором", topicWord: "Слова по теме", startLesson: "Начать урок"
+      s1: "Уровень", s2: "Пара", s3: "Словарь", s4: "Слова", s5: "Разговор",
+      changeTopic: "Сменить тему", toWords: "Выучить 10 слов", againWord: "Ещё раз",
+      wordStep: "10 слов перед разговором", topicWord: "Слова по теме", startLesson: "Начать урок",
+      q1: "Сначала — какой у тебя уровень?", q1s: "Подберу людей и слова именно для него.",
+      q2: "Зачем ты учишь русский?", q2s: "Цель определяет темы и партнёров.",
+      q3: "О чём хочешь говорить?", q3s: "Выбери хотя бы одну тему. Позже можно изменить.",
+      cont: "Дальше", partners: "Партнёры по разговору", plan: "Твой план", find: "Найти партнёра"
     },
     fa: {
       kicker: "روسی · تمرین", title: "روسی حرف بزن.",
-      sub: "همسطح خودت را پیدا کن، یادداشت بخوان، سپس صحبت کن.", tab: "تمرین",
+      sub: "سطح خودت را بگو، واژهها را بیاموز، سپس با همنشین صحبت کن.", tab: "تمرین",
       homeTitle: "Russianfy", homeSub: "گفتگو با همدم، نه کتاب درسی.",
       myCard: "کارت تمرین تو", edit: "ویرایش", build: "ساخت کارت",
       level: "سطح", goal: "هدف از یادگیری", topics: "موضوعات",
@@ -140,9 +148,13 @@
       practiceWords: "تمرین واژهها", learned: "یاد گرفته شده", know: "می دانم", next: "بعدی",
       quiz: "آزمون", learnMode: "یادگیری", sayWord: "بگو", goChat: "به چت",
       ruOnly: "فقط روسی", voice: "صوتی", voiceHint: "روی میکروفن بزن و روسی صحبت کن",
-      s1: "کارت", s2: "همخوانی", s3: "درس", s4: "واژهها", s5: "گفتگو",
+      s1: "سطح", s2: "همخوانی", s3: "واژگان", s4: "واژهها", s5: "گفتگو",
       changeTopic: "تغییر موضوع", toWords: "تمرین ۱۰ واژه", againWord: "دوباره",
-      wordStep: "۱۰ واژه پیش از گفتگو", topicWord: "واژههای موضوع", startLesson: "شروع درس"
+      wordStep: "۱۰ واژه پیش از گفتگو", topicWord: "واژههای موضوع", startLesson: "شروع درس",
+      q1: "ابتدا، سطح تو چیست؟", q1s: "همراهان و واژهها را متناسب با آن انتخاب میکنم.",
+      q2: "چرا روسی میآموزی؟", q2s: "هدف، موضوعات و همنشینان تو را تعیین میکند.",
+      q3: "درباره چه میخواهی صحبت کنی؟", q3s: "حداقل یک موضوع انتخاب کن. بعداً میتوانی تغییر دهی.",
+      cont: "ادامه", partners: "همراهان گفتگو", plan: "برنامه تو", find: "پیدا کردن همنشین"
     }
   };
 
@@ -415,6 +427,7 @@
   let revealed = false;
   let lessonTr = false;
   let showTopics = false;
+  let setupStep = 0;
   let taskAnswers = {};
   let trainPid = null;
   let trainMsg = "";
@@ -499,7 +512,7 @@
 
   /* ---------- ranking ---------- */
   function ranked() {
-    const li = LV.indexOf(S.level) < 0 ? 1 : Number(S.level);
+    const li = Number(S.level) >= 0 && Number(S.level) < LV.length ? Number(S.level) : 1;
     return PARTNERS.map((p) => {
       /* strictly the same level: this is a level-matched practice pair */
       const d = Math.abs(p.lv - li);
@@ -538,26 +551,29 @@
   function badge(txt) { return `<span class="ru6-badge">${escv(txt)}</span>`; }
   function topicChips(list) { return list.map((k) => `<span class="ru6-tchip">${escv(topicName(k))}</span>`).join(""); }
 
-  /* ---------- setup card ---------- */
+  /* ---------- guided setup: level -> goal -> topics -> plan ---------- */
   function setupView() {
-    const levelOpts = LV.map((l, i) => [i, l + " · " + lvName(i)]);
-    const goalOpts = GOALS.map((g) => [g, goalName(g)]);
-    const topicOpts = TOPICS.map((k) => [k, topicName(k)]);
-    return `<div class="ru6-card ru6-setup">
-      <div class="ru6-sec-h"><b>${escv(t("build"))}</b><span class="ru6-silver" aria-hidden="true">H</span></div>
-      <p class="ru6-lead">${escv(t("cardHint"))}</p>
-      <div class="ru6-fld"><span class="ru6-lab">${escv(t("chooseLevel"))}</span>
-        <div class="ru6-chips">${levelOpts.map(([i, l]) => `<button type="button" class="ru6-chip${Number(S.level) === i ? " on" : ""}" data-ru6-level="${i}" aria-pressed="${Number(S.level) === i}">${escv(l)}</button>`).join("")}</div>
-      </div>
-      <div class="ru6-fld"><span class="ru6-lab">${escv(t("chooseGoal"))}</span>
-        <div class="ru6-chips">${chipRow(goalOpts, [S.goal], "data-ru6-goal", "goal")}</div>
-      </div>
-      <div class="ru6-fld"><span class="ru6-lab">${escv(t("chooseTopics"))}</span>
-        <div class="ru6-chips">${chipRow(topicOpts, S.topics, "data-ru6-topic", "topic")}</div>
-      </div>
-      <button type="button" class="ru6-cta" data-ru6="save-card">${escv(t("saveCard"))}</button>
-      <p class="ru6-note">${escv(t("saved"))}</p>
-    </div>`;
+    const dots = `<div class="ru6-setup-dots">${[0, 1, 2].map((i) => `<span class="${setupStep === i ? "now" : ""}${setupStep > i ? "past" : ""}"></span>`).join("")}</div>`;
+    let inner;
+    if (setupStep === 0) {
+      inner = `<span class="ru6-step-num">01</span><b>${escv(t("q1"))}</b><p class="ru6-lead">${escv(t("q1s"))}</p>
+        <div class="ru6-bigopts">${LV.map((l, i) => `<button type="button" class="ru6-bigopt${Number(S.level) === i ? " on" : ""}" data-ru6-level="${i}"><b>${l}</b><i>${escv(lvName(i))}</i></button>`).join("")}</div>`;
+    } else if (setupStep === 1) {
+      inner = `<span class="ru6-step-num">02</span><b>${escv(t("q2"))}</b><p class="ru6-lead">${escv(t("q2s"))}</p>
+        <div class="ru6-bigopts">${GOALS.map((g) => `<button type="button" class="ru6-bigopt${S.goal === g ? " on" : ""}" data-ru6-goal="${g}"><b>${escv(goalName(g))}</b></button>`).join("")}</div>`;
+    } else if (setupStep === 2) {
+      inner = `<span class="ru6-step-num">03</span><b>${escv(t("q3"))}</b><p class="ru6-lead">${escv(t("q3s"))}</p>
+        <div class="ru6-chips">${TOPICS.map((k) => `<button type="button" class="ru6-chip${S.topics.indexOf(k) >= 0 ? " on" : ""}" data-ru6-topic="${k}" aria-pressed="${S.topics.indexOf(k) >= 0}">${escv(topicName(k))}</button>`).join("")}</div>
+        <button type="button" class="ru6-cta" data-ru6="setup-next">${escv(t("cont"))}</button>`;
+    } else {
+      inner = `<span class="ru6-step-num ru6-step-num-done" aria-hidden="true">H</span><b>${escv(t("plan"))}</b>
+        <div class="ru6-plan"><div><span>${escv(t("level"))}</span><b>${escv(LV[Number(S.level)] + " · " + lvName(Number(S.level)))}</b></div>
+          <div><span>${escv(t("goal"))}</span><b>${escv(goalName(S.goal))}</b></div>
+          <div><span>${escv(t("topics"))}</span><b>${escv(S.topics.map(topicName).join(", "))}</b></div></div>
+        <button type="button" class="ru6-cta" data-ru6="save-card">${escv(t("find"))}</button>
+        <p class="ru6-note">${escv(t("saved"))}</p>`;
+    }
+    return `<div class="ru6-card ru6-setup">${dots}${inner}</div>`;
   }
 
   /* ---------- my card strip ---------- */
@@ -586,18 +602,18 @@
         <div class="ru6-deck-stack" aria-hidden="true"></div>
         <div class="ru6-card ru6-person">
           <div class="ru6-person-top">
-            <span class="ru6-person-av">${av(p.name, p.tone, p.shape, "stk-p")}</span>
+            <span class="ru6-person-av">${av(p.name, p.tone, p.shape, "stk-p")}<span class="ru6-ribbon">${escv(LV[p.lv])}</span></span>
             <span class="ru6-person-id"><b>${escv(p.name)}</b><i>${escv(city)}</i><span class="ru6-pills">${badge(ltxt)}${badge(goalName(p.goal))}</span></span>
           </div>
           <div class="ru6-person-body">
             <span class="ru6-lab">${escv(t("wants"))}</span>
             <div class="ru6-topicrow">${topicChips(p.topics)}</div>
             <span class="ru6-lab ru6-lab2">${escv(t("voice"))}</span>
-            <div class="ru6-voice"><span class="ru6-voice-ic" aria-hidden="true">${micIcon}</span><b>${escv(p.line.ru)}</b>${showTr() ? `<i>${escv(p.line.tr)}</i><i>${escv(p.line.en)}</i>` : ""}${TTS ? `<button type="button" class="ru6-speak" data-ru6="speak" data-text="${escv(p.line.ru)}" aria-label="${escv(t("listen"))}">${speakerIcon}</button>` : ""}</div>
+            <div class="ru6-voice"><span class="ru6-voice-ic" aria-hidden="true">${micIcon}</span><span class="ru6-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>${escv(p.line.ru)}</b>${showTr() ? `<i>${escv(p.line.tr)}</i><i>${escv(p.line.en)}</i>` : ""}${TTS ? `<button type="button" class="ru6-speak" data-ru6="speak" data-text="${escv(p.line.ru)}" aria-label="${escv(t("listen"))}">${speakerIcon}</button>` : ""}</div>
           </div>
           <div class="ru6-actions">
-            <button type="button" class="ru6-pass" data-ru6="pass" aria-label="${escv(t("pass"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
-            <button type="button" class="ru6-like" data-ru6="like" aria-label="${escv(t("like"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10Z" fill="currentColor"/></svg></button>
+            <button type="button" class="ru6-pass" data-ru6="pass" aria-label="${escv(t("pass"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>${escv(t("pass"))}</span></button>
+            <button type="button" class="ru6-like" data-ru6="like" aria-label="${escv(t("like"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10Z" fill="currentColor"/></svg><span>${escv(t("like"))}</span></button>
           </div>
         </div>
       </div>`;
@@ -607,8 +623,9 @@
       const q = partner(id);
       return `<button type="button" class="ru6-mate" data-ru6="open" data-id="${id}"><span class="ru6-mate-av">${av(q.name, q.tone, q.shape, "stk-m")}</span><b>${escv(q.name)}</b></button>`;
     }).join("")}</div></div>` : `<p class="ru6-note">${escv(t("noMatches"))}</p>`;
+    const pos = shown.length ? (S.idx % shown.length) + 1 : 0;
     return `${my}
-      <div class="ru6-sec-h ru6-sec-h2"><b>${escv(t("deck"))}</b><span class="ru6-kicker">${escv(t("deckSub"))}</span></div>
+      <div class="ru6-sec-h ru6-sec-h2"><b>${escv(t("partners"))}</b><span class="ru6-kicker">${escv(t("deckSub"))}${shown.length ? " · " + pos + "/" + shown.length : ""}</span></div>
       ${card}
       <p class="ru6-note ru6-sample">${escv(t("sample"))}</p>
       ${rail}`;
@@ -636,7 +653,7 @@
     }).join("");
     return `<button type="button" class="ru6-back ru6-back-top" data-ru6="back-chat" aria-label="${escv(t("back"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="ru6-card ru6-prep">
-      <div class="ru6-prep-h"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("lesson"))}</b></div>
+      <div class="ru6-prep-h"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("s3"))}</b></div>
       <div class="ru6-topic-line"><span class="ru6-lab">${escv(t("topicToday"))}</span><b>${escv(topicName(chat.topic))}</b>
         <button type="button" class="ru6-topic-change" data-ru6="topic-toggle">${escv(t("changeTopic"))}</button>
       </div>
@@ -826,10 +843,13 @@
     if (!b) return;
     const act = b.dataset.ru6;
     if (b.dataset.ru6Level !== undefined && b.dataset.ru6Level !== "") {
-      S.level = Number(b.dataset.ru6Level); save(); render(); return;
+      S.level = Number(b.dataset.ru6Level);
+      if (view === "setup" && setupStep === 0) setupStep = 1;
+      save(); render(); return;
     }
     if (b.dataset.ru6Goal) {
-      if (S.goal === b.dataset.ru6Goal) S.goal = ""; else S.goal = b.dataset.ru6Goal;
+      S.goal = S.goal === b.dataset.ru6Goal ? "" : b.dataset.ru6Goal;
+      if (view === "setup" && setupStep === 1 && S.goal) setupStep = 2;
       save(); render(); return;
     }
     if (b.dataset.ru6Topic && view !== "chat") {
@@ -858,7 +878,8 @@
         if (!S.goal) S.goal = "friends";
         if (!S.topics.length) S.topics = ["intro"];
         S.done = true; S.idx = 0; save(); view = "feed"; render(); break;
-      case "edit-card": view = "setup"; render(); break;
+      case "edit-card": setupStep = 0; view = "setup"; render(); break;
+      case "setup-next": if (S.topics.length) { setupStep = 3; render(); } break;
       case "pass": S.idx++; save(); render(); break;
       case "like": {
         const d = document.querySelector(".ru6-deck[data-pid]");
