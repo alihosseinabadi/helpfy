@@ -328,6 +328,16 @@ html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
 .ru6-step.now b { background: var(--ru6); border-color: var(--ru6); color: #FFFFFF; }
 .ru6-step.now i { color: var(--ru6); }
 .ru6-step.past b { background: var(--ru6-tint); border-color: var(--ru6); color: var(--ru6); }
+.ru6-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 12px;
+}
+.ru6-strip > div {
+  display: grid; justify-items: center; gap: 2px; padding: 10px 6px;
+  border: 1px solid var(--ru6-line); border-radius: 16px;
+  background: var(--surface); box-shadow: var(--ru6-shadow);
+}
+.ru6-strip b { font-family: var(--f-disp, var(--font-display)); font-size: 1.1rem; font-weight: 800; color: var(--ru6); }
+.ru6-strip span { font-size: .56rem; font-weight: 700; color: var(--ru6-meta); text-align: center; }
 .ru6-topic-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 9px; padding-bottom: 12px; border-bottom: 1px solid var(--ru6-line); }
 .ru6-topic-line .ru6-lab { margin: 0; }
 .ru6-topic-line > b { font-size: 1rem; font-weight: 800; color: var(--ru6); }

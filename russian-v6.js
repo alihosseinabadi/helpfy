@@ -66,7 +66,9 @@
       q1: "First, what is your level?", q1s: "I will pick people and words at this level.",
       q2: "Why are you learning Russian?", q2s: "Your goal shapes your topics and partners.",
       q3: "What do you want to talk about?", q3s: "Pick at least one. You can change it later.",
-      cont: "Continue", partners: "Speak partners", plan: "Your plan", find: "Find my partner"
+      cont: "Continue", partners: "Speak partners", plan: "Your plan", find: "Find my partner",
+      wordsLearned: "Words learned", partnersCount: "Partners", talksDone: "Talks",
+      nextPartner: "Next partner", round: "Round", cycle: "Cycle"
     },
     ru: {
       kicker: "Русский · практика", title: "Говори по-русски.",
@@ -110,7 +112,9 @@
       q1: "Сначала — какой у тебя уровень?", q1s: "Подберу людей и слова именно для него.",
       q2: "Зачем ты учишь русский?", q2s: "Цель определяет темы и партнёров.",
       q3: "О чём хочешь говорить?", q3s: "Выбери хотя бы одну тему. Позже можно изменить.",
-      cont: "Дальше", partners: "Партнёры по разговору", plan: "Твой план", find: "Найти партнёра"
+      cont: "Дальше", partners: "Партнёры по разговору", plan: "Твой план", find: "Найти партнёра",
+      wordsLearned: "Слов выучено", partnersCount: "Партнёры", talksDone: "Разговоры",
+      nextPartner: "Следующий партнёр", round: "Раунд", cycle: "Цикл"
     },
     fa: {
       kicker: "روسی · تمرین", title: "روسی حرف بزن.",
@@ -154,7 +158,9 @@
       q1: "ابتدا، سطح تو چیست؟", q1s: "همراهان و واژهها را متناسب با آن انتخاب میکنم.",
       q2: "چرا روسی میآموزی؟", q2s: "هدف، موضوعات و همنشینان تو را تعیین میکند.",
       q3: "درباره چه میخواهی صحبت کنی؟", q3s: "حداقل یک موضوع انتخاب کن. بعداً میتوانی تغییر دهی.",
-      cont: "ادامه", partners: "همراهان گفتگو", plan: "برنامه تو", find: "پیدا کردن همنشین"
+      cont: "ادامه", partners: "همراهان گفتگو", plan: "برنامه تو", find: "پیدا کردن همنشین",
+      wordsLearned: "واژههای یادگرفته", partnersCount: "همراهان", talksDone: "گفتگوها",
+      nextPartner: "همنشین بعدی", round: "دور", cycle: "چرخه"
     }
   };
 
@@ -413,12 +419,13 @@
   ];
 
   /* ---------- state ---------- */
-  const fresh = () => ({ done: false, level: 1, goal: "friends", topics: ["intro", "cafe"], idx: 0, passed: [], likes: {}, matches: {}, chats: {} });
+  const fresh = () => ({ done: false, level: 1, goal: "friends", topics: ["intro", "cafe"], idx: 0, passed: [], likes: {}, matches: {}, chats: {}, round: 1, cycle: 1, talks: 0 });
   let S = fresh();
   try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (_) {}
   S.matches = S.matches || {};
   S.learned = S.learned || {};
   S.trainN = S.trainN || 10;
+  S.round = S.round || 1; S.cycle = S.cycle || 1; S.talks = S.talks || 0;
   let lang = (document.documentElement.lang || "en").slice(0, 2);
   if (!T[lang]) lang = "en";
   let view = S.done ? "feed" : "setup";   // setup | feed | prep | chat
@@ -432,15 +439,26 @@
   let trainPid = null;
   let trainMsg = "";
   let skipped = {};
+  let activeWords = null;
   const learnedCount = () => Object.keys(S.learned).filter((k) => S.learned[k]).length;
-  /* training is always ten words from the current topic, then general words */
+  /* training keeps going: ten unlearned words, topic words first; when the
+     bank is exhausted it starts a fresh cycle instead of dead-ending. */
   const trainingWords = () => {
+    if (activeWords && activeWords.length) return activeWords;
     const pid = chatId || trainPid;
     const topic = (pid && S.chats[pid] && S.chats[pid].topic) || "intro";
     const pk = PACKS[topic] || PACKS.intro, ls = LESSONS[topic] || {};
-    const own = pk.words.concat(ls.words2 || []);
-    const rest = WORD_BANK.filter((x) => own.indexOf(x) < 0);
-    return own.concat(rest).slice(0, 10);
+    const topicWords = pk.words.concat(ls.words2 || []);
+    const seen = {}; topicWords.forEach((x) => { seen[x.ru] = 1; });
+    const fresh = topicWords.filter((x) => !S.learned[x.ru]);
+    const rest = WORD_BANK.filter((x) => !S.learned[x.ru] && !seen[x.ru]);
+    let picked = fresh.concat(rest).slice(0, 10);
+    if (picked.length < 10) {
+      S.learned = {}; S.cycle = (Number(S.cycle) || 1) + 1; save();
+      picked = topicWords.concat(WORD_BANK.filter((x) => !seen[x.ru])).slice(0, 10);
+    }
+    activeWords = picked;
+    return picked;
   };
   const learnedSet = () => trainingWords().filter((x) => S.learned[x.ru]).length;
   const isTrained = () => learnedSet() >= 10;
@@ -586,9 +604,9 @@
   }
 
   /* ---------- deck ---------- */
+  const remaining = () => ranked().filter((p) => S.passed.indexOf(p.id) < 0 && !S.likes[p.id]);
   function deckView() {
-    const list = ranked();
-    const shown = list.filter((p) => S.passed.indexOf(p.id) < 0 && !S.likes[p.id]);
+    const shown = remaining();
     const p = shown[S.idx % Math.max(1, shown.length)];
     const my = myCard();
     let card;
@@ -624,8 +642,13 @@
       return `<button type="button" class="ru6-mate" data-ru6="open" data-id="${id}"><span class="ru6-mate-av">${av(q.name, q.tone, q.shape, "stk-m")}</span><b>${escv(q.name)}</b></button>`;
     }).join("")}</div></div>` : `<p class="ru6-note">${escv(t("noMatches"))}</p>`;
     const pos = shown.length ? (S.idx % shown.length) + 1 : 0;
-    return `${my}
-      <div class="ru6-sec-h ru6-sec-h2"><b>${escv(t("partners"))}</b><span class="ru6-kicker">${escv(t("deckSub"))}${shown.length ? " · " + pos + "/" + shown.length : ""}</span></div>
+    const strip = `<div class="ru6-strip">
+      <div><b>${learnedCount()}</b><span>${escv(t("wordsLearned"))}</span></div>
+      <div><b>${Object.keys(S.matches).length}</b><span>${escv(t("partnersCount"))}</span></div>
+      <div><b>${S.talks || 0}</b><span>${escv(t("talksDone"))}</span></div>
+    </div>`;
+    return `${strip}${my}
+      <div class="ru6-sec-h ru6-sec-h2"><b>${escv(t("partners"))}</b><span class="ru6-kicker">${escv(t("round"))} ${S.round}${shown.length ? " · " + pos + "/" + shown.length : ""}</span></div>
       ${card}
       <p class="ru6-note ru6-sample">${escv(t("sample"))}</p>
       ${rail}`;
@@ -699,7 +722,7 @@
            </div></div>`;
     return `<button type="button" class="ru6-back ru6-back-top" data-ru6="back-prep" aria-label="${escv(t("back"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="ru6-card ru6-train">
-        <div class="ru6-prep-h"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("wordStep"))}</b></div>
+        <div class="ru6-prep-h"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("wordStep"))} · ${escv(t("cycle"))} ${S.cycle}</b></div>
         <div class="ru6-progress"><span style="width:${pct}%"></span></div>
         <p class="ru6-progress-lab">${done} / 10</p>
         ${body}
@@ -726,7 +749,7 @@
       <span class="ru6-chat-id"><b>${escv(p.name)}</b><i>${escv(LV[p.lv] + " · " + topicName(chat.topic))}</i></span>
       <span class="ru6-live">${escv(t("ruOnly"))}</span>
     </div>`;
-    const wrap = chat.done ? `<div class="ru6-wrap"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("wrap"))}</b><p>${escv(pack.gram.ru)}</p><div class="ru6-topicrow">${pack.words.slice(0, 3).map((x) => `<span class="ru6-tchip">${escv(x.ru)}</span>`).join("")}</div><button type="button" class="ru6-cta" data-ru6="next-topic">${escv(t("nextTopic"))}</button></div>` : "";
+    const wrap = chat.done ? `<div class="ru6-wrap"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("wrap"))}</b><p>${escv(pack.gram.ru)}</p><div class="ru6-topicrow">${pack.words.slice(0, 3).map((x) => `<span class="ru6-tchip">${escv(x.ru)}</span>`).join("")}</div><button type="button" class="ru6-cta" data-ru6="next-partner">${escv(t("nextPartner"))}</button></div>` : "";
     return `${head}
       <div class="ru6-chat-prep"><button type="button" data-ru6="prep-toggle">${escv(t("prep"))}<span aria-hidden="true">›</span></button></div>
       <div class="ru6-thread" id="ru6-thread">${chat.msgs.map(msgRow).join("")}${wrap}</div>
@@ -824,6 +847,7 @@
       ch.stage = st + 1;
       if (ch.stage >= pack.stages.length) {
         ch.done = true;
+        S.talks = (Number(S.talks) || 0) + 1;
         ch.msgs.push(pmsg(p, pack.stages[st].reply, { tr: showTr() ? pack.stages[st].reply.tr : "" }));
         ch.msgs.push(pmsg(p, pack.phrase, { en: t("wrap") + " · " + pack.gram.en }));
       } else {
@@ -884,7 +908,11 @@
       case "like": {
         const d = document.querySelector(".ru6-deck[data-pid]");
         const id = d && d.dataset.pid;
-        if (id) { S.likes[id] = true; S.matches[id] = true; S.idx = 0; save(); overlay = { type: "match", id }; render(); }
+        if (id) {
+          S.likes[id] = true; S.matches[id] = true;
+          if (!remaining().length) { S.likes = {}; S.round = (Number(S.round) || 1) + 1; }
+          S.idx = 0; save(); overlay = { type: "match", id }; render();
+        }
         break;
       }
       case "ovl-start": {
@@ -899,7 +927,7 @@
       case "back": view = "feed"; chatId = null; render(); break;
       case "back-chat": view = "chat"; render(); break;
       case "prep-toggle": view = "prep"; render(); break;
-      case "begin": trainPid = chatId; trainMsg = ""; view = "train"; render(); break;
+      case "begin": trainPid = chatId; trainMsg = ""; activeWords = null; view = "train"; render(); break;
       case "back-prep": view = "prep"; render(); break;
       case "topic-toggle": showTopics = !showTopics; render(); break;
       case "know": {
@@ -941,14 +969,10 @@
       case "speak": speak(b.dataset.text || ""); break;
       case "dictate": dictate(); break;
       case "send": send(); break;
-      case "next-topic": {
-        const pid = chatId;
-        if (!pid) break;
-        const i = TOPICS.indexOf(S.chats[pid].topic);
-        const nx = TOPICS[(i + 1) % TOPICS.length];
-        startChat(pid, nx);
+      case "next-partner":
+        S.idx = (Number(S.idx) || 0) + 1;
+        chatId = null; view = "feed"; save(); render();
         break;
-      }
     }
   });
   root.addEventListener("keydown", (e) => {
