@@ -68,7 +68,9 @@
       q3: "What do you want to talk about?", q3s: "Pick at least one. You can change it later.",
       cont: "Continue", partners: "Speak partners", plan: "Your plan", find: "Find my partner",
       wordsLearned: "Words learned", partnersCount: "Partners", talksDone: "Talks",
-      nextPartner: "Next partner", round: "Round", cycle: "Cycle"
+      nextPartner: "Next partner", round: "Round", cycle: "Cycle",
+      bankSize: "{n} useful words in your bank", voiceFail: "I did not catch that — try again.",
+      autoListen: "Auto listen", useful: "Useful phrases", sayPhrase: "Say it", saidWell: "Very good!", sayAgain: "Try once more."
     },
     ru: {
       kicker: "Русский · практика", title: "Говори по-русски.",
@@ -114,7 +116,9 @@
       q3: "О чём хочешь говорить?", q3s: "Выбери хотя бы одну тему. Позже можно изменить.",
       cont: "Дальше", partners: "Партнёры по разговору", plan: "Твой план", find: "Найти партнёра",
       wordsLearned: "Слов выучено", partnersCount: "Партнёры", talksDone: "Разговоры",
-      nextPartner: "Следующий партнёр", round: "Раунд", cycle: "Цикл"
+      nextPartner: "Следующий партнёр", round: "Раунд", cycle: "Цикл",
+      bankSize: "{n} полезных слов в твоей коллекции", voiceFail: "Не расслышал — попробуй ещё раз.",
+      autoListen: "Автоозвучка", useful: "Полезные фразы", sayPhrase: "Скажи", saidWell: "Очень хорошо!", sayAgain: "Попробуй ещё раз."
     },
     fa: {
       kicker: "روسی · تمرین", title: "روسی حرف بزن.",
@@ -160,7 +164,9 @@
       q3: "درباره چه میخواهی صحبت کنی؟", q3s: "حداقل یک موضوع انتخاب کن. بعداً میتوانی تغییر دهی.",
       cont: "ادامه", partners: "همراهان گفتگو", plan: "برنامه تو", find: "پیدا کردن همنشین",
       wordsLearned: "واژههای یادگرفته", partnersCount: "همراهان", talksDone: "گفتگوها",
-      nextPartner: "همنشین بعدی", round: "دور", cycle: "چرخه"
+      nextPartner: "همنشین بعدی", round: "دور", cycle: "چرخه",
+      bankSize: "{n} واژه مفید در مجموعه تو", voiceFail: "نشنیدم — دوباره تلاش کن.",
+      autoListen: "پخودکار", useful: "جملههای مفید", sayPhrase: "بگو", saidWell: "خیلی خوب!", sayAgain: "یک بار دیگر تلاش کن."
     }
   };
 
@@ -387,6 +393,50 @@
     w("люблю", "lyublyu", "I love"), w("знать", "znat'", "to know"),
     w("говорить", "govorit'", "to speak"), w("понимать", "ponimat'", "to understand")
   ];
+  /* extra everyday words and phrases — the useful stuff you actually say */
+  const MORE_WORDS = [
+    w("добрый день", "dobryy den'", "good afternoon"), w("как поживаете?", "kak pozhivaete?", "how are you doing?"),
+    w("отлично", "otlichno", "great"), w("нормально", "normal'no", "okay"), w("конечно", "konechno", "of course"),
+    w("возможно", "vozmozhno", "possibly"), w("потом", "potom", "later"), w("всегда", "vsegda", "always"),
+    w("никогда", "nikogda", "never"), w("часто", "chasto", "often"), w("иногда", "inogda", "sometimes"),
+    w("рано", "rano", "early"), w("поздно", "pozno", "late"), w("ночь", "noch'", "night"), w("минута", "minuta", "minute"), w("час", "chas", "hour"),
+    w("дом", "dom", "home"), w("улица", "ulitsa", "street"), w("город", "gorod", "city"), w("страна", "strana", "country"),
+    w("остановка", "ostanovka", "stop"), w("аэропорт", "aeroport", "airport"), w("вокзал", "vokzal", "station"), w("отель", "otel'", "hotel"),
+    w("ресторан", "restoran", "restaurant"), w("аптека", "apteka", "pharmacy"), w("больница", "bol'nitsa", "hospital"),
+    w("университет", "universitet", "university"), w("парк", "park", "park"), w("музей", "muzey", "museum"), w("театр", "teatr", "theatre"),
+    w("еда", "eda", "food"), w("вода", "voda", "water"), w("молоко", "moloko", "milk"), w("хлеб", "khleb", "bread"),
+    w("сыр", "syr", "cheese"), w("мясо", "myaso", "meat"), w("рыба", "ryba", "fish"), w("овощи", "ovoshchi", "vegetables"),
+    w("фрукты", "frukty", "fruit"), w("суп", "sup", "soup"), w("салат", "salat", "salad"), w("десерт", "desert", "dessert"),
+    w("вкусно", "vkusno", "tasty"), w("голодный", "golodnyy", "hungry"), w("жажда", "zhazhda", "thirst"),
+    w("человек", "chelovek", "person"), w("подруга", "podruga", "girlfriend"), w("мама", "mama", "mum"), w("папа", "papa", "dad"),
+    w("бабушка", "babushka", "grandmother"), w("дедушка", "dedushka", "grandfather"), w("сын", "syn", "son"), w("дочь", "doch'", "daughter"),
+    w("ребёнок", "rebyonok", "child"), w("преподаватель", "prepodavatel'", "teacher"), w("студент", "student", "student"),
+    w("врач", "vrach", "doctor"), w("продавец", "prodavets", "shop assistant"), w("хозяин", "khozyain", "host"),
+    w("хотеть", "khotet'", "to want"), w("мочь", "moch'", "to be able to"), w("любить", "lyubit'", "to love"),
+    w("нравиться", "nravit'sya", "to like"), w("работать", "rabotat'", "to work"), w("учиться", "uchit'sya", "to study"),
+    w("заниматься", "zanimat'sya", "to do / practise"), w("идти", "iti", "to walk"), w("ехать", "ekhat'", "to ride"),
+    w("садиться", "sadit'sya", "to sit down"), w("выходить", "vykhodit'", "to go out"), w("входить", "vkhodit'", "to go in"),
+    w("брать", "brat'", "to take"), w("давать", "davat'", "to give"), w("покупать", "pokupat'", "to buy"),
+    w("платить", "platit'", "to pay"), w("спрашивать", "sprashivat'", "to ask"), w("отвечать", "otvechat'", "to answer"),
+    w("говорить", "govorit'", "to speak"), w("слушать", "slushat'", "to listen"), w("читать", "chitat'", "to read"),
+    w("писать", "pisat'", "to write"), w("смотреть", "smotret'", "to watch"), w("видеть", "videt'", "to see"),
+    w("думать", "dumat'", "to think"), w("помнить", "pomnit'", "to remember"), w("забывать", "zabyvat'", "to forget"),
+    w("повторять", "povtoryat'", "to repeat"), w("учить", "uchit'", "to learn"), w("начинать", "nachinat'", "to begin"),
+    w("заканчивать", "zakanchivat'", "to finish"), w("помогать", "pomogat'", "to help"), w("звонить", "zvonit'", "to call"),
+    w("дорогой", "dorogoy", "expensive"), w("дешёвый", "deshëvyi", "cheap"), w("быстрый", "bystryy", "fast"),
+    w("медленный", "medlennyy", "slow"), w("интересный", "interesnyy", "interesting"), w("скучный", "skuchnyy", "boring"),
+    w("удобный", "udobnyy", "convenient"), w("сложный", "slozhnyy", "difficult"), w("простой", "prostoy", "simple"),
+    w("приятный", "priyatnyy", "pleasant"), w("важный", "vazhnyy", "important"), w("правильный", "pravil'nyy", "correct"),
+    w("что нового?", "chto novogo?", "what's new?"), w("сколько стоит?", "skolko stoit?", "how much is it?"),
+    w("где находится?", "gde nakhoditsya?", "where is…?"), w("как пройти?", "kak proyti?", "how do I get there?"),
+    w("можно примерить?", "mozhno primerit'?", "may I try it on?"), w("я не понимаю", "ya ne ponimayu", "I don't understand"),
+    w("повторите, пожалуйста", "povtorite, pozhaluysta", "please repeat"), w("вы говорите по-русски?", "vy govorite po-russki?", "do you speak Russian?"),
+    w("давайте дружить", "davayte druzhit'", "let's be friends"), w("до встречи", "do vstrechi", "see you"),
+    w("приятного аппетита", "priyatnogo apetita", "enjoy your meal"), w("будьте здоровы", "bud'te zdorovy", "bless you / take care"),
+    w("спасибо большое", "spasibo bol'shoye", "thank you very much"), w("помогите мне", "pomogite mne", "help me"),
+    w("я потерялся", "ya poteryalsya", "I am lost"), w("где туалет?", "gde tualet?", "where is the toilet?"),
+    w("здесь можно платить картой?", "zdes' mozhno platit' kartoy?", "can I pay by card here?")
+  ];
   const WORD_BANK = (() => {
     const out = [], seen = {};
     const add = (x, topic) => {
@@ -399,7 +449,8 @@
       if (ls) (ls.words2 || []).forEach((x) => add(x, k));
     });
     EXTRA_WORDS.forEach((x) => add(x, "general"));
-    return out.slice(0, 100);
+    MORE_WORDS.forEach((x) => add(x, "useful"));
+    return out;
   })();
 
   /* ---------- practice partners (sample profiles for the beta) ---------- */
@@ -440,6 +491,11 @@
   let trainMsg = "";
   let skipped = {};
   let activeWords = null;
+  let voiceErr = "";
+  let sayGoal = null;
+  let phraseResult = "";
+  let autoListen = false;
+  let lastSpoken = "";
   const learnedCount = () => Object.keys(S.learned).filter((k) => S.learned[k]).length;
   /* training keeps going: ten unlearned words, topic words first; when the
      bank is exhausted it starts a fresh cycle instead of dead-ending. */
@@ -499,11 +555,24 @@
           else { trainMsg = target.ru; render(true); }
           return;
         }
+        voiceErr = "";
+        if (sayGoal) {
+          const norm = (s) => s.toLowerCase().replace(/[^А-Яа-яЁё]/g, "");
+          const ok = norm(txt) === norm(sayGoal);
+          phraseResult = ok ? t("saidWell") : t("sayAgain");
+          sayGoal = null; voiceErr = ""; render(true); return;
+        }
+        if (view === "chat") { send(txt); return; }
         const input = document.getElementById("ru6-in");
         if (input) { input.value = txt; input.focus(); }
       };
       rec.onend = () => { dictating = false; const b = root.querySelector('[data-ru6="dictate"]'); if (b) { b.classList.remove("on"); b.setAttribute("aria-label", t("dictate")); } };
-      rec.onerror = () => { dictating = false; const b = root.querySelector('[data-ru6="dictate"]'); if (b) b.classList.remove("on"); };
+      rec.onerror = () => {
+        dictating = false;
+        voiceErr = t("voiceFail");
+        const b = root.querySelector('[data-ru6="dictate"]'); if (b) b.classList.remove("on");
+        render(true);
+      };
       dictating = true;
       const b = root.querySelector('[data-ru6="dictate"]');
       if (b) { b.classList.add("on"); b.setAttribute("aria-label", t("dictating")); }
@@ -661,7 +730,9 @@
     const easy = Number(S.level) <= 1;
     const tr = lessonTr || (showTr() && easy);
     const words = pack.words.concat(ls.words2 || []).map((x) =>
-      `<span class="ru6-word"><b>${escv(x.ru)}</b>${tr ? `<i>${escv(x.tr)}</i>` : ""}<em>${escv(x.en)}</em></span>`).join("");
+      `<span class="ru6-word"><b>${escv(x.ru)}</b>${tr ? `<i>${escv(x.tr)}</i>` : ""}<em>${escv(x.en)}</em>${TTS ? `<button type="button" class="ru6-word-play" data-ru6="speak" data-text="${escv(x.ru)}" aria-label="${escv(t("listen"))}"><svg viewBox="0 0 24 24" fill="none"><path d="M5 9.5h3.5L13 5v14l-4.5-4.5H5v-5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>` : ""}</span>`).join("");
+    const phrases = [pack.phrase].concat(pack.stages.map((s) => s.say)).slice(0, 3);
+    const phraseRows = phrases.map((x) => `<div class="ru6-phrow"><b>${escv(x.ru)}</b>${tr ? `<i>${escv(x.tr)}</i>` : ""}<em>${escv(x.en)}</em>${TTS ? `<button type="button" class="ru6-word-play" data-ru6="speak" data-text="${escv(x.ru)}" aria-label="${escv(t("listen"))}"><svg viewBox="0 0 24 24" fill="none"><path d="M5 9.5h3.5L13 5v14l-4.5-4.5H5v-5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>` : ""}</div>`).join("");
     const tasks = (ls.tasks || []).map((task, i) => {
       const key = chat.topic + ":" + i;
       const picked = taskAnswers[key];
@@ -690,6 +761,10 @@
       <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("grammar"))}</span><p>${escv(pack.gram.ru)}</p>
         <div class="ru6-gram2"><b>${escv(ls.gram2.ru)}</b></div>
         ${tr ? `<em>${escv(pack.gram.en)} ${escv(ls.gram2.en)}</em>` : ""}
+      </div>
+      <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("useful"))}</span>${phraseRows}
+        ${SR ? `<button type="button" class="ru6-say" data-ru6="say-phrase">${micIcon}${escv(t("sayPhrase"))}</button>` : ""}
+        ${phraseResult ? `<p class="ru6-phrase-result">${escv(phraseResult)}</p>` : ""}
       </div>
       <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("culture"))}</span><p>${escv(ls.culture.ru)}</p>${tr ? `<em>${escv(ls.culture.en)}</em>` : ""}</div>
       <div class="ru6-prep-blk"><span class="ru6-lab">${escv(t("tasks"))}</span>${tasks}</div>
@@ -724,7 +799,7 @@
       <div class="ru6-card ru6-train">
         <div class="ru6-prep-h"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("wordStep"))} · ${escv(t("cycle"))} ${S.cycle}</b></div>
         <div class="ru6-progress"><span style="width:${pct}%"></span></div>
-        <p class="ru6-progress-lab">${done} / 10</p>
+        <p class="ru6-progress-lab">${done} / 10 · ${escv(t("bankSize", { n: WORD_BANK.length }))}</p>
         ${body}
         <p class="ru6-note">${escv(t("ruOnly"))}</p>
       </div>`;
@@ -748,13 +823,15 @@
       <span class="ru6-chat-av">${av(p.name, p.tone, p.shape, "stk-h")}</span>
       <span class="ru6-chat-id"><b>${escv(p.name)}</b><i>${escv(LV[p.lv] + " · " + topicName(chat.topic))}</i></span>
       <span class="ru6-live">${escv(t("ruOnly"))}</span>
+      ${TTS ? `<button type="button" class="ru6-auto${autoListen ? " on" : ""}" data-ru6="auto-listen" aria-pressed="${autoListen}" aria-label="${escv(t("autoListen"))}">${speakerIcon}</button>` : ""}
     </div>`;
     const wrap = chat.done ? `<div class="ru6-wrap"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("wrap"))}</b><p>${escv(pack.gram.ru)}</p><div class="ru6-topicrow">${pack.words.slice(0, 3).map((x) => `<span class="ru6-tchip">${escv(x.ru)}</span>`).join("")}</div><button type="button" class="ru6-cta" data-ru6="next-partner">${escv(t("nextPartner"))}</button></div>` : "";
     return `${head}
       <div class="ru6-chat-prep"><button type="button" data-ru6="prep-toggle">${escv(t("prep"))}<span aria-hidden="true">›</span></button></div>
       <div class="ru6-thread" id="ru6-thread">${chat.msgs.map(msgRow).join("")}${wrap}</div>
       <div class="ru6-suggest"><span class="ru6-lab">${escv(t("hint"))}</span><button type="button" class="ru6-sug" data-ru6="suggest">${escv(suggest.ru)}</button></div>
-      <div class="ru6-compose">${SR ? `<button type="button" class="ru6-dictate" data-ru6="dictate" aria-label="${escv(t("dictate"))}">${micIcon}</button>` : ""}<input id="ru6-in" maxlength="240" autocomplete="off" placeholder="${escv(t("typeRu"))}" /><button type="button" data-ru6="send" aria-label="${escv(t("send"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-4.5 8L20 20 4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 12H4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>`;
+      <div class="ru6-compose">${SR ? `<button type="button" class="ru6-dictate" data-ru6="dictate" aria-label="${escv(t("dictate"))}">${micIcon}</button>` : ""}<input id="ru6-in" maxlength="240" autocomplete="off" placeholder="${escv(t("typeRu"))}" /><button type="button" data-ru6="send" aria-label="${escv(t("send"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-4.5 8L20 20 4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 12H4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+      ${voiceErr ? `<p class="ru6-voiceerr">${escv(voiceErr)}</p>` : ""}`;
   }
 
   /* ---------- match overlay ---------- */
@@ -789,6 +866,12 @@
     else if (view === "train") body = trainView();
     else body = deckView();
     root.innerHTML = `<div class="ru6">${stepsView()}${body}${overlay ? matchOverlay() : ""}</div>`;
+    if (autoListen && view === "chat" && chatId && S.chats[chatId]) {
+      const msgs = S.chats[chatId].msgs, last = msgs[msgs.length - 1];
+      if (last && last.who === "p" && last.text && last.text !== lastSpoken) {
+        lastSpoken = last.text; speak(last.text);
+      }
+    }
     if (view === "chat" && keepFocus) {
       const input = document.getElementById("ru6-in");
       if (input) { input.focus(); const th = document.getElementById("ru6-thread"); if (th) th.scrollTop = th.scrollHeight; }
@@ -887,7 +970,7 @@
         ch.topic = b.dataset.topic; ch.stage = 0; ch.done = false;
         const pk = PACKS[ch.topic] || PACKS.intro, pp = partner(pid);
         ch.msgs = [pmsg(pp, pk.stages[0].ask, { tr: showTr() ? pk.stages[0].ask.tr : "", en: pk.stages[0].ask.en })];
-        revealed = false; save(); render(true);
+        revealed = false; phraseResult = ""; sayGoal = null; save(); render(true);
       }
       return;
     }
@@ -941,6 +1024,11 @@
         trainMsg = ""; render(); break;
       }
       case "say-word": dictate(); break;
+      case "say-phrase": {
+        const chp = S.chats[chatId] ? PACKS[S.chats[chatId].topic] : PACKS.intro;
+        sayGoal = (chp || PACKS.intro).phrase.ru; phraseResult = ""; voiceErr = ""; dictate();
+        break;
+      }
       case "to-chat": {
         if (trainPid && isTrained()) startChat(trainPid, S.chats[trainPid] ? S.chats[trainPid].topic : null);
         break;
@@ -967,6 +1055,12 @@
         break;
       }
       case "speak": speak(b.dataset.text || ""); break;
+      case "auto-listen":
+        autoListen = !autoListen;
+        if (!autoListen) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+        lastSpoken = "";
+        render(true);
+        break;
       case "dictate": dictate(); break;
       case "send": send(); break;
       case "next-partner":

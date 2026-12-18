@@ -358,6 +358,21 @@ html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
   background: transparent; color: var(--ru6);
   font: 700 .69rem/1 var(--font-body, inherit); cursor: pointer;
 }
+.ru6-word { position: relative; }
+.ru6-word-play {
+  position: absolute; inset-inline-end: 6px; top: 6px;
+  display: grid; place-items: center; width: 22px; height: 22px;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ru6); cursor: pointer;
+}
+.ru6-word-play svg { width: 15px; height: 15px; }
+.ru6-phrow {
+  position: relative; display: grid; gap: 1px; padding: 9px 34px 9px 12px;
+  border: 1px solid var(--ru6-line); border-radius: 13px; background: var(--ru6-tint); margin-bottom: 7px;
+}
+.ru6-phrow b { font-size: .8rem; font-weight: 700; color: var(--ru6-ink); }
+.ru6-phrow i { font-size: .65rem; font-style: normal; color: var(--ru6); }
+.ru6-phrow em { font-size: .65rem; font-style: normal; color: var(--ru6-meta); }
+.ru6-phrase-result { margin: 8px 0 0; font-size: .72rem; font-weight: 800; color: var(--ru6); }
 .ru6-gram2 {
   display: grid; gap: 2px; margin-top: 10px; padding: 11px 12px;
   border-inline-start: 3px solid var(--ru6); border-radius: 4px 12px 12px 4px;
@@ -507,6 +522,16 @@ html[data-theme="dark"] .ru6-badge { color: #C3AAEE; }
   background: var(--ru6); color: #FFFFFF; cursor: pointer;
 }
 .ru6-compose button svg { width: 19px; height: 19px; }
+.ru6-auto {
+  flex: none; display: grid; place-items: center; width: 30px; height: 30px;
+  border: 1px solid rgba(255, 255, 255, .55); border-radius: 50%;
+  background: rgba(255, 255, 255, .14); color: #FFFFFF; cursor: pointer;
+}
+.ru6-auto svg { width: 16px; height: 16px; }
+.ru6-auto.on { background: #FFFFFF; color: var(--ru6-deep); }
+.ru6-compose .ru6-dictate { width: 46px; height: 46px; background: var(--ru6); border-color: var(--ru6); color: #FFFFFF; }
+.ru6-compose .ru6-dictate.on { background: var(--ru6-deep); }
+.ru6-voiceerr { margin: 7px 2px 0; font-size: .66rem; font-weight: 700; color: #B23A46; }
 
 /* ---------- match overlay ---------- */
 .ru6-ovl {
