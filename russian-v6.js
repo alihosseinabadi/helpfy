@@ -70,7 +70,9 @@
       wordsLearned: "Words learned", partnersCount: "Partners", talksDone: "Talks",
       nextPartner: "Next partner", round: "Round", cycle: "Cycle",
       bankSize: "{n} useful words in your bank", voiceFail: "I did not catch that — try again.",
-      autoListen: "Auto listen", useful: "Useful phrases", sayPhrase: "Say it", saidWell: "Very good!", sayAgain: "Try once more."
+      autoListen: "Auto listen", useful: "Useful phrases", sayPhrase: "Say it", saidWell: "Very good!", sayAgain: "Try once more.",
+      chooseSticker: "Pick your sticker", tone: "Colour", shape: "Shape",
+      recording: "Recording… tap to send", wordBank: "Word bank"
     },
     ru: {
       kicker: "Русский · практика", title: "Говори по-русски.",
@@ -118,7 +120,9 @@
       wordsLearned: "Слов выучено", partnersCount: "Партнёры", talksDone: "Разговоры",
       nextPartner: "Следующий партнёр", round: "Раунд", cycle: "Цикл",
       bankSize: "{n} полезных слов в твоей коллекции", voiceFail: "Не расслышал — попробуй ещё раз.",
-      autoListen: "Автоозвучка", useful: "Полезные фразы", sayPhrase: "Скажи", saidWell: "Очень хорошо!", sayAgain: "Попробуй ещё раз."
+      autoListen: "Автоозвучка", useful: "Полезные фразы", sayPhrase: "Скажи", saidWell: "Очень хорошо!", sayAgain: "Попробуй ещё раз.",
+      chooseSticker: "Выбери свой стикер", tone: "Цвет", shape: "Форма",
+      recording: "Запись… нажми, чтобы отправить", wordBank: "Банк слов"
     },
     fa: {
       kicker: "روسی · تمرین", title: "روسی حرف بزن.",
@@ -166,7 +170,9 @@
       wordsLearned: "واژههای یادگرفته", partnersCount: "همراهان", talksDone: "گفتگوها",
       nextPartner: "همنشین بعدی", round: "دور", cycle: "چرخه",
       bankSize: "{n} واژه مفید در مجموعه تو", voiceFail: "نشنیدم — دوباره تلاش کن.",
-      autoListen: "پخودکار", useful: "جملههای مفید", sayPhrase: "بگو", saidWell: "خیلی خوب!", sayAgain: "یک بار دیگر تلاش کن."
+      autoListen: "پخودکار", useful: "جملههای مفید", sayPhrase: "بگو", saidWell: "خیلی خوب!", sayAgain: "یک بار دیگر تلاش کن.",
+      chooseSticker: "استیکر خودت را انتخاب کن", tone: "رنگ", shape: "شکل",
+      recording: "در حال ضبط… بزن برای ارسال", wordBank: "بانک واژهها"
     }
   };
 
@@ -453,6 +459,84 @@
     return out;
   })();
 
+  /* every level has its own course bank of 100+ words: the shared bank plus
+     words chosen for that level's real speaking needs */
+  const LEVEL_WORDS = {
+    0: [
+      w("я", "ya", "I"), w("ты", "ty", "you"), w("он", "on", "he"), w("она", "ona", "she"),
+      w("мы", "my", "we"), w("вы", "vy", "you (plural)"), w("они", "oni", "they"), w("это", "eto", "this / it"),
+      w("здесь", "zdes'", "here"), w("там", "tam", "there"), w("красный", "krasnyy", "red"), w("синий", "siniy", "blue"),
+      w("белый", "belyy", "white"), w("чёрный", "chernyy", "black"), w("один", "odin", "one"), w("два", "dva", "two"),
+      w("три", "tri", "three"), w("четыре", "chetyre", "four"), w("пять", "pyat'", "five"), w("шесть", "shest'", "six"),
+      w("семь", "sem'", "seven"), w("восемь", "vosem'", "eight"), w("девять", "devyat'", "nine"), w("десять", "desyat'", "ten"),
+      w("кот", "kot", "cat"), w("собака", "sobaka", "dog"), w("солнце", "solntse", "sun"), w("дождь", "dozhd'", "rain"),
+      w("снег", "sneg", "snow"), w("тепло", "teplo", "warm"), w("холодно", "kholodno", "cold"),
+      w("пить", "pit'", "to drink"), w("есть", "est'", "to eat"), w("спать", "spat'", "to sleep"),
+      w("сидеть", "sidet'", "to sit"), w("стоять", "stoyat'", "to stand")
+    ],
+    1: [
+      w("обычно", "obychno", "usually"), w("иногда", "inogda", "sometimes"), w("часто", "chasto", "often"),
+      w("почти", "pochti", "almost"), w("уже", "uzhe", "already"), w("ещё", "eshcho", "still / more"),
+      w("только", "tol'ko", "only"), w("тоже", "tozhe", "also"), w("слишком", "slishkom", "too much"),
+      w("давно", "davno", "a long time ago"), w("скоро", "skoro", "soon"), w("сразу", "srazu", "right away"),
+      w("вместе", "vmeste", "together"), w("рядом", "ryadom", "nearby"), w("далеко", "daleko", "far"),
+      w("близко", "blizko", "close"), w("легко", "legko", "easy"), w("трудно", "trudno", "hard"),
+      w("быстро", "bystro", "quickly"), w("медленно", "medlenno", "slowly"), w("тихо", "tikho", "quietly"),
+      w("весёлый", "veselyy", "cheerful"), w("грустный", "grustnyy", "sad"), w("свежий", "svezhiy", "fresh"),
+      w("полезный", "poleznyy", "useful"), w("чистый", "chistyy", "clean"), w("грязный", "gryaznyy", "dirty"),
+      w("закрыть", "zakryt'", "to close"), w("открыть", "otkryt'", "to open"), w("спросить", "sprosit'", "to ask"),
+      w("ответить", "otvetit'", "to answer"), w("подождать", "podozhdat'", "to wait"), w("успеть", "uspet'", "to manage in time")
+    ],
+    2: [
+      w("обсуждать", "obsuzhdat'", "to discuss"), w("объяснять", "ob'yasnyat'", "to explain"),
+      w("описывать", "opisyvat'", "to describe"), w("сравнивать", "sravnivat'", "to compare"),
+      w("замечать", "zamechat'", "to notice"), w("предпочитать", "predpochitat'", "to prefer"),
+      w("соглашаться", "soglashat'sya", "to agree"), w("спорить", "sporit'", "to argue"),
+      w("предлагать", "predlagat'", "to suggest"), w("решать", "reshat'", "to solve"),
+      w("достигать", "dostigat'", "to achieve"), w("улучшать", "uluchat'", "to improve"),
+      w("проверять", "proveryat'", "to check"), w("изменять", "izmenyat'", "to change"),
+      w("сохранять", "sokhranyat'", "to keep"), w("получать", "poluchat'", "to receive"),
+      w("отправлять", "otpravlyat'", "to send"), w("приглашать", "priglashat'", "to invite"),
+      w("отказываться", "otkazyvat'sya", "to refuse"), w("надеяться", "nadeyat'sya", "to hope"),
+      w("мечтать", "mechtat'", "to dream"), w("беспокоиться", "bespokoit'sya", "to worry"),
+      w("радоваться", "radovat'sya", "to be glad"), w("удивляться", "udivlyat'sya", "to be surprised"),
+      w("гордиться", "gordit'sya", "to be proud"), w("подходить", "podkhodit'", "to suit"),
+      w("опаздывать", "opazdyvat'", "to be late"), w("пропускать", "propuskat'", "to miss"),
+      w("поэтому", "poetomu", "therefore"), w("хотя", "khotya", "although"), w("однако", "odnako", "however"),
+      w("наверное", "navernoye", "probably"), w("к сожалению", "k sozhaleniyu", "unfortunately")
+    ],
+    3: [
+      w("аспект", "aspekt", "aspect"), w("аргумент", "argument", "argument"), w("вывод", "vyvod", "conclusion"),
+      w("взгляд", "vzglyad", "view / outlook"), w("возможность", "vozmozhnost'", "opportunity"),
+      w("доказательство", "dokazatel'stvo", "evidence"), w("исследование", "issledovaniye", "research"),
+      w("концепция", "kontseptsiya", "concept"), w("контекст", "kontekst", "context"),
+      w("критерий", "kriteriy", "criterion"), w("мнение", "mneniye", "opinion"),
+      w("обоснование", "obosnovaniye", "reasoning"), w("принцип", "printsip", "principle"),
+      w("решение", "resheniye", "solution"), w("ситуация", "situatsiya", "situation"),
+      w("сравнение", "sravneniye", "comparison"), w("теория", "teoriya", "theory"),
+      w("практика", "praktika", "practice"), w("подход", "podkhod", "approach"),
+      w("результат", "rezul'tat", "result"), w("сфера", "sfera", "field / sphere"),
+      w("структура", "struktura", "structure"), w("факт", "fakt", "fact"), w("эффект", "effekt", "effect"),
+      w("значение", "znacheniye", "meaning"), w("влияние", "vliyaniye", "impact"),
+      w("последствие", "posledstviye", "consequence"), w("приоритет", "prioritet", "priority"),
+      w("ресурс", "resurs", "resource"), w("стратегия", "strategiya", "strategy"),
+      w("требование", "trebovaniye", "requirement"), w("качество", "kachestvo", "quality"),
+      w("количество", "kolichestvo", "quantity"), w("развитие", "razvitiye", "development"),
+      w("более того", "boleye togo", "moreover"), w("в то время как", "v to vremya kak", "while"),
+      w("тем не менее", "tem ne meneye", "nevertheless"), w("в результате", "v rezul'tate", "as a result"),
+      w("с точки зрения", "s tochki zreniya", "from the point of view of")
+    ]
+  };
+  const levelBank = () => {
+    const li = Number(S.level) >= 0 && Number(S.level) < LV.length ? Number(S.level) : 1;
+    const seen = {}, out = [];
+    WORD_BANK.concat(LEVEL_WORDS[li] || []).forEach((x) => {
+      if (!x || seen[x.ru]) return;
+      seen[x.ru] = 1; out.push(x);
+    });
+    return out;
+  };
+
   /* ---------- practice partners (sample profiles for the beta) ---------- */
   const PARTNERS = [
     { id: "p1", name: "Lena", city: { en: "Moscow", ru: "Москва", fa: "مسکو" }, lv: 1, goal: "friends", topics: ["intro", "cafe"], tone: "rose", shape: 1, line: w("Привет! Давай познакомимся.", "Privet! Davay poznakomimsya.", "Hi! Let's get to know each other.") },
@@ -470,13 +554,14 @@
   ];
 
   /* ---------- state ---------- */
-  const fresh = () => ({ done: false, level: 1, goal: "friends", topics: ["intro", "cafe"], idx: 0, passed: [], likes: {}, matches: {}, chats: {}, round: 1, cycle: 1, talks: 0 });
+  const fresh = () => ({ done: false, level: 1, goal: "friends", topics: ["intro", "cafe"], idx: 0, passed: [], likes: {}, matches: {}, chats: {}, round: 1, cycle: 1, talks: 0, sticker: { tone: "lilac", shape: 2 } });
   let S = fresh();
   try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (_) {}
   S.matches = S.matches || {};
   S.learned = S.learned || {};
   S.trainN = S.trainN || 10;
   S.round = S.round || 1; S.cycle = S.cycle || 1; S.talks = S.talks || 0;
+  S.sticker = S.sticker || { tone: "lilac", shape: 2 };
   let lang = (document.documentElement.lang || "en").slice(0, 2);
   if (!T[lang]) lang = "en";
   let view = S.done ? "feed" : "setup";   // setup | feed | prep | chat
@@ -492,6 +577,8 @@
   let skipped = {};
   let activeWords = null;
   let voiceErr = "";
+  let recorder = null, recChunks = [], recording = false, recStart = 0;
+  let voiceTranscript = "", voiceRecMode = false, voiceMsgs = {}, audioEl = null;
   let sayGoal = null;
   let phraseResult = "";
   let autoListen = false;
@@ -507,11 +594,12 @@
     const topicWords = pk.words.concat(ls.words2 || []);
     const seen = {}; topicWords.forEach((x) => { seen[x.ru] = 1; });
     const fresh = topicWords.filter((x) => !S.learned[x.ru]);
-    const rest = WORD_BANK.filter((x) => !S.learned[x.ru] && !seen[x.ru]);
+    const bank = levelBank();
+    const rest = bank.filter((x) => !S.learned[x.ru] && !seen[x.ru]);
     let picked = fresh.concat(rest).slice(0, 10);
     if (picked.length < 10) {
       S.learned = {}; S.cycle = (Number(S.cycle) || 1) + 1; save();
-      picked = topicWords.concat(WORD_BANK.filter((x) => !seen[x.ru])).slice(0, 10);
+      picked = topicWords.concat(bank.filter((x) => !seen[x.ru])).slice(0, 10);
     }
     activeWords = picked;
     return picked;
@@ -556,6 +644,7 @@
           return;
         }
         voiceErr = "";
+        if (voiceRecMode) { voiceTranscript = txt; return; }
         if (sayGoal) {
           const norm = (s) => s.toLowerCase().replace(/[^А-Яа-яЁё]/g, "");
           const ok = norm(txt) === norm(sayGoal);
@@ -580,6 +669,51 @@
     } catch (_) { dictating = false; }
   }
 
+  function recordVoice() {
+    if (recording) { finishVoice(); return; }
+    const MD = window.MediaRecorder;
+    if (!MD || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { dictate(); return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+      try {
+        recorder = new MD(stream); recChunks = []; voiceTranscript = ""; voiceRecMode = true;
+        recorder.ondataavailable = (e) => { if (e.data && e.data.size) recChunks.push(e.data); };
+        recorder.onstop = () => {
+          stream.getTracks().forEach((x) => { try { x.stop(); } catch (_) {} });
+          const dur = Math.max(1, Math.round((Date.now() - recStart) / 1000));
+          const id = "v" + Date.now();
+          const blob = new Blob(recChunks, { type: recorder.mimeType || "audio/webm" });
+          voiceMsgs[id] = { url: URL.createObjectURL(blob), dur, size: blob.size };
+          const ch = chatId && S.chats[chatId];
+          if (!ch) return;
+          const text = voiceTranscript.trim();
+          ch.msgs.push({ who: "me", voice: id, text });
+          voiceRecMode = false;
+          if (text) { send(text, true); return; }
+          ch.msgs.push(pmsg(partner(chatId), { ru: "Я не расслышал. Напиши или повтори, пожалуйста." }));
+          save(); render(true);
+        };
+        recorder.start(); recording = true; recStart = Date.now();
+        dictate();
+        render(true);
+      } catch (_) { voiceRecMode = false; dictate(); }
+    }).catch(() => dictate());
+  }
+  function finishVoice() {
+    recording = false;
+    if (recorder && recorder.state !== "inactive") { try { recorder.stop(); } catch (_) {} }
+    else { voiceRecMode = false; }
+  }
+  function playVoice(id, btn) {
+    const v = voiceMsgs[id];
+    if (!v || !v.size || v.size < 100) return;
+    if (audioEl) { audioEl.pause(); audioEl = null; }
+    root.querySelectorAll(".ru6-vmsg.playing").forEach((x) => x.classList.remove("playing"));
+    if (btn) btn.classList.add("playing");
+    audioEl = new Audio(v.url);
+    audioEl.onended = () => { if (btn) btn.classList.remove("playing"); audioEl = null; };
+    try { audioEl.play(); } catch (_) { if (btn) btn.classList.remove("playing"); }
+  }
+
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} }
   function t(k, vars) {
     let s = (T[lang] || T.en)[k] || T.en[k] || k;
@@ -594,6 +728,9 @@
   function av(name, tone, shape, cls) {
     if (typeof window.stickerAvatar !== "function") return `<span class="ru6-av ${cls||""}"></span>`;
     return window.stickerAvatar(name, cls || "", { tone: tone || "graphite", shape: Number.isInteger(shape) ? shape : 0 });
+  }
+  function mySticker(cls) {
+    return av("me", S.sticker.tone || "lilac", Number(S.sticker.shape) || 0, cls);
   }
   function escv(v) { return esc(v); }
 
@@ -640,7 +777,7 @@
 
   /* ---------- guided setup: level -> goal -> topics -> plan ---------- */
   function setupView() {
-    const dots = `<div class="ru6-setup-dots">${[0, 1, 2].map((i) => `<span class="${setupStep === i ? "now" : ""}${setupStep > i ? "past" : ""}"></span>`).join("")}</div>`;
+    const dots = `<div class="ru6-setup-dots">${[0, 1, 2, 3].map((i) => `<span class="${setupStep === i ? "now" : ""}${setupStep > i ? "past" : ""}"></span>`).join("")}</div>`;
     let inner;
     if (setupStep === 0) {
       inner = `<span class="ru6-step-num">01</span><b>${escv(t("q1"))}</b><p class="ru6-lead">${escv(t("q1s"))}</p>
@@ -652,11 +789,20 @@
       inner = `<span class="ru6-step-num">03</span><b>${escv(t("q3"))}</b><p class="ru6-lead">${escv(t("q3s"))}</p>
         <div class="ru6-chips">${TOPICS.map((k) => `<button type="button" class="ru6-chip${S.topics.indexOf(k) >= 0 ? " on" : ""}" data-ru6-topic="${k}" aria-pressed="${S.topics.indexOf(k) >= 0}">${escv(topicName(k))}</button>`).join("")}</div>
         <button type="button" class="ru6-cta" data-ru6="setup-next">${escv(t("cont"))}</button>`;
+    } else if (setupStep === 3) {
+      const tones = (typeof STK_TONES !== "undefined" ? STK_TONES : []).map((tn) => `<button type="button" class="ru6-tone${tn.k === S.sticker.tone ? " on" : ""}" data-ru6="stk-tone" data-tone="${escv(tn.k)}" style="--sw:${tn.a};--sw2:${tn.b}" aria-label="${escv(tn.k)}"></button>`).join("");
+      const shapes = (typeof STK_SHAPES !== "undefined" ? STK_SHAPES : []).map((_, i) => `<button type="button" class="ru6-shape${i === Number(S.sticker.shape) ? " on" : ""}" data-ru6="stk-shape" data-shape="${i}" aria-label="${t("shape")} ${i + 1}">${av("me", S.sticker.tone, i, "stk-shape-pick")}</button>`).join("");
+      inner = `<span class="ru6-step-num">04</span><b>${escv(t("chooseSticker"))}</b>
+        <div class="ru6-sticker-preview">${mySticker("stk-preview")}</div>
+        <span class="ru6-lab">${escv(t("tone"))}</span><div class="ru6-tones">${tones}</div>
+        <span class="ru6-lab ru6-lab2">${escv(t("shape"))}</span><div class="ru6-shapes">${shapes}</div>
+        <button type="button" class="ru6-cta" data-ru6="setup-next">${escv(t("cont"))}</button>`;
     } else {
       inner = `<span class="ru6-step-num ru6-step-num-done" aria-hidden="true">H</span><b>${escv(t("plan"))}</b>
         <div class="ru6-plan"><div><span>${escv(t("level"))}</span><b>${escv(LV[Number(S.level)] + " · " + lvName(Number(S.level)))}</b></div>
           <div><span>${escv(t("goal"))}</span><b>${escv(goalName(S.goal))}</b></div>
-          <div><span>${escv(t("topics"))}</span><b>${escv(S.topics.map(topicName).join(", "))}</b></div></div>
+          <div><span>${escv(t("topics"))}</span><b>${escv(S.topics.map(topicName).join(", "))}</b></div>
+          <div><span>${escv(t("wordBank"))}</span><b>${levelBank().length} ${escv(t("words"))}</b></div></div>
         <button type="button" class="ru6-cta" data-ru6="save-card">${escv(t("find"))}</button>
         <p class="ru6-note">${escv(t("saved"))}</p>`;
     }
@@ -666,7 +812,7 @@
   /* ---------- my card strip ---------- */
   function myCard() {
     return `<div class="ru6-my">
-      <span class="ru6-my-av">${av("me", "lilac", 2, "stk-me")}</span>
+      <span class="ru6-my-av">${mySticker("stk-me")}</span>
       <span class="ru6-my-tx"><b>${escv(t("myCard"))}</b><i>${escv(LV[Number(S.level)] + " · " + goalName(S.goal) + " · " + S.topics.slice(0, 2).map(topicName).join(", "))}</i></span>
       <button type="button" class="ru6-edit" data-ru6="edit-card">${escv(t("edit"))}</button>
     </div>`;
@@ -799,7 +945,7 @@
       <div class="ru6-card ru6-train">
         <div class="ru6-prep-h"><span class="ru6-silver" aria-hidden="true">H</span><b>${escv(t("wordStep"))} · ${escv(t("cycle"))} ${S.cycle}</b></div>
         <div class="ru6-progress"><span style="width:${pct}%"></span></div>
-        <p class="ru6-progress-lab">${done} / 10 · ${escv(t("bankSize", { n: WORD_BANK.length }))}</p>
+        <p class="ru6-progress-lab">${done} / 10 · ${escv(t("bankSize", { n: levelBank().length }))}</p>
         ${body}
         <p class="ru6-note">${escv(t("ruOnly"))}</p>
       </div>`;
@@ -807,7 +953,14 @@
 
   /* ---------- chat ---------- */
   function msgRow(m) {
-    if (m.who === "me") return `<div class="ru6-msg ru6-msg-me"><b>${escv(m.text)}</b></div>`;
+    if (m.who === "me") {
+      if (m.voice) {
+        const v = voiceMsgs[m.voice];
+        const dur = v ? v.dur : 0;
+        return `<div class="ru6-msg ru6-msg-me"><button type="button" class="ru6-vmsg" data-ru6="play-voice" data-id="${escv(m.voice)}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg><span class="ru6-vbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ru6-vdur">${dur}s</span></button>${m.text ? `<b>${escv(m.text)}</b>` : ""}</div>`;
+      }
+      return `<div class="ru6-msg ru6-msg-me"><b>${escv(m.text)}</b></div>`;
+    }
     return `<div class="ru6-msg ru6-msg-p"><span class="ru6-msg-av">${av(m.name || "partner", m.tone || "graphite", m.shape || 0, "stk-c")}</span>
       <span class="ru6-msg-body"><b>${escv(m.text)}</b>${TTS && m.text ? `<button type="button" class="ru6-speak ru6-speak-msg" data-ru6="speak" data-text="${escv(m.text)}" aria-label="${escv(t("listen"))}">${speakerIcon}</button>` : ""}</span></div>`;
   }
@@ -830,7 +983,8 @@
       <div class="ru6-chat-prep"><button type="button" data-ru6="prep-toggle">${escv(t("prep"))}<span aria-hidden="true">›</span></button></div>
       <div class="ru6-thread" id="ru6-thread">${chat.msgs.map(msgRow).join("")}${wrap}</div>
       <div class="ru6-suggest"><span class="ru6-lab">${escv(t("hint"))}</span><button type="button" class="ru6-sug" data-ru6="suggest">${escv(suggest.ru)}</button></div>
-      <div class="ru6-compose">${SR ? `<button type="button" class="ru6-dictate" data-ru6="dictate" aria-label="${escv(t("dictate"))}">${micIcon}</button>` : ""}<input id="ru6-in" maxlength="240" autocomplete="off" placeholder="${escv(t("typeRu"))}" /><button type="button" data-ru6="send" aria-label="${escv(t("send"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-4.5 8L20 20 4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 12H4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+      ${recording ? `<p class="ru6-rec-hint">${escv(t("recording"))}</p>` : ""}
+      <div class="ru6-compose">${SR ? `<button type="button" class="ru6-dictate${recording ? " rec" : ""}" data-ru6="record-voice" aria-label="${escv(t("dictate"))}">${micIcon}</button>` : ""}<input id="ru6-in" maxlength="240" autocomplete="off" placeholder="${escv(t("typeRu"))}" /><button type="button" data-ru6="send" aria-label="${escv(t("send"))}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-4.5 8L20 20 4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 12H4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
       ${voiceErr ? `<p class="ru6-voiceerr">${escv(voiceErr)}</p>` : ""}`;
   }
 
@@ -839,7 +993,7 @@
     const p = partner(overlay.id);
     if (!p) return "";
     return `<div class="ru6-ovl"><div class="ru6-ovl-card">
-      <span class="ru6-ovl-avs"><span>${av("me", "lilac", 2, "stk-o")}</span><span>${av(p.name, p.tone, p.shape, "stk-o")}</span></span>
+      <span class="ru6-ovl-avs"><span>${mySticker("stk-o")}</span><span>${av(p.name, p.tone, p.shape, "stk-o")}</span></span>
       <b>${escv(t("match"))}</b><p>${escv(t("matchSub", { n: p.name }))}</p>
       <button type="button" class="ru6-cta" data-ru6="ovl-start">${escv(t("startLesson"))}</button>
       <button type="button" class="ru6-text-btn" data-ru6="ovl-later">${escv(t("later"))}</button>
@@ -905,14 +1059,14 @@
     ch.msgs.push(pmsg(p, textObj, { tr: showTr() ? textObj.tr : "" }));
     save(); render(true);
   }
-  function send(textOverride) {
+  function send(textOverride, alreadyAdded) {
     if (!chatId) return;
     const input = document.getElementById("ru6-in");
     const text = (textOverride !== undefined ? textOverride : (input ? input.value : "")).trim();
     if (!text) return;
     const ch = S.chats[chatId], p = partner(chatId);
     if (!ch || !p) return;
-    ch.msgs.push({ who: "me", text });
+    if (!alreadyAdded) ch.msgs.push({ who: "me", text });
     const pack = PACKS[ch.topic] || PACKS.intro;
     const st = Math.min(ch.stage, pack.stages.length - 1);
     const hasCyr = /[\u0400-\u04FF]/.test(text);
@@ -986,7 +1140,11 @@
         if (!S.topics.length) S.topics = ["intro"];
         S.done = true; S.idx = 0; save(); view = "feed"; render(); break;
       case "edit-card": setupStep = 0; view = "setup"; render(); break;
-      case "setup-next": if (S.topics.length) { setupStep = 3; render(); } break;
+      case "setup-next":
+        if (setupStep === 2 && !S.topics.length) break;
+        setupStep = Math.min(4, setupStep + 1); render(); break;
+      case "stk-tone": S.sticker.tone = b.dataset.tone; save(); render(); break;
+      case "stk-shape": S.sticker.shape = Number(b.dataset.shape) || 0; save(); render(); break;
       case "pass": S.idx++; save(); render(); break;
       case "like": {
         const d = document.querySelector(".ru6-deck[data-pid]");
@@ -1061,7 +1219,8 @@
         lastSpoken = "";
         render(true);
         break;
-      case "dictate": dictate(); break;
+      case "record-voice": recordVoice(); break;
+      case "play-voice": playVoice(b.dataset.id, b); break;
       case "send": send(); break;
       case "next-partner":
         S.idx = (Number(S.idx) || 0) + 1;
